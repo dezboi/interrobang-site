@@ -1,0 +1,44 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Subtle glow for the cyan interrobang -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Isometric Tile Base: Left Bevel (Warm Dockside Brown) -->
+  <polygon points="6,36 32,50 32,58 6,44" fill="#6e4730" />
+  
+  <!-- Isometric Tile Base: Right Bevel (Darker Shadowed Brown) -->
+  <polygon points="58,36 32,50 32,58 58,44" fill="#4a2e1d" />
+
+  <!-- Isometric Tile Top Deck (Clean Upper-Crust White) -->
+  <polygon points="32,22 58,36 32,50 6,36" fill="#f0f4f8" />
+  
+  <!-- Subtle Tech Trim Line on Top Deck -->
+  <polyline points="11,36 32,47.2 53,36" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+
+  <!-- Cast Shadow of the Interrobang on the Isometric Deck -->
+  <g fill="#94a3b8" opacity="0.65" transform="translate(32, 39) skewX(-52) scale(1, 0.52)">
+    <!-- Shadow Exclamation Stem & Dot -->
+    <rect x="-1.8" y="-22" width="3.6" height="15" rx="1.5" />
+    <circle cx="0" cy="-2.5" r="2.2" />
+    <!-- Shadow Question Hook -->
+    <path d="M -6.5,-16.5 C -6.5,-21.5 6.5,-21.5 6.5,-15.5 C 6.5,-11.5 0,-10.5 0,-7" 
+          fill="none" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round" />
+  </g>
+
+  <!-- True Standing Interrobang (‽) -->
+  <g filter="url(#glow)">
+    <!-- Question Mark Hook (Overlapping the Exclamation) -->
+    <path d="M 24.5,14.5 C 24.5,8.5 39.5,8.5 39.5,15.5 C 39.5,20.5 32,21.5 32,26.5" 
+          fill="none" stroke="#00e5ff" stroke-width="4.2" stroke-linecap="round" />
+    
+    <!-- Exclamation Vertical Stem (Passes straight through the hook) -->
+    <rect x="29.9" y="9.5" width="4.2" height="19.5" rx="2" fill="#00e5ff" />
+    
+    <!-- Shared Bottom Dot -->
+    <circle cx="32" cy="34.5" r="2.6" fill="#00e5ff" />
+  </g>
+</svg>
