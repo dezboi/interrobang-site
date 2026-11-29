@@ -80,6 +80,28 @@
       border-radius: 3px;
     }
 
+    .title .play {
+      pointer-events: auto;
+      margin-top: 1.6em;
+      font-weight: 700;
+      font-size: clamp(.8rem, 1.6vw, 1rem);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text);
+      padding: .8em 1.4em .8em 1.65em;
+      background: rgba(4,9,15,.7);
+      border: 1px solid rgba(110,215,255,.6);
+      border-radius: 3px;
+      transition: background .2s, border-color .2s;
+    }
+    .title .play:hover,
+    .title .play:focus-visible {
+      background: rgba(20,60,80,.85);
+      border-color: rgba(110,215,255,1);
+      outline: none;
+    }
+
     /* ---- Below the fold: the tile piece ---- */
     .tile {
       padding: 64px 16px 80px;
@@ -120,6 +142,7 @@
     <div class="title">
       <h1>Interrobang</h1>
       <p>In development</p>
+      <a class="play" href="play/">Play the prototype</a>
     </div>
   </header>
 
