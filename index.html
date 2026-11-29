@@ -68,8 +68,20 @@
       text-transform: uppercase;
       text-shadow: 0 4px 30px rgba(0,0,0,.6);
     }
-    .title p {
-      margin-top: .6em;
+    .title .pitch {
+      margin-top: 1em;
+      max-width: 36em;
+      font-weight: 300;
+      font-size: clamp(.95rem, 1.7vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--text);
+      padding: .7em 1.1em;
+      background: rgba(4,9,15,.6);
+      border-radius: 4px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.6);
+    }
+    .title .tag {
+      margin-top: 1em;
       font-weight: 700;
       font-size: clamp(.9rem, 2.2vw, 1.25rem);
       letter-spacing: .4em;
@@ -102,6 +114,48 @@
       outline: none;
     }
 
+    /* ---- Text sections ---- */
+    .poc, .world {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+    .poc {
+      padding-top: 40px;
+      text-align: center;
+    }
+    .poc .card {
+      max-width: 44em;
+      margin: 0 auto;
+      padding: 22px 24px;
+      border: 1px solid rgba(110,215,255,.35);
+      border-radius: 4px;
+      background: rgba(255,255,255,.03);
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: rgb(110,215,255);
+      margin-bottom: .6em;
+    }
+    .poc p, .world p { color: var(--muted); font-weight: 300; font-size: 1.05rem; }
+    .poc .note { margin-top: .8em; font-size: .9rem; font-style: italic; }
+    .world {
+      padding-bottom: 96px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 56px;
+    }
+    .world h3 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      margin-bottom: .4em;
+    }
+
     /* ---- Below the fold: the tile piece ---- */
     .tile {
       padding: 64px 16px 80px;
@@ -128,6 +182,7 @@
           linear-gradient(to bottom, rgba(4,9,15,0) 85%, var(--bg) 100%);
       }
       .tile { padding: 40px 16px 56px; gap: 28px; }
+      .world { grid-template-columns: 1fr; gap: 28px; padding-bottom: 64px; }
     }
   </style>
 </head>
@@ -141,10 +196,19 @@
     </div>
     <div class="title">
       <h1>Interrobang</h1>
-      <p>In development</p>
+      <p class="pitch">Start with nothing but a delivery job and a borrowed bike in a neon city. Every credit you earn buys reach: faster vehicles, other districts, further cities, other planets, other stars. The further out you go, the bigger the profits, and the stranger what you find.</p>
+      <p class="tag">In development</p>
       <a class="play" href="play/">Play the Proof of Concept</a>
     </div>
   </header>
+
+  <section class="poc">
+    <div class="card">
+      <h2>Proof of concept</h2>
+      <p>Day one in Stella Beach. Take the courier trial run, collect a package and deliver it to the white towers by end of day. Pass and you're hired. Keep yourself fed and rested, keep your cash in the bank, and watch your back on the rough side of town after dark.</p>
+      <p class="note">Grey-box art and placeholder numbers. Plays in your browser on a computer, or on a phone held sideways.</p>
+    </div>
+  </section>
 
   <main class="tile">
     <img src="images/interrobang3.jpg" loading="lazy" alt="Isometric city block: a white tower beside a weathered brown building on the same street">
@@ -152,5 +216,24 @@
     <img src="images/interrobang_high-class_apartment.jpg" loading="lazy" alt="Isometric cutaway of a white, high-class apartment with a reception desk">
     <img src="images/interrobang_hoverbike-garage.jpg" loading="lazy" alt="Isometric cutaway of a rundown garage with a hoverbike on a lift">
   </main>
+
+  <section class="world">
+    <div>
+      <h3>Stella Beach</h3>
+      <p>A coastal city split by money. Gleaming white towers for the wealthy, a business district for those climbing up, and the rough side of town and the docks, where everyone starts.</p>
+    </div>
+    <div>
+      <h3>Living to work, working to live</h3>
+      <p>Food, sleep and safety cost money. Eat, rest, find somewhere to sleep, and decide what to carry, because a mugger takes everything on you. Banked money is safe.</p>
+    </div>
+    <div>
+      <h3>Reach is territory</h3>
+      <p>Your vehicle decides how far your world extends. Bike, then hover bike, car, shuttle and ship: every upgrade opens new places, new work and better pay.</p>
+    </div>
+    <div>
+      <h3>The unknown pays</h3>
+      <p>Out on distant worlds are artifacts that, once figured out, change what you can do.</p>
+    </div>
+  </section>
 </body>
 </html>
