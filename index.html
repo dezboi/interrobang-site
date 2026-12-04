@@ -119,6 +119,72 @@
       border-color: rgba(110,215,255,.35);
     }
 
+    /* ---- HIVEFALL: a stray signal glitching through the top of the page ---- */
+    .glitch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-block;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffd9a0;
+      padding: .45em .7em .45em 1em;
+      background: rgba(4,9,15,.55);
+      border-left: 2px solid rgba(255,70,110,.8);
+      border-right: 2px solid rgba(80,230,255,.8);
+      text-shadow: -1.5px 0 rgba(255,40,90,.75), 1.5px 0 rgba(60,230,255,.75);
+      animation: glitch-jitter 4.2s infinite steps(1);
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      padding: inherit;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .glitch::before { color: rgba(255,50,100,.9); animation: glitch-slice-a 4.2s infinite steps(1); }
+    .glitch::after  { color: rgba(80,230,255,.9); animation: glitch-slice-b 4.2s infinite steps(1); }
+    .glitch:hover, .glitch:focus-visible {
+      outline: none;
+      color: #fff;
+      background: rgba(30,10,30,.8);
+      animation-duration: .35s;
+    }
+    .glitch:hover::before, .glitch:hover::after,
+    .glitch:focus-visible::before, .glitch:focus-visible::after { animation-duration: .35s; }
+    @keyframes glitch-jitter {
+      0%, 86%, 100% { transform: translateX(-50%); opacity: 1; }
+      87% { transform: translateX(calc(-50% + 4px)) skewX(-12deg); opacity: .7; }
+      88% { transform: translateX(calc(-50% - 6px)); opacity: 1; }
+      90% { transform: translateX(calc(-50% + 2px)) skewX(8deg); opacity: .4; }
+      92% { transform: translateX(-50%); opacity: 1; }
+      95% { transform: translateX(calc(-50% - 3px)); opacity: .85; }
+    }
+    @keyframes glitch-slice-a {
+      0%, 86%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; }
+      87% { opacity: 1; clip-path: inset(10% 0 55% 0); transform: translate(-6px, -1px); }
+      89% { opacity: 1; clip-path: inset(60% 0 8% 0); transform: translate(5px, 1px); }
+      91% { opacity: 1; clip-path: inset(30% 0 40% 0); transform: translate(-3px, 0); }
+      93% { opacity: 0; }
+    }
+    @keyframes glitch-slice-b {
+      0%, 86%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; }
+      88% { opacity: 1; clip-path: inset(50% 0 20% 0); transform: translate(6px, 0); }
+      90% { opacity: 1; clip-path: inset(5% 0 70% 0); transform: translate(-5px, 1px); }
+      92% { opacity: 1; clip-path: inset(75% 0 2% 0); transform: translate(3px, -1px); }
+      94% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glitch, .glitch::before, .glitch::after { animation: none; }
+    }
+
     /* ---- Text sections ---- */
     .poc, .world {
       max-width: 1100px;
@@ -200,6 +266,7 @@
     <div class="right">
       <img src="images/interrobang2.jpg" alt="Rusty brown docks and a neon-lit street market, white towers in the distance">
     </div>
+    <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
     <div class="title">
       <h1>Interrobang</h1>
       <p class="pitch">Start with nothing but a delivery job and a borrowed bike in a neon city. Every credit you earn buys reach: faster vehicles, other districts, further cities, other planets, other stars. The further out you go, the bigger the profits, and the stranger what you find.</p>
