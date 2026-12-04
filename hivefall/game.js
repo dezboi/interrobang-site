@@ -35,7 +35,7 @@ function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   VH = clamp(Math.round(h / w * VW), 600, 760);
   scale = Math.min(w / VW, h / VH);
-  dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
   cvs.style.width = Math.round(VW * scale) + 'px';
   cvs.style.height = Math.round(VH * scale) + 'px';
   cvs.width = Math.round(VW * scale * dpr);
@@ -70,6 +70,7 @@ function glow(x, y, r, rgb, a = 1) {
   ctx.globalAlpha = ga;
   ctx.globalCompositeOperation = op;
 }
+const FIRE = [[255, 210, 90], [255, 130, 40], [210, 50, 30]];
 const RGB = {
   cyan: [120, 240, 255], gold: [255, 196, 90], orange: [255, 140, 60], red: [255, 60, 70],
   green: [120, 255, 140], ichor: [170, 255, 90], magenta: [255, 80, 220], white: [255, 250, 235],
@@ -212,6 +213,32 @@ const SFX = {
   gameover() {
     [392, 330, 262, 196, 131].forEach((f, i) => tone({ type: 'sawtooth', f0: f, dur: 0.35, vol: 0.12, delay: i * 0.22, lp: 1400 }));
   },
+  leap() {
+    noise({ f0: 400, f1: 3000, dur: 0.22, q: 1.2, vol: 0.35, a: 0.02 });
+    tone({ type: 'square', f0: 300, f1: 900, dur: 0.18, vol: 0.06, lp: 2500 });
+  },
+  grab() { tone({ type: 'triangle', f0: 220, f1: 120, dur: 0.08, vol: 0.3 }); noise({ ft: 'highpass', f0: 3000, dur: 0.04, vol: 0.2 }); },
+  drop() { noise({ f0: 2600, f1: 500, dur: 0.3, q: 1, vol: 0.3 }); },
+  pound() {
+    tone({ type: 'sine', f0: 140, f1: 40, dur: 0.35, vol: 0.55 });
+    noise({ ft: 'lowpass', f0: 1400, f1: 100, dur: 0.4, vol: 0.5 });
+  },
+  explode() {
+    noise({ ft: 'lowpass', f0: 2400, f1: 80, dur: 0.55, q: 0.8, vol: 0.5 });
+    tone({ type: 'sine', f0: 110, f1: 35, dur: 0.45, vol: 0.4 });
+    noise({ ft: 'highpass', f0: 3000, dur: 0.06, vol: 0.25 });
+  },
+  laser() {
+    tone({ type: 'sawtooth', f0: 2400, f1: 300, dur: 0.32, vol: 0.14, lp: 6000 });
+    tone({ type: 'square', f0: 1200, f1: 180, dur: 0.3, vol: 0.08, lp: 4000 });
+    tone({ type: 'sine', f0: 90, f1: 50, dur: 0.25, vol: 0.3 });
+    noise({ ft: 'highpass', f0: 5000, dur: 0.2, vol: 0.15 });
+  },
+  flame() {
+    noise({ ft: 'lowpass', f0: 900, f1: 300, dur: 0.7, q: 0.7, vol: 0.55, a: 0.04 });
+    noise({ ft: 'bandpass', f0: 1800, f1: 600, dur: 0.5, q: 2, vol: 0.2 });
+  },
+  weapon() { tone({ type: 'sawtooth', f0: 200, f1: 1200, dur: 0.35, vol: 0.12, lp: 3500 }); },
   tick() { tone({ type: 'square', f0: 440, dur: 0.06, vol: 0.08, lp: 2000 }); },
   boom() {
     noise({ ft: 'lowpass', f0: 1200, f1: 60, dur: 0.9, vol: 0.7 });
@@ -575,11 +602,11 @@ function readStick() {
 // ============================================================ game data
 const G = 950, JUMPV = 340, RUN = 122, CLIMB = 96, S = 136, CS = 1.25; // CS: character scale
 const ETYPES = {
-  drone:   { hp: 2, w: 16, h: 34, speed: 50, score: 100, climb: true,  dmg: 10, reach: 20, wind: 0.42 },
-  reaper:  { hp: 3, w: 16, h: 44, speed: 74, score: 200, climb: true,  dmg: 14, reach: 30, wind: 0.34 },
-  beetle:  { hp: 6, w: 28, h: 36, speed: 30, score: 300, climb: false, dmg: 18, reach: 24, wind: 0.55, heavy: true },
-  spitter: { hp: 2, w: 18, h: 30, speed: 44, score: 150, climb: true,  dmg: 8,  reach: 18, wind: 0.4, shooter: true },
-  hornet:  { hp: 2, w: 22, h: 20, speed: 58, score: 250, fly: true,    dmg: 8,  reach: 0,  wind: 0.6, shooter: true },
+  drone:   { hp: 2, w: 16, h: 34, speed: 50, score: 100, climb: true,  dmg: 6, reach: 20, wind: 0.42 },
+  reaper:  { hp: 3, w: 16, h: 44, speed: 70, score: 200, climb: true,  dmg: 8, reach: 30, wind: 0.34 },
+  beetle:  { hp: 5, w: 28, h: 36, speed: 30, score: 300, climb: false, dmg: 10, reach: 24, wind: 0.55, heavy: true },
+  spitter: { hp: 2, w: 18, h: 30, speed: 44, score: 150, climb: true,  dmg: 5,  reach: 18, wind: 0.4, shooter: true },
+  hornet:  { hp: 2, w: 22, h: 20, speed: 58, score: 250, fly: true,    dmg: 5,  reach: 0,  wind: 0.6, shooter: true },
 };
 const ATK = {
   slashA: { dur: 0.26, act: [0.03, 0.16], arc: { cx: 2, cy: -22, r: 30, a0: -2.5, a1: 1.0, sy: 1, th: 13 }, box: [-4, -48, 50, 2], dmg: 1, pitch: 1.0, push: 130 },
@@ -598,6 +625,7 @@ let state = 'boot', stateT = 0, time = 0, DT_LAST = 0.016;
 let credits = 0, hiscore = 0;
 try { hiscore = +localStorage.getItem('hivefall_hi') || 0; } catch (e) {}
 let Lv = null, P = null, enemies = [], bullets = [], parts = [], pickups = [], waves = [], popups = [];
+let beams = [], flames = [], chainQ = [];
 let cam = { x: 0, y: 0 }, shake = 0, hitstop = 0, flash = 0, hurtFlash = 0, speedLines = 0;
 let score = 0, chain = 0, chainT = 0, levelNum = 1, levelTime = 0;
 let spawnT = 0, pickupT = 0, introT = 0, clearT = 0, tally = null, continueT = 0;
@@ -640,6 +668,8 @@ function newPlayer() {
     hp: 100, maxhp: 100, ghost: 100, inv: 0.6, super: 0, atk: null, buffer: null,
     comboIdx: -1, lastAtkEnd: -9, run: 0, climbPh: 0, jumpCd: 0, dead: false, deadT: 0,
     cloak: [], stepT: 0, landT: 0,
+    calm: 0, weapon: null, weaponCd: 0, prevUp: false, prevDown: false, lastDown: -9,
+    jumps: 0, mantle: null, dropT: 0, dropping: false,
   };
 }
 
@@ -653,19 +683,19 @@ function startLevel(n) {
   const keep = P ? { hp: P.hp } : null;
   P = newPlayer();
   if (keep && n > 1) P.hp = P.ghost = Math.min(100, keep.hp + 30);
-  enemies = []; bullets = []; parts = []; pickups = []; waves = []; popups = [];
-  spawnT = 2.2; pickupT = rand(12, 18); levelTime = 0;
+  enemies = []; bullets = []; parts = []; pickups = []; waves = []; popups = []; beams = []; flames = []; chainQ = [];
+  spawnT = 2.2; pickupT = rand(5, 8); levelTime = 0;
   snapCamera();
   setState('intro');
   introT = 2.4;
-  showTutorial = n === 1; tutorialT = 6;
+  showTutorial = n === 1; tutorialT = 8;
   musicPlay('game');
 }
 function setState(s) { state = s; stateT = 0; }
 
 // ============================================================ particles
 function addP(o) {
-  if (parts.length > 600) parts.splice(0, parts.length - 600);
+  if (parts.length > 900) parts.splice(0, parts.length - 900);
   o.t = 0; parts.push(o);
 }
 function burst(x, y, n, rgb, spd = 160, life = 0.5, size = 3) {
@@ -712,6 +742,12 @@ function drawParts() {
     const k = 1 - p.t / p.life;
     if (p.type === 'glow') {
       glow(p.x, p.y, p.size * 2.5 * (0.5 + k * 0.5), p.rgb, k);
+    } else if (p.type === 'fire') {
+      const q = p.t / p.life;
+      const rgb = q < 0.15 ? RGB.white : q < 0.35 ? FIRE[0] : q < 0.6 ? FIRE[1] : FIRE[2];
+      glow(p.x, p.y, p.size * (1 + q * 0.8), rgb, 1 - q * q);
+    } else if (p.type === 'flash') {
+      glow(p.x, p.y, p.size * (0.6 + p.t / p.life), RGB.white, (1 - p.t / p.life) * 0.9);
     } else if (p.type === 'spark') {
       ctx.globalCompositeOperation = 'lighter';
       ctx.strokeStyle = `rgba(${p.rgb.join(',')},${k})`;
@@ -758,7 +794,7 @@ function startClimb(l, fromTop) {
 }
 function hurtPlayer(d, dir) {
   if (P.inv > 0 || P.dead || state !== 'play') return;
-  P.hp -= d; P.inv = 1.0;
+  P.hp -= d; P.inv = 1.0; P.calm = 0;
   hurtFlash = 0.35; shake = Math.max(shake, 7);
   SFX.hurt();
   burst(P.x, P.y - 18, 10, RGB.red, 140, 0.4);
@@ -830,6 +866,7 @@ function startAttack(req) {
   if (type === 'dive') P.vy = Math.max(P.vy, 260);
   if (def.big) speedLines = 0.16;
   SFX.swish(def.pitch * (P.super > 0 ? 0.85 : 1), !!def.big || P.super > 0);
+  fireWeapon();
   if (P.super > 0) {
     waves.push({ x: P.x + P.face * 16, y: P.y - 26, vx: P.face * 280, t: 0, life: 0.7, hit: new Set(), face: P.face });
   }
@@ -894,15 +931,140 @@ function killEnemy(e, dir) {
   addScore(T.score * mult, e.x, e.y - e.h - 6, mult > 1 ? `${T.score * mult} x${mult}` : null);
   SFX.kill();
   const cx = e.x, cy = e.y - e.h / 2;
-  burst(cx, cy, 22, RGB.ichor, 220, 0.7, 3);
-  burst(cx, cy, 6, e.type === 'hornet' ? RGB.amber : RGB.orange, 120, 0.5, 4);
+  burst(cx, cy, 18, RGB.ichor, 220, 0.7, 3);
   shards(cx, cy, 10, '#120c12');
-  ring(cx, cy, RGB.ichor, 34, 0.3, 2);
-  if (Math.random() < 0.07) spawnPickup(Math.random() < 0.5 ? 'health' : 'super', e.x, e.y - 22);
+  explode(cx, cy, e.type === 'beetle' ? 1.4 : 1);
+  hitstop = Math.max(hitstop, 0.05);
+  // the blast catches anything standing close
+  for (const o of enemies) if (o !== e && !o.dying && Math.abs(o.x - e.x) < 42 && Math.abs((o.y - o.h / 2) - cy) < 34) chainQ.push({ e: o, t: 0.1, dir: sign(o.x - e.x || 1) });
+  if (Math.random() < 0.1) spawnPickup(pick(['health', 'super', 'laser', 'flame']), e.x, e.y - 24);
 }
 function addScore(n, x, y, label) {
   score += n;
   popup(x, y, label || String(n));
+}
+
+// ---- ledge leap (double jump), drop-through (double down)
+const M_REACH = 0.2, M_HANG = 0.08, M_PULL = 0.3;
+function startMantle() {
+  const f = P.floor + 1, topY = floorY(f);
+  P.mantle = { t: 0, f, y0: P.y, x0: P.x, topY, hangY: topY + 48, face: P.face, grabbed: false };
+  P.vx = 0; P.vy = 0; P.atk = null; P.buffer = null; P.crouch = false; P.jumps = 2;
+  SFX.leap();
+  ring(P.x, P.y - 10, RGB.cyan, 34, 0.3, 2);
+  burst(P.x, P.y - 4, 12, RGB.cyan, 130, 0.45, 2);
+}
+function updMantle(dt) {
+  const m = P.mantle;
+  m.t += dt;
+  if (m.t < M_REACH) {
+    P.y = lerp(m.y0, m.hangY, easeOut(m.t / M_REACH));
+    if (Math.random() < dt * 70) addP({ type: 'glow', x: P.x + rand(-6, 6), y: P.y - rand(0, 36), vx: rand(-10, 10), vy: rand(40, 90), life: 0.35, size: 1.8, rgb: RGB.cyan, grav: 0, drag: 0 });
+  } else if (m.t < M_REACH + M_HANG) {
+    P.y = m.hangY;
+    if (!m.grabbed) { m.grabbed = true; SFX.grab(); sparks(P.x + m.face * 6, m.topY, 7, m.face, RGB.gold); shake = Math.max(shake, 2); }
+  } else {
+    const k = clamp((m.t - M_REACH - M_HANG) / M_PULL, 0, 1);
+    const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    P.y = lerp(m.hangY, m.topY, e);
+    P.x = clamp(m.x0 + m.face * 9 * e, 12, Lv.W - 12);
+    if (k >= 1) {
+      P.mantle = null; P.floor = m.f; P.y = m.topY; P.onGround = true; P.jumps = 0; P.vy = 0;
+      dust(P.x, P.y, 6); SFX.land();
+    }
+  }
+}
+function startDrop() {
+  P.floor -= 1; P.onGround = false; P.vy = -150; P.dropT = 0.45; P.dropping = true; P.crouch = false; P.jumps = 2;
+  SFX.drop(); dust(P.x, P.y, 8);
+  burst(P.x, P.y, 10, RGB.gold, 110, 0.4, 2);
+}
+function groundPound() {
+  shake = Math.max(shake, 7);
+  flash = Math.max(flash, 0.08);
+  ring(P.x, P.y - 4, RGB.gold, 80, 0.45, 4); ring(P.x, P.y - 4, RGB.white, 50, 0.3, 2);
+  sparks(P.x, P.y - 2, 10, 1); sparks(P.x, P.y - 2, 10, -1);
+  for (let i = 0; i < 10; i++) addP({ type: 'fire', x: P.x + rand(-30, 30), y: P.y - rand(0, 6), vx: rand(-60, 60), vy: rand(-80, -20), life: rand(0.35, 0.6), size: rand(4, 7), grav: -40, drag: 2 });
+  dust(P.x, P.y, 12);
+  SFX.pound();
+  for (const e of enemies) if (!e.dying && !e.climbing && e.floor === P.floor && Math.abs(e.x - P.x) < 80 && !ETYPES[e.type].fly) damageEnemy(e, 2, sign(e.x - P.x || 1), 240, null);
+}
+
+// ---- weapons
+function fireWeapon() {
+  if (!P.weapon || P.weaponCd > 0) return;
+  const f = P.face;
+  if (P.weapon.type === 'laser') {
+    P.weaponCd = 0.3;
+    const y = P.y - 24 * CS, x0 = P.x + f * 16;
+    const xEnd = f > 0 ? Math.min(Lv.W, x0 + 380) : Math.max(0, x0 - 380);
+    const len = Math.abs(xEnd - x0);
+    beams.push({ x0, y, len, f, t: 0, life: 0.32 });
+    SFX.laser();
+    shake = Math.max(shake, 4); flash = Math.max(flash, 0.05);
+    ring(x0, y, RGB.magenta, 26, 0.25, 3);
+    for (const e of enemies) {
+      if (e.dying) continue;
+      const rel = (e.x - x0) * f;
+      if (rel < -e.w / 2 || rel > len + e.w / 2) continue;
+      if (e.y - e.h > y + 12 || e.y < y - 12) continue;
+      damageEnemy(e, 3, f, 120, null);
+      sparks(e.x, y, 10, f, RGB.magenta);
+    }
+    for (const b of bullets) if (!b.dead && Math.abs(b.y - y) < 12 && (b.x - x0) * f > 0 && (b.x - x0) * f < len) { b.dead = true; burst(b.x, b.y, 8, RGB.magenta, 120, 0.4, 2); }
+    for (let i = 0; i < 26; i++) {
+      const d = Math.random() * len;
+      addP({ type: 'glow', x: x0 + f * d, y: y + rand(-3, 3), vx: rand(-30, 30), vy: rand(-60, 20), life: rand(0.25, 0.55), size: rand(1.5, 2.8), rgb: Math.random() < 0.5 ? RGB.magenta : RGB.white, grav: 60, drag: 2 });
+    }
+  } else {
+    P.weaponCd = 0.38;
+    flames.push({ x: P.x + f * 18, y: P.y, vx: f * 175, t: 0, life: 1.25, hit: new Set(), f });
+    SFX.flame();
+    shake = Math.max(shake, 3);
+  }
+}
+function updWeapons(dt) {
+  for (let i = beams.length - 1; i >= 0; i--) { beams[i].t += dt; if (beams[i].t > beams[i].life) beams.splice(i, 1); }
+  for (let i = flames.length - 1; i >= 0; i--) {
+    const w = flames[i];
+    w.t += dt; w.x += w.vx * dt;
+    if (w.t > w.life || w.x < 0 || w.x > Lv.W) {
+      for (let k = 0; k < 8; k++) addP({ type: 'fire', x: clamp(w.x, 0, Lv.W) + rand(-8, 8), y: w.y - rand(0, 40), vx: rand(-40, 40), vy: rand(-90, -30), life: rand(0.3, 0.6), size: rand(4, 7), grav: -60, drag: 2 });
+      flames.splice(i, 1); continue;
+    }
+    const grow = Math.min(1, w.t / 0.15) * (w.t > w.life - 0.3 ? (w.life - w.t) / 0.3 : 1);
+    const n = Math.random() < 0.5 ? 5 : 4;
+    for (let k = 0; k < n; k++) addP({ type: 'fire', x: w.x + rand(-9, 9), y: w.y - rand(0, 10), vx: rand(-25, 25) - w.vx * 0.15, vy: rand(-190, -90) * grow, life: rand(0.4, 0.75), size: rand(5, 10) * (0.5 + grow * 0.6), grav: -30, drag: 1.5 });
+    if (Math.random() < dt * 20) addP({ type: 'smoke', x: w.x + rand(-6, 6), y: w.y - rand(40, 60), vx: rand(-15, 15), vy: rand(-40, -20), life: rand(0.5, 0.9), size: rand(4, 7), grav: 0, drag: 1 });
+    for (const e of enemies) {
+      if (e.dying || w.hit.has(e)) continue;
+      if (Math.abs(e.x - w.x) > 14 + e.w / 2) continue;
+      if (e.y - e.h > w.y + 4 || e.y < w.y - 62) continue;
+      w.hit.add(e); damageEnemy(e, 3, w.f, 140, null);
+      for (let k = 0; k < 6; k++) addP({ type: 'fire', x: e.x + rand(-6, 6), y: e.y - rand(0, e.h), vx: rand(-60, 60), vy: rand(-100, -40), life: 0.5, size: rand(4, 6), grav: -40, drag: 2 });
+    }
+    for (const b of bullets) if (!b.dead && Math.abs(b.x - w.x) < 14 && b.y > w.y - 60 && b.y < w.y + 4) { b.dead = true; burst(b.x, b.y, 8, RGB.orange, 100, 0.4, 2); }
+  }
+  for (let i = chainQ.length - 1; i >= 0; i--) {
+    const c = chainQ[i]; c.t -= dt;
+    if (c.t > 0) continue;
+    chainQ.splice(i, 1);
+    if (!c.e.dying) damageEnemy(c.e, 1, c.dir, 160, null);
+  }
+}
+
+// ---- explosions
+function explode(x, y, s = 1) {
+  addP({ type: 'flash', x, y, vx: 0, vy: 0, life: 0.18, size: 46 * s });
+  for (let i = 0; i < 16 * s; i++) {
+    const a = rand(0, TAU), v = rand(30, 170) * s;
+    addP({ type: 'fire', x: x + rand(-4, 4), y: y + rand(-4, 4), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, life: rand(0.35, 0.75), size: rand(4, 9) * s, grav: -50, drag: 3 });
+  }
+  for (let i = 0; i < 6 * s; i++) addP({ type: 'smoke', x: x + rand(-10, 10), y: y + rand(-10, 6), vx: rand(-40, 40), vy: rand(-60, -15), life: rand(0.6, 1.1), size: rand(5, 9) * s, grav: 0, drag: 1.2 });
+  sparks(x, y, 8, 1, RGB.gold); sparks(x, y, 8, -1, RGB.gold);
+  ring(x, y, RGB.orange, 48 * s, 0.4, 4); ring(x, y, RGB.white, 30 * s, 0.25, 2);
+  shake = Math.max(shake, 4 * s);
+  SFX.explode();
 }
 
 function updPlayer(dt) {
@@ -916,8 +1078,16 @@ function updPlayer(dt) {
     if (Math.random() < dt * 30) addP({ type: 'glow', x: P.x + rand(-8, 8), y: P.y - rand(4, 34), vx: rand(-10, 10), vy: rand(-60, -20), life: 0.5, size: 2, rgb: Math.random() < 0.5 ? RGB.gold : RGB.cyan, grav: 0, drag: 1 });
   }
   P.ghost = Math.max(P.hp, P.ghost - dt * 30);
+  // gentle regeneration when out of trouble
+  P.calm += dt;
+  if (P.calm > 3.5 && P.hp < P.maxhp) P.hp = Math.min(P.maxhp, P.hp + 2.5 * dt);
+  if (P.weapon) { P.weapon.t -= dt; if (P.weapon.t <= 0) P.weapon = null; }
+  P.weaponCd -= dt;
   const v = readStick();
   const up = v.y < -0.55, down = v.y > 0.6;
+  const upEdge = up && !P.prevUp, downEdge = down && !P.prevDown;
+  P.prevUp = up; P.prevDown = down;
+  if (P.mantle) { updMantle(dt); Input.taps.length = 0; return; }
   if (P.climb) {
     const L = P.ladder;
     let moving = false;
@@ -935,15 +1105,19 @@ function updPlayer(dt) {
     if (down && P.onGround) {
       const l = findLadderDown();
       if (l && !P.atk) { startClimb(l, true); return; }
+      if (downEdge) {
+        if (time - P.lastDown < 0.45 && P.floor > 0 && !P.atk) { startDrop(); return; }
+        P.lastDown = time;
+      }
       P.crouch = true; target *= 0.3;
     }
     if (up && !P.atk) {
       const l = P.onGround ? findLadderUp() : null;
       if (l) { startClimb(l, false); return; }
       if (P.onGround && P.jumpCd <= 0) {
-        P.vy = -JUMPV; P.onGround = false; P.jumpCd = 0.15;
+        P.vy = -JUMPV; P.onGround = false; P.jumpCd = 0.15; P.jumps = 1;
         SFX.jump(); dust(P.x, P.y, 4);
-      }
+      } else if (!P.onGround && upEdge && P.jumps === 1 && P.floor < Lv.floors - 1) { startMantle(); return; }
     }
     if (P.atk && P.onGround) target *= 0.25;
     const acc = P.onGround ? 1500 : 800;
@@ -955,14 +1129,16 @@ function updPlayer(dt) {
     if (!P.onGround) {
       P.vy += G * dt;
       P.y += P.vy * dt;
+      P.dropT -= dt;
       const fy = floorY(P.floor);
       if (P.y >= fy) {
-        P.y = fy; P.vy = 0; P.onGround = true;
+        P.y = fy; P.vy = 0; P.onGround = true; P.jumps = 0;
         SFX.land(); dust(P.x, P.y, 5);
+        if (P.dropping) { P.dropping = false; groundPound(); }
       }
-      // head bump on girder above
+      // head bump on girder above (not while dropping through one)
       const ceil = floorY(P.floor) - S + 16 + 34 * CS;
-      if (P.floor < Lv.floors - 1 && P.y < ceil) { P.y = ceil; P.vy = Math.max(P.vy, 0); }
+      if (P.dropT <= 0 && P.floor < Lv.floors - 1 && P.y < ceil) { P.y = ceil; P.vy = Math.max(P.vy, 0); }
     }
     P.x += P.vx * dt;
     P.x = clamp(P.x, 12, Lv.W - 12);
@@ -1143,7 +1319,7 @@ function updBullets(dt) {
     }
     if (!dead && !P.dead && P.inv <= 0) {
       const cx = clamp(b.x, hx0, hx1), cy = clamp(b.y, hy0, hy1);
-      if ((cx - b.x) ** 2 + (cy - b.y) ** 2 < b.r * b.r) { hurtPlayer(12, sign(b.vx)); dead = true; }
+      if ((cx - b.x) ** 2 + (cy - b.y) ** 2 < b.r * b.r) { hurtPlayer(7, sign(b.vx)); dead = true; }
     }
     if (dead) {
       if (!b.dead) burst(b.x, b.y, 8, b.rgb, 90, 0.35, 2);
@@ -1173,8 +1349,9 @@ function spawnPickup(type, x, y) {
 function updPickups(dt) {
   pickupT -= dt;
   if (pickupT <= 0) {
-    pickupT = rand(13, 20);
-    const type = Math.random() < (P.hp < 60 ? 0.65 : 0.4) ? 'health' : 'super';
+    pickupT = rand(8, 13);
+    const r = Math.random();
+    const type = P.hp < 60 && r < 0.4 ? 'health' : pick(['laser', 'flame', 'laser', 'flame', 'super', 'health']);
     const f = clamp(P.floor + randi(-1, 1), 0, Lv.floors - 1);
     spawnPickup(type, clamp(rand(cam.x + 40, cam.x + VW - 40), 30, Lv.W - 30), floorY(f) - 24);
   }
@@ -1189,6 +1366,11 @@ function updPickups(dt) {
         P.hp = Math.min(P.maxhp, P.hp + 35); SFX.heal();
         burst(p.x, py, 20, RGB.green, 140, 0.6); ring(p.x, py, RGB.green, 40);
         popup(p.x, py - 14, '+HEALTH', '#9dffb0');
+      } else if (p.type === 'laser' || p.type === 'flame') {
+        P.weapon = { type: p.type, t: 14 }; P.weaponCd = 0; SFX.power(); SFX.weapon(); flash = 0.15;
+        const rgb = p.type === 'laser' ? RGB.magenta : RGB.orange;
+        burst(p.x, py, 26, rgb, 200, 0.7); ring(p.x, py, rgb, 60, 0.45, 4);
+        popup(p.x, py - 14, p.type === 'laser' ? 'LONG LASER' : 'FLAME WALL', p.type === 'laser' ? '#ff9cf0' : '#ffb35a', 13);
       } else {
         P.super = 9; SFX.supercharge(); flash = 0.25;
         burst(p.x, py, 30, RGB.gold, 200, 0.7); ring(p.x, py, RGB.gold, 70, 0.5, 4); ring(p.x, py, RGB.cyan, 50, 0.4, 2);
@@ -1344,6 +1526,7 @@ function update(dt) {
   enemies = enemies.filter(e => !(e.dying && e.deadT > 0.5));
   updBullets(dt);
   updWaves(dt);
+  updWeapons(dt);
   updPickups(dt);
   updParts(dt);
   updCamera(dt);
@@ -1463,7 +1646,7 @@ function drawPickups() {
   for (const p of pickups) {
     const py = p.y + Math.sin(p.t * 3) * 3;
     if (p.life - p.t < 3 && Math.floor(p.t * 8) % 2 === 0) continue;
-    const rgb = p.type === 'health' ? RGB.green : RGB.gold;
+    const rgb = { health: RGB.green, super: RGB.gold, laser: RGB.magenta, flame: RGB.orange }[p.type];
     glow(p.x, py, 22, rgb, 0.7);
     ctx.save(); ctx.translate(p.x, py);
     ctx.fillStyle = '#100a12';
@@ -1472,8 +1655,41 @@ function drawPickups() {
     ctx.beginPath(); ctx.arc(0, 0, 8, 0, TAU); ctx.stroke();
     ctx.fillStyle = `rgb(${rgb.join(',')})`;
     if (p.type === 'health') { ctx.fillRect(-1.5, -5, 3, 10); ctx.fillRect(-5, -1.5, 10, 3); }
-    else { ctx.beginPath(); ctx.moveTo(1.5, -6); ctx.lineTo(-3.5, 1); ctx.lineTo(0, 1); ctx.lineTo(-1.5, 6); ctx.lineTo(3.5, -1); ctx.lineTo(0, -1); ctx.fill(); }
+    else if (p.type === 'super') { ctx.beginPath(); ctx.moveTo(1.5, -6); ctx.lineTo(-3.5, 1); ctx.lineTo(0, 1); ctx.lineTo(-1.5, 6); ctx.lineTo(3.5, -1); ctx.lineTo(0, -1); ctx.fill(); }
+    else if (p.type === 'laser') { ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(0, -5); ctx.lineTo(5, 0); ctx.lineTo(0, 5); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-7, -0.6, 14, 1.2); }
+    else { ctx.beginPath(); ctx.moveTo(0, -6); ctx.quadraticCurveTo(5, -1, 3, 4); ctx.quadraticCurveTo(0, 6, -3, 4); ctx.quadraticCurveTo(-5, -1, 0, -6); ctx.fill(); ctx.fillStyle = '#fff3c0'; ctx.beginPath(); ctx.arc(0, 2, 1.6, 0, TAU); ctx.fill(); }
     ctx.restore();
+  }
+}
+function drawWeapons() {
+  ctx.globalCompositeOperation = 'lighter';
+  for (const b of beams) {
+    const k = 1 - b.t / b.life, w = (7 + Math.sin(time * 90) * 1.5) * k;
+    const xa = b.f > 0 ? b.x0 : b.x0 - b.len;
+    let gr = ctx.createLinearGradient(0, b.y - w * 2.4, 0, b.y + w * 2.4);
+    gr.addColorStop(0, 'rgba(255,60,220,0)'); gr.addColorStop(0.5, `rgba(255,90,230,${0.75 * k})`); gr.addColorStop(1, 'rgba(255,60,220,0)');
+    ctx.fillStyle = gr; ctx.fillRect(xa, b.y - w * 2.4, b.len, w * 4.8);
+    ctx.fillStyle = `rgba(255,250,255,${k})`; ctx.fillRect(xa, b.y - w * 0.35, b.len, w * 0.7);
+    // pulses travelling down the beam
+    for (let i = 0; i < 4; i++) {
+      const d = ((b.t * 900 + i * b.len / 4) % b.len);
+      glow(b.x0 + b.f * d, b.y, 10 * k, RGB.white, k);
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  for (const b of beams) {
+    const k = 1 - b.t / b.life;
+    glow(b.x0, b.y, 22 * k + 6, RGB.magenta, 1);
+    glow(b.x0 + b.f * b.len, b.y, 16 * k + 4, RGB.white, k);
+  }
+  for (const w of flames) {
+    const grow = Math.min(1, w.t / 0.15) * (w.t > w.life - 0.3 ? (w.life - w.t) / 0.3 : 1);
+    glow(w.x, w.y - 30, 64 * grow, RGB.orange, 0.5);
+    for (let k = 0; k < 9; k++) {
+      const fx = w.x + Math.sin(time * 23 + k * 1.7) * (2 + k * 0.6), fy = w.y - 6 - k * 9 * grow;
+      glow(fx, fy, (24 - k * 2) * grow, k < 3 ? FIRE[0] : k < 6 ? FIRE[1] : FIRE[2], 0.9);
+    }
+    glow(w.x, w.y - 8, 10 * grow, RGB.white, 0.8);
   }
 }
 function drawBullets() {
@@ -1533,15 +1749,28 @@ function drawPlayer() {
   const moving = P.onGround && Math.abs(P.vx) > 20;
   const ph = P.run;
   const crouch = P.crouch ? 1 : 0;
-  const air = !P.onGround && !P.climb;
+  const M = P.mantle;
+  const mPull = M && M.t >= M_REACH + M_HANG ? clamp((M.t - M_REACH - M_HANG) / M_PULL, 0, 1) : -1;
+  const air = !P.onGround && !P.climb && !M;
+  const ledge = M ? (M.topY - P.y) / CS : 0; // ledge height in local units
   const bob = moving ? Math.abs(Math.sin(ph)) * -1.5 : Math.sin(time * 2) * 0.4;
   const dy = crouch * 12 + bob;
-  const wind = clamp(Math.abs(P.vx) / RUN, 0, 1.4) + (air ? 0.6 : 0);
+  const wind = M ? (mPull < 0 ? 0.1 : 0.5) : clamp(Math.abs(P.vx) / RUN, 0, 1.4) + (air ? 0.6 : 0) + (P.dropping ? 0.8 : 0);
   const flut = Math.sin(time * 9 + ph) * 2;
   if (P.super > 0) glow(0, -18 + dy * 0.5, 34, RGB.gold, 0.35 + Math.sin(time * 10) * 0.08);
   const body = (col) => {
     // legs
-    if (P.climb) {
+    if (M) {
+      if (mPull < 0) { // dangling, reaching up
+        const sw = Math.sin(time * 14) * 1.5;
+        limb(col, 3, [-1, -14, -2 + sw, -6, -3 + sw, 1]);
+        limb(col, 3, [1, -14, 2 - sw, -6, 1 - sw, 2]);
+      } else { // knee hooks over the ledge, then pushes up
+        const kk = mPull;
+        limb(col, 3, [1, -14, 7, -20 + kk * 8, 6 + kk * 2, -12 + kk * 12]);
+        limb(col, 3, [-1, -14, -4, -8 + kk * 2, -6 + kk * 4, -1 - kk * 1]);
+      }
+    } else if (P.climb) {
       const c = Math.sin(P.climbPh) * 4;
       limb(col, 3, [-2, -14, -3, -7 + c, -2, 0 + c]);
       limb(col, 3, [2, -14, 3, -7 - c, 2, 0 - c]);
@@ -1584,6 +1813,16 @@ function drawPlayer() {
   let ang;
   const a = P.atk;
   const shoulderX = 1, shoulderY = -25 + dy;
+  if (M) {
+    // both hands reach for, then grip, the top of the girder
+    const hy = mPull < 0 ? Math.max(ledge, -46) : ledge;
+    const hxB = mPull < 0 ? 0 : 3, hxF = mPull < 0 ? 4 : 7;
+    sil(col => { limb(col, 2.6, [-1, shoulderY, hxB, hy]); limb(col, 2.6, [shoulderX, shoulderY, hxF, hy]); }, '#0a0912');
+    if (M.grabbed && mPull < 0) glow(hxF, hy, 6, RGB.gold, 0.6);
+    drawScimitar(hxF, hy, mPull < 0 ? -1.9 : 2.7);
+    ctx.restore();
+    return;
+  }
   if (a) {
     const arc = a.def.arc, t = clamp(a.t / (a.def.dur * 0.62), 0, 1);
     ang = lerp(arc.a0, arc.a1, easeOut(t));
@@ -1888,6 +2127,11 @@ function drawHUD() {
     ctx.fillStyle = '#ffd36a'; ctx.fillRect(hx, hy + hh + 3, hw * (P.super / 9), 3);
     txt('SUPER', hx + hw + 4, hy + hh + 5, 6, '#ffd36a', 'left');
   }
+  if (P.weapon) {
+    const c = P.weapon.type === 'laser' ? '#ff8cf0' : '#ffa64a';
+    ctx.fillStyle = c; ctx.fillRect(hx, hy + hh + 8, hw * (P.weapon.t / 14), 3);
+    txt(P.weapon.type === 'laser' ? 'LASER' : 'FLAME', hx + hw + 4, hy + hh + 10, 6, c, 'left');
+  }
   // score
   txt('SCORE', 268, 9, 7, 'rgba(255,230,200,0.75)', 'right');
   txtGlow(String(score).padStart(7, '0'), 268, 22, 14, '#fff4dc', 'rgba(255,170,80,0.8)', 'right', 700);
@@ -1896,10 +2140,10 @@ function drawHUD() {
   // level / floor line
   const arrow = Lv.up ? '▲' : '▼';
   const fl = P.climb ? (P.ladder.lower + 1) : P.floor + 1;
-  txt(`LV ${levelNum}  ${arrow} ${Lv.up ? 'ASCEND' : 'DESCEND'}  FLOOR ${fl}/${Lv.floors}`, 12, 42, 7.5, 'rgba(255,230,200,0.85)', 'left', 500);
+  txt(`LV ${levelNum}  ${arrow} ${Lv.up ? 'ASCEND' : 'DESCEND'}  FLOOR ${fl}/${Lv.floors}`, 12, 46, 7.5, 'rgba(255,230,200,0.85)', 'left', 500);
   if (chain >= 3) {
     const mult = Math.min(5, 1 + Math.floor(chain / 3));
-    txtGlow(`x${mult} COMBO`, VW - 12, 42, 10, '#ffe08a', 'rgba(255,140,40,0.9)', 'right', 900);
+    txtGlow(`x${mult} COMBO`, VW - 12, 46, 10, '#ffe08a', 'rgba(255,140,40,0.9)', 'right', 900);
   }
   // goal pointer when off screen
   const gx = Lv.goal.x - cam.x, gy = floorY(Lv.goal.floor) - 30 - cam.y;
@@ -2106,6 +2350,7 @@ function drawTitle() {
     'ONLY VEIL, LAST BLADE OF THE SHROUD ORDER, REMAINS.',
     'CLIMB TO LIGHT THE BEACONS. DESCEND TO CUT THE HIVE.',
     'DRAG TO MOVE  ·  TAP TO SLASH  ·  FLICK TO AIM',
+    'UP TWICE TO LEAP A GIRDER  ·  DOWN TWICE TO DROP',
   ];
   const idx = Math.floor(time / 3.2) % story.length;
   const ka = Math.min(1, (time % 3.2) / 0.4, (3.2 - time % 3.2) / 0.4);
@@ -2143,6 +2388,7 @@ function drawWorld() {
   drawPlayer();
   drawSwing();
   drawBullets();
+  drawWeapons();
   drawParts();
   for (const p of popups) {
     ctx.globalAlpha = 1 - p.t / p.life;
@@ -2196,12 +2442,13 @@ function drawTutorial() {
   if (!showTutorial || state !== 'play') return;
   const a = Math.min(1, tutorialT / 0.5);
   ctx.globalAlpha = a;
-  panel(VW / 2 - 140, 58, 280, 96);
+  panel(VW / 2 - 140, 58, 280, 115);
   const rows = [
     ['DRAG', 'run  ·  up: climb ladder or jump  ·  down: crouch'],
+    ['UP ×2', 'leap to the girder above  ·  DOWN ×2: drop below'],
     ['TAP', 'slash the nearest bug (it picks the swing)'],
     ['FLICK', 'aimed slash: ← → lunge  ↑ rising  ↓ low sweep'],
-    ['DODGE', 'jump low orbs, crouch under high ones'],
+    ['GRAB', 'pink LASER and orange FLAME pickups fire on tap'],
   ];
   rows.forEach((r, i) => {
     txt(r[0], VW / 2 - 128, 76 + i * 19, 8.5, '#ffd27a', 'left', 900);
