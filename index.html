@@ -289,6 +289,45 @@
       .bulwark::after { animation: none; display: none; }
     }
 
+    /* ---- OVERCLOCK: a live wall crackling, then the clock running out in red ---- */
+    .overclock {
+      position: relative;
+      display: inline-block;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffd08a;
+      padding: .45em .7em .45em 1em;
+      background: rgba(4,9,15,.65);
+      border-top: 2px solid rgba(122,232,255,.85);
+      border-bottom: 2px solid rgba(122,232,255,.85);
+      text-shadow: 0 0 8px rgba(255,170,60,.7);
+      animation: overclock-live 4s infinite steps(1);
+    }
+    .overclock:hover, .overclock:focus-visible {
+      outline: none;
+      color: #fff;
+      background: rgba(30,12,16,.85);
+      animation-duration: 1.2s;
+    }
+    @keyframes overclock-live {
+      0%, 100% { border-color: rgba(122,232,255,.85); box-shadow: none; }
+      12% { border-color: rgba(200,250,255,1); box-shadow: 0 0 10px rgba(122,232,255,.6); }
+      14% { border-color: rgba(122,232,255,.5); box-shadow: none; }
+      38% { border-color: rgba(200,250,255,1); box-shadow: 0 0 8px rgba(122,232,255,.5); }
+      40% { border-color: rgba(122,232,255,.85); box-shadow: none; }
+      80% { border-color: #ff3a50; box-shadow: 0 0 14px rgba(255,40,60,.7); color: #ffb0b8; }
+      84% { border-color: rgba(122,232,255,.85); box-shadow: none; color: #ffd08a; }
+      88% { border-color: #ff3a50; box-shadow: 0 0 14px rgba(255,40,60,.7); color: #ffb0b8; }
+      92% { border-color: rgba(122,232,255,.85); box-shadow: none; color: #ffd08a; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .overclock { animation: none; }
+    }
+
     /* ---- Text sections ---- */
     .poc, .world {
       max-width: 1100px;
@@ -374,6 +413,7 @@
       <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
       <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
       <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
+      <a class="overclock" href="overclock/" aria-label="Play OVERCLOCK, an arcade game">‽ OVERCLOCK</a>
     </nav>
     <div class="title">
       <h1>Interrobang</h1>
