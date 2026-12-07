@@ -30,8 +30,8 @@ const store = {
 // south wall, the exit somewhere in the north wall.
 const RW = 14, RH = 22, HW = RW / 2, HH = RH / 2;
 const WT = 0.5, WH = 1.15, DOOR = 2.4;   // wall thickness and height; door width
-const SHIP_R = 0.36, ROBOT_R = 0.45, MASTER_R = 1.0;
-const SHIP_Y = 0.55, SPEED = 6.2;
+const PLAYER_R = 0.34, ROBOT_R = 0.45, MASTER_R = 1.0;
+const GUN_Y = 1.05, SPEED = 4.8;   // shots fly at the gun's height; walking pace
 const START_Z = HH - 1.7;
 
 // rectangles on the floor: { x0, x1, z0, z1 }
@@ -44,7 +44,7 @@ const inRect = (r, x, z, pad = 0) => x >= r.x0 - pad && x <= r.x1 + pad && z >= 
 const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0;
 
 // ---------------------------------------------------------------- room layouts
-// Inner walls run along a coarse grid, so there is always room to fly between
+// Inner walls run along a coarse grid, so there is always room to walk between
 // them. Each layout is checked: there must be a way from the entrance to the exit.
 const GX = [-7, -4.2, -1.4, 1.4, 4.2, 7], GZ = [];
 for (let i = 0; i <= 8; i++) GZ.push(-HH + i * (RH / 8));
@@ -54,7 +54,7 @@ const CS = 0.25, CW = Math.round(RW / CS), CH = Math.round(RH / CS);
 const cellOf = (x, z) => clamp(Math.floor((z + HH) / CS), 0, CH - 1) * CW + clamp(Math.floor((x + HW) / CS), 0, CW - 1);
 
 function reachMap(walls, exitX) {
-  const blocked = new Uint8Array(CW * CH), rad = SHIP_R + 0.15;
+  const blocked = new Uint8Array(CW * CH), rad = PLAYER_R + 0.15;
   for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
     const x = -HW + (i + 0.5) * CS, z = -HH + (j + 0.5) * CS;
     let b = x < -HW + rad || x > HW - rad || z > HH - rad || (z < -HH + rad && Math.abs(x - exitX) > DOOR / 2 - rad);
@@ -110,7 +110,7 @@ function genRoom(n) {
     }
     if (robots.length < nRobots - 2) continue;
 
-    // power-ups: somewhere you can fly to
+    // power-ups: somewhere you can walk to
     const nPow = n >= 3 ? 2 : 1, pows = [];
     for (let g = 0; pows.length < nPow && g < 600; g++) {
       const x = rand(-HW + 1, HW - 1), z = rand(-HH + 1.2, HH - 2.5);
@@ -134,9 +134,9 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x04060c);
 const camera = new THREE.PerspectiveCamera(32, 1, 1, 200);
 // The camera looks down on the room from the south, tipped so the walls show
-// their height. It drifts a little with the ship; the view is corrected so the
+// their height. It drifts a little with the player; the view is corrected so the
 // room stays put on screen and only the depth shifts.
-const TILT = 0.5, CAM_D = 34;
+const TILT = 0.6, CAM_D = 34;
 const camBase = new THREE.Vector3(0, Math.cos(TILT) * CAM_D, Math.sin(TILT) * CAM_D);
 camera.position.copy(camBase);
 camera.lookAt(0, 0, 0);
@@ -346,7 +346,7 @@ function zapArc(x, y, z, len, color = 0x9af4ff) {
 const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
 const phong = (color, opts = {}) => new THREE.MeshPhongMaterial({ color, flatShading: true, shininess: 70, specular: 0x9aa8c0, ...opts });
 
-// a soft round shadow under things that hover
+// a soft round shadow under people, robots and things that float
 const shadowTex = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -441,40 +441,51 @@ function wallMesh(r, live = liveMat, halo = true) {
 }
 const disposeTree = o => o.traverse(c => { if (c.geometry && c.geometry !== shadowGeo && c.geometry !== chunkGeo && c.geometry !== debrisGeo && !c.userData.sharedGeo) c.geometry.dispose(); });
 
-// ---------------------------------------------------------------- the ship
-// A little hover fighter. Its nose points north at rest (-z).
-function buildShip() {
+// ---------------------------------------------------------------- the player
+// A person in a light armoured suit and a helmet with a cyan visor, carrying a
+// blaster in both hands. Faces north at rest (-z). Built from jointed parts so
+// the legs and arms can swing as they walk.
+function buildPlayer() {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const hull = phong(0xc4cede), dark = phong(0x343c52, { shininess: 30 }), accent = phong(0x26c0f0, { emissive: 0x062838 });
-  // the hull: a long flattened diamond
-  const h = new THREE.Mesh(new THREE.OctahedronGeometry(0.5, 0), hull);
-  h.scale.set(0.55, 0.32, 1.15); body.add(h);
-  // swept wings
+  const suit = phong(0x34405a, { shininess: 40 }), plate = phong(0xc4cede), dark = phong(0x22283a, { shininess: 30 });
+  const accent = phong(0x26c0f0, { emissive: 0x0a3a50 });
+  const visor = new THREE.MeshPhongMaterial({ color: 0x0a2a40, emissive: 0x1890c0, specular: 0xffffff, shininess: 120, flatShading: true });
+  const hips = new THREE.Group(); hips.position.y = 0.62; body.add(hips);
+  hips.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.2), dark));
+  // legs: a thigh from the hip, a shin from the knee, a boot
+  const legs = [];
   for (const s of [-1, 1]) {
-    const wgeo = new THREE.BufferGeometry();
-    const P = [0, 0.02, -0.15, s * 0.78, -0.02, 0.38, 0, 0.02, 0.42, 0, -0.06, -0.1, s * 0.78, -0.06, 0.38, 0, -0.06, 0.42];
-    wgeo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-    wgeo.setIndex(s > 0 ? [0, 2, 1, 3, 4, 5, 0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4] : [0, 1, 2, 3, 5, 4, 0, 4, 1, 0, 3, 4, 1, 5, 2, 1, 4, 5]);
-    wgeo.computeVertexNormals();
-    body.add(new THREE.Mesh(wgeo, hull));
-    const tip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.3), accent);
-    tip.position.set(s * 0.76, 0.06, 0.34); body.add(tip);
-    const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.42, 6).rotateX(Math.PI / 2), dark);
-    pod.position.set(s * 0.3, -0.04, 0.2); body.add(pod);
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.36, 6).rotateX(-Math.PI / 2), additive(0x50d8ff, 0.85));
-    flame.position.set(s * 0.3, -0.04, 0.6); body.add(flame);
-    (g.userData.flames ||= []).push(flame);
+    const thigh = new THREE.Group(); thigh.position.set(s * 0.1, -0.04, 0); hips.add(thigh);
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.3, 0.15), suit); t.position.y = -0.15; thigh.add(t);
+    const knee = new THREE.Group(); knee.position.y = -0.3; thigh.add(knee);
+    const sh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.27, 0.13), plate); sh.position.y = -0.13; knee.add(sh);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.07, 0.24), dark); boot.position.set(0, -0.27, -0.04); knee.add(boot);
+    legs.push({ thigh, knee });
   }
-  // cockpit and gun
-  const glass = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), new THREE.MeshPhongMaterial({ color: 0x0a2a40, emissive: 0x1880b0, specular: 0xffffff, shininess: 120, flatShading: true }));
-  glass.scale.set(0.9, 0.7, 1.6); glass.position.set(0, 0.14, -0.08); body.add(glass);
-  const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.4, 5).rotateX(Math.PI / 2), dark);
-  gun.position.set(0, -0.02, -0.68); body.add(gun);
-  // the hover glow underneath
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x40d0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
-  pad.position.y = -SHIP_Y + 0.03; g.add(pad);
-  body.scale.setScalar(0.95);
-  g.userData.body = body; g.userData.pad = pad;
+  // upper body
+  const torso = new THREE.Group(); torso.position.y = 0.66; body.add(torso);
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.36, 0.22), plate); chest.position.y = 0.2; torso.add(chest);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 0.18), suit); belly.position.y = 0.02; torso.add(belly);
+  const light = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.02), accent); light.position.set(0, 0.25, -0.12); torso.add(light);
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.3, 0.12), dark); pack.position.set(0, 0.2, 0.16); torso.add(pack);
+  const head = new THREE.Group(); head.position.y = 0.5; torso.add(head);
+  const helm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 1), plate); helm.scale.set(1, 1.08, 1.05); head.add(helm);
+  const v = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.06), visor); v.position.set(0, 0.01, -0.13); head.add(v);
+  // arms: both hold the blaster out in front
+  const arms = [];
+  for (const s of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(s * 0.25, 0.33, 0); torso.add(sh);
+    const up = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.24, 0.11), suit); up.position.y = -0.11; sh.add(up);
+    const el = new THREE.Group(); el.position.y = -0.22; sh.add(el);
+    const fo = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.22, 0.1), plate); fo.position.y = -0.1; el.add(fo);
+    arms.push({ sh, el, s });
+  }
+  const gun = new THREE.Group(); gun.position.set(0.05, 0.12, -0.3); torso.add(gun);
+  gun.add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.34), dark));
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.18, 6).rotateX(Math.PI / 2), plate); barrel.position.z = -0.24; gun.add(barrel);
+  const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.03), accent); muzzle.position.set(0, 0.06, -0.08); gun.add(muzzle);
+  body.scale.setScalar(1.4);
+  g.userData = { body, hips, torso, head, legs, arms, gun };
   return g;
 }
 
@@ -644,6 +655,7 @@ const sfx = {
   power: () => { [0, 0.06, 0.12, 0.18].forEach((w, i) => tone('square', [660, 880, 1100, 1320][i], [660, 880, 1100, 1320][i], 0.08, 0.045, w)); },
   time: () => { [0, 0.08, 0.16].forEach((w, i) => tone('triangle', [1047, 1319, 1568][i], [1047, 1319, 1568][i], 0.18, 0.08, w)); },
   start: () => { [0, 0.09, 0.18].forEach((w, i) => tone('triangle', [392, 523, 659][i], [392, 523, 659][i], 0.16, 0.08, w)); },
+  step: n => noise(0.05, 0.035, 'bandpass', n % 2 ? 700 : 560, 300, 3),
   whoosh: () => noise(0.6, 0.15, 'bandpass', 400, 2400, 2),
   shut: () => { tone('square', 140, 70, 0.15, 0.08); noise(0.12, 0.1, 'lowpass', 900, 200); },
 };
@@ -690,8 +702,8 @@ const G = {
   timer: 30, dread: false, dreadT: 0, beatT: 0, fireCD: 0, shake: 0, plodT: 0, plodN: 0,
   wake: 0, cleared: false, shutter: 0, def: null,
 };
-const ship = { x: 0, z: START_Z, vx: 0, vz: 0, yaw: 0, yawRate: 0, fx: 0, fz: -1, alive: true, group: buildShip(), shadow: blobShadow(1.3), accel: 0 };
-scene.add(ship.group); scene.add(ship.shadow);
+const player = { x: 0, z: START_Z, vx: 0, vz: 0, yaw: 0, yawRate: 0, fx: 0, fz: -1, alive: true, group: buildPlayer(), shadow: blobShadow(1.2), walk: 0, stepN: 0, accel: 0 };
+scene.add(player.group); scene.add(player.shadow);
 let robots = [], bolts = [], powerups = [], solids = [], liveWalls = [];
 let masterBot = null;
 const roomGroup = new THREE.Group(); scene.add(roomGroup);
@@ -761,7 +773,7 @@ function clearActors() {
   debris.length = 0; flashes.length = 0;
 }
 
-// put a room in play: walls, robots and power-ups, with the ship about to fly in
+// put a room in play: walls, robots and power-ups, with the player about to walk in
 function startRoom(def) {
   clearActors();
   G.def = def; G.cleared = false; G.shutter = 0;
@@ -781,8 +793,8 @@ function startRoom(def) {
   G.timer = def.time; G.dread = false; G.dreadT = 0; stopDread();
   G.wake = 0; G.fireCD = 0.4; G.plodT = 0;
   robotMats.visor.color.setHex(0x401010);
-  ship.x = 0; ship.z = HH + 2.2; ship.vx = 0; ship.vz = -SPEED * 0.6; ship.yaw = 0; ship.fx = 0; ship.fz = -1;
-  ship.alive = true; ship.group.visible = true; ship.shadow.visible = true;
+  player.x = 0; player.z = HH + 2.2; player.vx = 0; player.vz = -SPEED * 0.6; player.yaw = 0; player.fx = 0; player.fz = -1;
+  player.alive = true; player.group.visible = true; player.shadow.visible = true;
   updateSolids();
 }
 
@@ -805,7 +817,7 @@ function banner(text, small, red) {
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
 function drawLives() {
-  const svg = '<svg viewBox="0 0 16 16"><path d="M8 1 L10 7 L15 11 L10 11 L8 15 L6 11 L1 11 L6 7 Z" fill="#c4cede"/><path d="M8 4 L9 8 L7 8 Z" fill="#40d0ff"/></svg>';
+  const svg = '<svg viewBox="0 0 16 16"><circle cx="8" cy="3" r="2.2" fill="#c4cede"/><rect x="6.6" y="2.4" width="2.8" height="1" fill="#40d0ff"/><path d="M5 6 H11 L10.5 10 H9.5 L10 15 H8.6 L8 11 L7.4 15 H6 L6.5 10 H5.5 Z" fill="#c4cede"/></svg>';
   $('lives').innerHTML = svg.repeat(Math.max(0, G.lives - 1));
 }
 function drawWeapon() { $('weapon').textContent = WEAPONS[G.weapon].name; }
@@ -827,9 +839,9 @@ function showTitle() {
 const fade = on => $('fade').classList.toggle('on', on);
 
 // ---------------------------------------------------------------- input
-// Touch anywhere and push: a stick appears under your thumb, and the ship flies
-// the way you push it, faster the further you push. It keeps facing the last
-// way you pushed, and its guns fire that way on their own.
+// Touch anywhere and push: a stick appears under your thumb, and the player walks
+// the way you push it, breaking into a run the further you push. They keep facing the last
+// way you pushed, and their blaster fires that way on its own.
 const keys = new Set();
 let stick = null;
 const STICK_R = 46;
@@ -917,20 +929,21 @@ function readInput() {
 function fire() {
   const W = WEAPONS[G.weapon];
   G.fireCD = W.cd;
-  const fx = ship.fx, fz = ship.fz, px = -fz, pz = fx;
-  const nx = ship.x + fx * 0.6, nz = ship.z + fz * 0.6;
+  const fx = player.fx, fz = player.fz, px = -fz, pz = fx;
+  const nx = player.x + fx * 0.75, nz = player.z + fz * 0.75;
   for (const [a, off] of W.shots) {
     const c = Math.cos(a), s = Math.sin(a);
     const dx = fx * c - fz * s, dz = fx * s + fz * c;
     const core = new THREE.Mesh(boltGeo, boltMat), halo = new THREE.Mesh(boltHaloGeo, boltHaloMat);
     core.add(halo); core.renderOrder = 3;
     const x = nx + px * off, z = nz + pz * off;
-    core.position.set(x, SHIP_Y, z); core.rotation.y = Math.atan2(-dx, -dz);
+    core.position.set(x, GUN_Y, z); core.rotation.y = Math.atan2(-dx, -dz);
     scene.add(core);
     bolts.push({ x, z, dx, dz, m: core, life: 1.6 });
   }
-  glow.emit(nx, SHIP_Y, nz, fx * 2, 0, fz * 2, 0.1, 0.7, 0.2, 0.6, 0.95, 1, 1, 0, 0);
-  flash(nx, nz, 0x60e0ff, 6, 3.5, 0.08, SHIP_Y + 0.3);
+  glow.emit(nx, GUN_Y, nz, fx * 2, 0, fz * 2, 0.1, 0.7, 0.2, 0.6, 0.95, 1, 1, 0, 0);
+  flash(nx, nz, 0x60e0ff, 6, 3.5, 0.08, GUN_Y + 0.3);
+  player.recoil = 1;
   sfx.shot(G.weapon);
 }
 
@@ -968,16 +981,16 @@ function roomCleared() {
   burst(bx, 0.6, -HH - WT / 2, 0xff4060, 24, 5, 0.35);
   flash(bx, -HH, 0x40ff90, 40, 8, 0.8);
 }
-function killShip(cause) {
-  if (!ship.alive) return;
-  ship.alive = false; ship.group.visible = false; ship.shadow.visible = false;
+function killPlayer(cause) {
+  if (!player.alive) return;
+  player.alive = false; player.group.visible = false; player.shadow.visible = false;
   G.lives--;
-  const { x, z } = ship;
-  burst(x, SHIP_Y, z, 0x60e0ff, 40, 10, 0.45);
-  burst(x, SHIP_Y, z, 0xffb040, 30, 7, 0.4);
+  const { x, z } = player;
+  burst(x, GUN_Y, z, 0x60e0ff, 40, 10, 0.45);
+  burst(x, GUN_Y, z, 0xffb040, 30, 7, 0.4);
   if (cause === 'wall') { for (let i = 0; i < 6; i++) zapArc(x, rand(0.2, 1), z, rand(0.6, 1.4)); sfx.fry(); }
-  smokePuff(x, SHIP_Y, z, 10, 1.1);
-  for (let i = 0; i < 14; i++) spawnDebris(x, SHIP_Y, z, i % 2 ? 0xc4cede : 0x343c52, rand(0.08, 0.18), 8);
+  smokePuff(x, GUN_Y, z, 10, 1.1);
+  for (let i = 0; i < 14; i++) spawnDebris(x, GUN_Y, z, [0xc4cede, 0x34405a, 0x22283a][i % 3], rand(0.07, 0.15), 7);
   flash(x, z, 0xffa040, 90, 10, 0.9);
   G.shake = 0.6;
   sfx.boom();
@@ -988,10 +1001,10 @@ function spawnMaster() {
   const m = buildMaster();
   // it takes shape where you came in, or, if you're still close by, at the point of the room furthest from you
   let x = 0, z = HH - 0.8;
-  if (Math.hypot(ship.x - x, ship.z - z) < 7) {
+  if (Math.hypot(player.x - x, player.z - z) < 7) {
     let bd = -1;
     for (const [cx, cz] of [[-HW + 1.5, -HH + 1.5], [HW - 1.5, -HH + 1.5], [-HW + 1.5, 0], [HW - 1.5, 0], [-HW + 1.5, HH - 1.5], [HW - 1.5, HH - 1.5]]) {
-      const d = Math.hypot(ship.x - cx, ship.z - cz);
+      const d = Math.hypot(player.x - cx, player.z - cz);
       if (d > bd) { bd = d; x = cx; z = cz; }
     }
   }
@@ -1018,66 +1031,86 @@ function takePowerup(p) {
     banner(WEAPONS[G.weapon].name);
     sfx.power();
   }
-  burst(p.x, SHIP_Y, p.z, P.color, 30, 6, 0.35);
+  burst(p.x, GUN_Y, p.z, P.color, 30, 6, 0.35);
   flash(p.x, p.z, P.color, 40, 6, 0.5);
 }
 
 // ---------------------------------------------------------------- update
-function updateShip(dt, st) {
-  const sg = ship.group, body = sg.userData.body;
+function updatePlayer(dt, st) {
+  const sg = player.group, body = sg.userData.body;
   let inp = { x: 0, z: 0, m: 0 };
-  if (st === 'play' && ship.alive) inp = readInput();
+  if (st === 'play' && player.alive) inp = readInput();
   let wvx = inp.x * inp.m * SPEED, wvz = inp.z * inp.m * SPEED;
   if (st === 'enter') { wvx = 0; wvz = -SPEED * 0.55; }
   if (st === 'exit') { wvx = 0; wvz = -SPEED * 0.8; }
   if (st === 'title') { wvx = 0; wvz = 0; }
   const k = 1 - Math.exp(-dt * 10);
-  const ovx = ship.vx, ovz = ship.vz;
-  ship.vx += (wvx - ship.vx) * k; ship.vz += (wvz - ship.vz) * k;
+  const ovx = player.vx, ovz = player.vz;
+  player.vx += (wvx - player.vx) * k; player.vz += (wvz - player.vz) * k;
   // forward acceleration, for the dip
-  const sp = Math.hypot(ship.vx, ship.vz);
-  const acc = ((ship.vx - ovx) * ship.fx + (ship.vz - ovz) * ship.fz) / Math.max(dt, 1e-4);
-  ship.accel += (acc - ship.accel) * (1 - Math.exp(-dt * 8));
-  if (ship.alive) { ship.x += ship.vx * dt; ship.z += ship.vz * dt; }
-  if (inp.m > 0) { ship.fx = inp.x; ship.fz = inp.z; }
-  if (st === 'enter' || st === 'exit') { ship.fx = 0; ship.fz = -1; }
+  const sp = Math.hypot(player.vx, player.vz);
+  const acc = ((player.vx - ovx) * player.fx + (player.vz - ovz) * player.fz) / Math.max(dt, 1e-4);
+  player.accel += (acc - player.accel) * (1 - Math.exp(-dt * 8));
+  if (player.alive) { player.x += player.vx * dt; player.z += player.vz * dt; }
+  if (inp.m > 0) { player.fx = inp.x; player.fz = inp.z; }
+  if (st === 'enter' || st === 'exit') { player.fx = 0; player.fz = -1; }
   // turn toward where it faces; bank into the turn and dip the nose as it speeds up
-  const want = Math.atan2(-ship.fx, -ship.fz);
-  const d = angDiff(ship.yaw, want), turn = d * (1 - Math.exp(-dt * 14));
-  ship.yaw += turn;
-  ship.yawRate += (turn / Math.max(dt, 1e-4) - ship.yawRate) * (1 - Math.exp(-dt * 10));
-  const hover = Math.sin(G.t * 3.1) * 0.05;
-  sg.position.set(ship.x, SHIP_Y + hover, ship.z);
-  sg.rotation.y = ship.yaw;
-  // sideways slide relative to the nose banks it too
-  const side = ship.vx * -ship.fz + ship.vz * ship.fx;
-  body.rotation.order = 'YXZ';
-  body.rotation.z = clamp(ship.yawRate * 0.09 - side * 0.04, -0.7, 0.7);
-  body.rotation.x = clamp(-sp / SPEED * 0.14 - ship.accel * 0.012, -0.45, 0.3);
-  if (st === 'title') { body.rotation.z = Math.sin(G.t * 0.8) * 0.12; body.rotation.x = Math.sin(G.t * 1.1) * 0.05; }
-  for (const f of sg.userData.flames) f.scale.set(1, 1, 0.6 + sp / SPEED * 0.9 + Math.random() * 0.2);
-  sg.userData.pad.material.opacity = 0.4 + Math.sin(G.t * 9) * 0.08;
-  ship.shadow.position.set(ship.x, 0.02, ship.z);
-  if (ship.alive && st !== 'title') reqLight(ship.x, 0.5, ship.z, 0x40c8ff, 2.5, 3.5);
+  const want = Math.atan2(-player.fx, -player.fz);
+  const d = angDiff(player.yaw, want), turn = d * (1 - Math.exp(-dt * 14));
+  player.yaw += turn;
+  player.yawRate += (turn / Math.max(dt, 1e-4) - player.yawRate) * (1 - Math.exp(-dt * 10));
+  sg.position.set(player.x, 0, player.z);
+  sg.rotation.y = player.yaw;
+  // the walk: legs and arms swing, the body bobs, in step with the distance covered
+  const u = sg.userData, run = clamp(sp / SPEED, 0, 1);
+  const before = Math.floor(player.walk / Math.PI);
+  player.walk += sp * dt * 2.7;
+  if (Math.floor(player.walk / Math.PI) !== before && st === 'play' && run > 0.2) sfx.step(player.stepN++);
+  const ph = player.walk, sw = Math.sin(ph) * (0.25 + 0.55 * run) * Math.min(1, sp * 2);
+  u.legs.forEach((l, i) => {
+    const s = i ? -sw : sw;
+    l.thigh.rotation.x = s;
+    l.knee.rotation.x = -Math.max(0, -Math.sin(ph + (i ? Math.PI : 0))) * (0.3 + 0.8 * run) * Math.min(1, sp * 2);
+  });
+  // arms hold the blaster forward, rocking a little with the stride
+  for (const a of u.arms) {
+    a.sh.rotation.x = 1.15 + sw * 0.15 * a.s;
+    a.sh.rotation.z = -a.s * 0.12;
+    a.el.rotation.x = 0.35;
+    a.sh.rotation.y = a.s * 0.15;
+  }
+  u.body.position.y = Math.abs(Math.cos(ph)) * 0.05 * run * Math.min(1, sp * 2) + (1 - run) * Math.sin(G.t * 2) * 0.008;
+  u.torso.rotation.y = -sw * 0.15;
+  // lean into the turn, and forward into the run (further as it speeds up)
+  const side = player.vx * -player.fz + player.vz * player.fx;
+  u.body.rotation.order = 'YXZ';
+  u.body.rotation.z = clamp(player.yawRate * 0.06 - side * 0.03, -0.45, 0.45);
+  u.body.rotation.x = clamp(-run * 0.18 - player.accel * 0.012, -0.45, 0.2);
+  u.gun.position.z = -0.3 + (player.recoil || 0) * 0.06;
+  player.recoil = Math.max(0, (player.recoil || 0) - dt * 12);
+  if (st === 'title') { u.body.rotation.z = 0; u.body.rotation.x = 0; u.head.rotation.y = Math.sin(G.t * 0.6) * 0.5; }
+  else u.head.rotation.y = 0;
+  player.shadow.position.set(player.x, 0.02, player.z);
+  if (player.alive && st !== 'title') reqLight(player.x, 1.0, player.z, 0x40c8ff, 2.0, 3);
 
-  if (st === 'play' && ship.alive) {
+  if (st === 'play' && player.alive) {
     // walls, the closed exit and the shutter are deadly
-    for (const r of solids) if (circleHitsRect(r, ship.x, ship.z, SHIP_R)) { killShip('wall'); return; }
+    for (const r of solids) if (circleHitsRect(r, player.x, player.z, PLAYER_R)) { killPlayer('wall'); return; }
     G.fireCD -= dt;
     if (G.fireCD <= 0) fire();
     // out through the open exit
-    if (G.cleared && ship.z < -HH - 0.15) { G.state = 'exit'; G.stateT = 0; sfx.whoosh(); }
+    if (G.cleared && player.z < -HH - 0.15) { G.state = 'exit'; G.stateT = 0; sfx.whoosh(); }
   }
 }
 
 function updateRobots(dt, st) {
-  const awake = st === 'play' && G.wake >= 1 && ship.alive;
+  const awake = st === 'play' && G.wake >= 1 && player.alive;
   const speed = Math.min(0.9 + (G.room - 1) * 0.07, 1.9);
   for (let i = robots.length - 1; i >= 0; i--) {
     const r = robots[i], u = r.m.userData;
     if (awake) {
-      // a slow, plodding walk straight at the ship, swaying a little off line
-      const dx = ship.x - r.x, dz = ship.z - r.z, D = Math.hypot(dx, dz) || 1;
+      // a slow, plodding walk straight at the player, swaying a little off line
+      const dx = player.x - r.x, dz = player.z - r.z, D = Math.hypot(dx, dz) || 1;
       const wob = Math.sin(G.t * 0.6 + r.seed) * 0.35, c = Math.cos(wob), s = Math.sin(wob);
       let ux = dx / D * c - dz / D * s, uz = dx / D * s + dz / D * c;
       let sx = 0, sz = 0;
@@ -1104,7 +1137,7 @@ function updateRobots(dt, st) {
     r.m.rotation.y = r.yaw;
     if (awake) {
       for (const w of solids) if (circleHitsRect(w, r.x, r.z, ROBOT_R)) { killRobot(r, true); break; }
-      if (robots.includes(r) && Math.hypot(r.x - ship.x, r.z - ship.z) < ROBOT_R + SHIP_R) { killShip('robot'); return; }
+      if (robots.includes(r) && Math.hypot(r.x - player.x, r.z - player.z) < ROBOT_R + PLAYER_R) { killPlayer('robot'); return; }
     }
   }
   // footfalls: one clank for the whole crowd, in time
@@ -1145,11 +1178,11 @@ function updateMaster(dt, st) {
     M.m.scale.setScalar(1);
     if (st === 'play' || st === 'dead') {
       M.speed = Math.min(5, M.speed + dt * 0.05);   // the longer you stall, the faster it comes
-      if (ship.alive && st === 'play') {
-        const dx = ship.x - M.x, dz = ship.z - M.z, D = Math.hypot(dx, dz) || 1;
+      if (player.alive && st === 'play') {
+        const dx = player.x - M.x, dz = player.z - M.z, D = Math.hypot(dx, dz) || 1;
         M.x += dx / D * M.speed * dt; M.z += dz / D * M.speed * dt;
         M.yaw = Math.atan2(-dx, -dz);
-        if (D < MASTER_R + SHIP_R - 0.15) killShip('master');
+        if (D < MASTER_R + PLAYER_R - 0.15) killPlayer('master');
       }
     }
     // crackling where it passes through a wall
@@ -1177,8 +1210,8 @@ function updateBolts(dt) {
       for (const w of solids) if (inRect(w, b.x, b.z, 0.03)) {
         // sparks off the wall, and its edges catch the light
         hit = true;
-        burst(b.x - b.dx * 0.1, SHIP_Y, b.z - b.dz * 0.1, 0xb0f4ff, 6, 3.5, 0.2);
-        flash(b.x - b.dx * 0.3, b.z - b.dz * 0.3, 0x80e0ff, 14, 3.5, 0.15, SHIP_Y + 0.2);
+        burst(b.x - b.dx * 0.1, GUN_Y, b.z - b.dz * 0.1, 0xb0f4ff, 6, 3.5, 0.2);
+        flash(b.x - b.dx * 0.3, b.z - b.dz * 0.3, 0x80e0ff, 14, 3.5, 0.15, GUN_Y + 0.2);
         sfx.wallHit();
         break;
       }
@@ -1187,14 +1220,14 @@ function updateBolts(dt) {
       if (!hit && masterBot && masterBot.t > 1.6 && !masterBot.out && Math.hypot(masterBot.x - b.x, masterBot.z - b.z) < MASTER_R) {
         // shots can't hurt it: they glance off its plating in red sparks
         hit = true;
-        burst(b.x, SHIP_Y + 0.6, b.z, 0xff6070, 8, 4, 0.25);
+        burst(b.x, GUN_Y + 0.6, b.z, 0xff6070, 8, 4, 0.25);
         flash(b.x, b.z, 0xff4050, 20, 4, 0.15, 1.2);
         sfx.wallHit();
       }
     }
     if (hit || b.life <= 0 || Math.abs(b.x) > HW + 3 || Math.abs(b.z) > HH + 3) { scene.remove(b.m); bolts.splice(i, 1); continue; }
-    b.m.position.set(b.x, SHIP_Y, b.z);
-    reqLight(b.x, SHIP_Y + 0.15, b.z, 0x50d8ff, 3.2, 3);
+    b.m.position.set(b.x, GUN_Y, b.z);
+    reqLight(b.x, GUN_Y + 0.15, b.z, 0x50d8ff, 3.2, 3);
   }
 }
 
@@ -1208,7 +1241,7 @@ function updatePowerups(dt, st) {
     u.spin.rotation.y += dt * 2.2;
     u.halo.material.opacity = 0.14 + Math.sin(p.t * 6) * 0.05;
     reqLight(p.x, 0.8, p.z, POWER[p.type].color, 3, 3);
-    if (st === 'play' && ship.alive && Math.hypot(p.x - ship.x, p.z - ship.z) < 0.85) {
+    if (st === 'play' && player.alive && Math.hypot(p.x - player.x, p.z - player.z) < 0.85) {
       takePowerup(p); scene.remove(p.m); powerups.splice(i, 1);
     }
   }
@@ -1245,8 +1278,8 @@ function update(dt) {
   const st = G.state;
 
   if (st === 'enter') {
-    if (ship.z <= START_Z) {
-      ship.z = START_Z; ship.vz = 0;
+    if (player.z <= START_Z) {
+      player.z = START_Z; player.vz = 0;
       G.state = 'play'; G.stateT = 0;
     }
   }
@@ -1276,7 +1309,7 @@ function update(dt) {
     if (!masterBot && G.dreadT > 2.6 && st === 'play') spawnMaster();
   }
 
-  updateShip(dt, G.state);
+  updatePlayer(dt, G.state);
   updateRobots(dt, G.state);
   updateMaster(dt, G.state);
   updateBolts(dt);
@@ -1315,8 +1348,8 @@ function update(dt) {
   glow.update(dt); smoke.update(dt);
   updateFlashes(dt);
 
-  // the camera drifts a little with the ship, so the depth shows
-  const camTX = camBase.x + clamp(ship.x, -HW, HW) * 0.14;
+  // the camera drifts a little with the player, so the depth shows
+  const camTX = camBase.x + clamp(player.x, -HW, HW) * 0.14;
   camera.position.x += (camTX - camera.position.x) * (1 - Math.exp(-dt * 3));
   G.shake = Math.max(0, G.shake - dt * 1.6);
   const s = G.shake * G.shake * 0.05;
@@ -1356,8 +1389,8 @@ window.addEventListener('resize', resize);
 resize();
 // the title screen shows the first room, its robots still switched off
 startRoom(genRoom(1));
-ship.z = START_Z; ship.vz = 0; G.shutter = 1;
+player.z = START_Z; player.vz = 0; G.shutter = 1;
 showTitle();
 setMuted(muted);
 requestAnimationFrame(frame);
-window.__overclock = { G, ship, robots: () => robots, master: () => masterBot, powerups: () => powerups, solids: () => solids, startGame, genRoom, killRobot, spawnMaster };
+window.__overclock = { camera, fit, updateProjection, G, player, robots: () => robots, master: () => masterBot, powerups: () => powerups, solids: () => solids, startGame, genRoom, killRobot, spawnMaster };
