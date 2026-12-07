@@ -1097,7 +1097,8 @@ function updatePlayer(dt, st) {
     // walls, the closed exit and the shutter are deadly
     for (const r of solids) if (circleHitsRect(r, player.x, player.z, PLAYER_R)) { killPlayer('wall'); return; }
     G.fireCD -= dt;
-    if (G.fireCD <= 0) fire();
+    // once the room is clear there is nothing left to shoot, so the blaster stops
+    if (G.fireCD <= 0 && !G.cleared) fire();
     // out through the open exit
     if (G.cleared && player.z < -HH - 0.15) { G.state = 'exit'; G.stateT = 0; sfx.whoosh(); }
   }

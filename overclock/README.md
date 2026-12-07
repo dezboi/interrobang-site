@@ -8,7 +8,7 @@ Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and We
 | Touch | Keys | Action |
 |---|---|---|
 | Touch anywhere and push | Arrows / WASD | Walk. A stick appears under your thumb; push further to break into a run. Let go to stop |
-| (automatic) | | Your blaster fires on its own, the way you face: the last way you pushed |
+| (automatic) | | Your blaster fires on its own, the way you face: the last way you pushed. It stops once the room is clear |
 | Tap | Enter / Space | Start, play again |
 | | P / Esc, M | Pause, mute |
 
@@ -16,7 +16,7 @@ Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and We
 - **You walk in** through the entrance at the bottom. An amber shutter closes behind you, and it's live like the walls.
 - **The robots switch on** a moment later (their visors light red) and start plodding straight at you, swaying a little off line. A robot that touches a wall is destroyed. A robot that touches you destroys you.
 - **The clock** starts when the robots switch on: about 30 seconds in room 1, more in rooms with more robots. It ticks in the last five seconds.
-- **The exit** at the top is sealed by a red barrier (deadly too) until every robot is gone. Then it opens, green arrows show the way, and the time left on the clock becomes a bonus (10 points a second).
+- **The exit** at the top is sealed by a red barrier (deadly too) until every robot is gone. Then it opens, your blaster stops firing, green arrows show the way, and the time left on the clock becomes a bonus (10 points a second).
 - **Too slow:** when the clock hits zero, a low droning dread and a heartbeat start, and after a few seconds the Master Robot materializes where you came in (or, if you're still near the entrance, at the far side of the room). It floats over the walls and through them, straight at you, a little faster the longer it's out. Shots can't hurt it. Its red glow lights up everything it passes. It stays after the room is clear, so get out.
 
 Every room's layout is made fresh, with more robots and a little more speed as you go (5 robots in room 1, up to 13). Every layout is checked so there's always a way from the entrance to the exit.
