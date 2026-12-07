@@ -969,6 +969,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { setPaused(true); if (actx) actx.suspend(); }
   else if (actx && !G.paused) actx.resume();
 });
+window.addEventListener('pagehide', () => { if (actx) actx.suspend(); });
+
 
 // ---------------------------------------------------------------- weapons
 function fireLaser() {
