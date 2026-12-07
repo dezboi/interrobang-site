@@ -120,12 +120,21 @@
     }
 
     /* ---- HIVEFALL: a stray signal glitching through the top of the page ---- */
-    .glitch {
+    /* the arcade-game buttons sit side by side at the top of the page */
+    .signals {
       position: absolute;
       top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
       z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 10px;
+    }
+    .glitch {
+      position: relative;
       display: inline-block;
       font-family: "Exo 2", system-ui, sans-serif;
       font-weight: 700;
@@ -160,12 +169,12 @@
     .glitch:hover::before, .glitch:hover::after,
     .glitch:focus-visible::before, .glitch:focus-visible::after { animation-duration: .35s; }
     @keyframes glitch-jitter {
-      0%, 86%, 100% { transform: translateX(-50%); opacity: 1; }
-      87% { transform: translateX(calc(-50% + 4px)) skewX(-12deg); opacity: .7; }
-      88% { transform: translateX(calc(-50% - 6px)); opacity: 1; }
-      90% { transform: translateX(calc(-50% + 2px)) skewX(8deg); opacity: .4; }
-      92% { transform: translateX(-50%); opacity: 1; }
-      95% { transform: translateX(calc(-50% - 3px)); opacity: .85; }
+      0%, 86%, 100% { transform: none; opacity: 1; }
+      87% { transform: translateX(4px) skewX(-12deg); opacity: .7; }
+      88% { transform: translateX(-6px); opacity: 1; }
+      90% { transform: translateX(2px) skewX(8deg); opacity: .4; }
+      92% { transform: none; opacity: 1; }
+      95% { transform: translateX(-3px); opacity: .85; }
     }
     @keyframes glitch-slice-a {
       0%, 86%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: none; }
@@ -183,6 +192,49 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .glitch, .glitch::before, .glitch::after { animation: none; }
+    }
+
+    /* ---- RIFTWING: a ship streaking past, its engine light sweeping across ---- */
+    .rift {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #c8f6ff;
+      padding: .45em .7em .45em 1em;
+      background: linear-gradient(180deg, rgba(20,8,40,.7), rgba(4,9,15,.6));
+      border-top: 1px solid rgba(110,215,255,.55);
+      border-bottom: 1px solid rgba(255,90,180,.55);
+      text-shadow: 0 0 8px rgba(90,220,255,.85);
+    }
+    .rift::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: -40%;
+      width: 35%;
+      background: linear-gradient(90deg, rgba(110,215,255,0), rgba(160,240,255,.45), rgba(255,120,200,0));
+      transform: skewX(-20deg);
+      animation: rift-sweep 3.6s infinite ease-in;
+      pointer-events: none;
+    }
+    .rift:hover, .rift:focus-visible {
+      outline: none;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(40,16,70,.85), rgba(10,30,50,.8));
+    }
+    .rift:hover::after, .rift:focus-visible::after { animation-duration: .9s; }
+    @keyframes rift-sweep {
+      0%, 70% { left: -40%; }
+      100% { left: 120%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rift::after { animation: none; display: none; }
     }
 
     /* ---- Text sections ---- */
@@ -266,7 +318,10 @@
     <div class="right">
       <img src="images/interrobang2.jpg" alt="Rusty brown docks and a neon-lit street market, white towers in the distance">
     </div>
-    <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
+    <nav class="signals" aria-label="Arcade games">
+      <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
+      <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
+    </nav>
     <div class="title">
       <h1>Interrobang</h1>
       <p class="pitch">Start with nothing but a delivery job and a borrowed bike in a neon city. Every credit you earn buys reach: faster vehicles, other districts, further cities, other planets, other stars. The further out you go, the bigger the profits, and the stranger what you find.</p>
