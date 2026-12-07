@@ -10,7 +10,14 @@ Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and We
 | Drag anywhere | Arrows / WASD | Fly. The ship follows your thumb's movement, so your thumb never covers it |
 | Tap | Space / B / X | Drop a bomb |
 | (automatic) | | Lasers fire on their own |
+| Double-tap | E | Fire an EMP, if you're carrying one |
 | | P / Esc, M, Enter | Pause, mute, start |
+
+## Power-ups
+About every 20 to 30 seconds a glowing power-up floats in. Fly through it to take it (100 points).
+- **Shield** (cyan): 10 seconds of protection. Enemies that touch it blow up, and rock pushes you away instead of wrecking the ship. It blinks when it's about to run out.
+- **Mega beam** (pink): for 8 seconds the guns become one thick, continuous beam that cuts through everything in its path until it meets rock.
+- **EMP** (yellow): kept for later, up to 3 at a time. Double-tap to set it off: a shockwave spreads out from the ship in every direction and destroys every enemy it reaches. While you're carrying an EMP, a single tap drops its bomb a moment later, to tell it apart from a double-tap.
 
 ## Enemies and scoring
 - **Flying saucers** (150): come at you in ones or in threes, some weaving and some hunting your height. Two laser hits. From sector 2 they fire pink orbs (10 to shoot one down).

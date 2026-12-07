@@ -35,6 +35,10 @@
     #score { font-size: 20px; font-weight: 900; letter-spacing: .06em; }
     #hudbest, #sector { font-size: 10px; letter-spacing: .25em; opacity: .75; margin-top: 3px; }
     #sector { text-align: center; padding-top: 4px; }
+    #powers { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+    .pw-s { color: #7aeaff; text-shadow: 0 0 8px #40e0ff; }
+    .pw-b { color: #ff8ae0; text-shadow: 0 0 8px #ff4ccf; }
+    .pw-e { color: #ffe98a; text-shadow: 0 0 8px #ffc020; }
     .right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     #lives svg { width: 22px; height: 11px; margin-left: 4px; filter: drop-shadow(0 0 4px rgba(90,220,255,.8)); }
     .btns { display: flex; gap: 8px; }
@@ -99,6 +103,7 @@
     <div>
       <div id="score">0</div>
       <div id="hudbest">BEST 0</div>
+      <div id="powers"></div>
     </div>
     <div id="sector">SECTOR 1</div>
     <div class="right">
@@ -118,7 +123,9 @@
     <div class="how">
       <b>DRAG</b> anywhere to fly<br>
       <b>TAP</b> to drop a bomb<br>
-      Guns fire on their own
+      Guns fire on their own<br>
+      <b>FLY THROUGH</b> power-ups<br>
+      <b>DOUBLE-TAP</b> to fire an EMP
     </div>
     <div class="tap">TAP TO LAUNCH</div>
     <div class="best" id="titlebest"></div>
