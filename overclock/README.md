@@ -1,0 +1,37 @@
+# OVERCLOCK
+
+A one-thumb 3D arcade shooter for phones held upright. Each level is a room with an entrance, an exit and a few walls. The walls are live: touching one is death. The room is full of robots that plod toward you as soon as you arrive, and they don't look where they're going, so they fry themselves on the walls too. Destroy every robot, then take the exit. A clock counts down; if it runs out, dread music starts and the Master Robot materializes and comes for you, straight through the walls.
+
+Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and Web Audio. Every model, the rooms and the sound are made in code: there are no image, model or sound files.
+
+## Controls
+| Touch | Keys | Action |
+|---|---|---|
+| Touch anywhere and push | Arrows / WASD | Fly. A stick appears under your thumb; push further to fly faster. Let go to stop |
+| (automatic) | | The guns fire on their own, the way the ship faces: the last way you pushed |
+| Tap | Enter / Space | Start, play again |
+| | P / Esc, M | Pause, mute |
+
+## A room
+- **You fly in** through the entrance at the bottom. An amber shutter closes behind you, and it's live like the walls.
+- **The robots switch on** a moment later (their visors light red) and start plodding straight at you, swaying a little off line. A robot that touches a wall is destroyed. A robot that touches you destroys you.
+- **The clock** starts when the robots switch on: about 30 seconds in room 1, more in rooms with more robots. It ticks in the last five seconds.
+- **The exit** at the top is sealed by a red barrier (deadly too) until every robot is gone. Then it opens, green arrows show the way, and the time left on the clock becomes a bonus (10 points a second).
+- **Too slow:** when the clock hits zero, a low droning dread and a heartbeat start, and after a few seconds the Master Robot materializes where you came in (or, if you're still near the entrance, at the far side of the room). It floats over the walls and through them, straight at you, a little faster the longer it's out. Shots can't hurt it. Its red glow lights up everything it passes. It stays after the room is clear, so get out.
+
+Every room's layout is made fresh, with more robots and a little more speed as you go (5 robots in room 1, up to 13). Every layout is checked so there's always a way from the entrance to the exit.
+
+## Power-ups
+They sit on the floor of the room: one per room, two from room 3. Fly into one to take it.
+- **Time** (gold clock): 10 more seconds. If the Master Robot is already out, it sends it away and the clock restarts at 10.
+- **Weapon** (cyan crystal): the next gun up. **Blaster** (one shot) → **Twin** (two side by side) → **Spread** (three in a fan) → **Storm** (four in a fan, fired twice as fast). Once you have Storm, rooms only hold time power-ups.
+
+## Lives and scoring
+Three ships. When you're destroyed, the room starts over (same layout, all its robots back, the clock reset) and your gun drops one step. Each robot is 50 points, whether you shot it or it walked into a wall. Best score is kept in the browser.
+
+## How the 3D works
+The camera looks down on the room from the south, tipped so the walls show their height, and drifts a little with the ship while the room stays put on screen, so the depth shifts. The ship banks into its turns and dips its nose as it speeds up. The robots swing their arms and legs and bob as they plod. The walls are bevelled blocks of dark metal with a live strip along the top and a faint glow on the floor around them. A pool of point lights goes each frame to the brightest things (shots, sparks off the walls, explosions, the crackle along the live strips, the Master Robot), so the bevels, the robots' faces and the floor plates catch their light. On slower phones the game lowers its resolution automatically.
+
+## Running locally
+It's an ES module, so serve it rather than opening the file: `python3 -m http.server`, then open `/overclock/`.
+Files: `index.html`, `game.js`, `icon.svg`, `lib/three.module.min.js`, `lib/three.core.min.js`. The only external request is the Orbitron font from Google Fonts.
