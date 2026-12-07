@@ -237,6 +237,58 @@
       .rift::after { animation: none; display: none; }
     }
 
+    /* ---- BULWARK: a shield block, a bomb dropping onto it and flashing ---- */
+    .bulwark {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #c8ffe6;
+      padding: .45em .7em .45em 1em;
+      background: linear-gradient(180deg, rgba(4,9,15,.6), rgba(10,40,34,.7));
+      border-bottom: 3px solid rgba(70,208,160,.85);
+      border-radius: 6px 6px 0 0;
+      text-shadow: 0 0 8px rgba(70,208,160,.8);
+      animation: bulwark-hit 3.2s infinite;
+    }
+    .bulwark::after {
+      content: "";
+      position: absolute;
+      left: 72%;
+      top: -8px;
+      width: 4px; height: 7px;
+      border-radius: 2px;
+      background: #ff7030;
+      box-shadow: 0 0 6px 2px rgba(255,90,40,.8);
+      animation: bulwark-drop 3.2s infinite ease-in;
+      pointer-events: none;
+    }
+    .bulwark:hover, .bulwark:focus-visible {
+      outline: none;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(10,30,30,.85), rgba(20,70,56,.85));
+    }
+    .bulwark:hover, .bulwark:hover::after,
+    .bulwark:focus-visible, .bulwark:focus-visible::after { animation-duration: 1s; }
+    @keyframes bulwark-drop {
+      0%, 60% { top: -8px; opacity: 1; }
+      84% { top: calc(100% - 6px); opacity: 1; }
+      85%, 100% { top: calc(100% - 6px); opacity: 0; }
+    }
+    @keyframes bulwark-hit {
+      0%, 84%, 100% { border-bottom-color: rgba(70,208,160,.85); box-shadow: none; }
+      86% { border-bottom-color: #ffb070; box-shadow: 0 4px 14px rgba(255,120,60,.6); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bulwark { animation: none; }
+      .bulwark::after { animation: none; display: none; }
+    }
+
     /* ---- Text sections ---- */
     .poc, .world {
       max-width: 1100px;
@@ -321,6 +373,7 @@
     <nav class="signals" aria-label="Arcade games">
       <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
       <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
+      <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
     </nav>
     <div class="title">
       <h1>Interrobang</h1>
