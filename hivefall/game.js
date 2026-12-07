@@ -1446,6 +1446,8 @@ function onScreenTapDown(p) {
   if (state === 'pause') { togglePause(); Input.id = null; Input.active = false; }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
+// a phone keeps a hidden page's sound playing: go silent on every screen while hidden
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 
 // ============================================================ update
 function snapCamera() {
