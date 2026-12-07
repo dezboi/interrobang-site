@@ -737,6 +737,8 @@ const sfx = {
   launch: () => noise(0.7, 0.12, 'bandpass', 300, 2200, 2),
   bomb: () => tone('triangle', 900, 180, 0.4, 0.07),
   orb: () => tone('sine', 900, 500, 0.15, 0.05),
+  power: () => { [0, 0.07, 0.14, 0.21].forEach((w, i) => tone('square', [660, 880, 1100, 1320][i], [660, 880, 1100, 1320][i], 0.09, 0.045, w)); },
+  emp: () => { tone('sawtooth', 1800, 50, 0.9, 0.12); noise(0.9, 0.25, 'highpass', 6000, 300); tone('sine', 90, 30, 0.6, 0.35); },
   sector: () => { [0, 0.12, 0.24].forEach((w, i) => tone('triangle', [523, 659, 784][i], [523, 659, 784][i], 0.25, 0.08, w)); },
 };
 // a small synth bass line with hats, scheduled just ahead of time
@@ -785,10 +787,11 @@ const G = {
   state: 'title', paused: false, t: 0, camX: 0, speed: 6, dist: 0, score: 0,
   best: +(localStorage.getItem('riftwing.best') || 0), lives: 3, sector: 1, shake: 0,
   fireT: 0, bombT: 0, deadT: 0, invuln: 0, saucerT: 4, overT: 0,
+  shield: 0, beam: 0, emps: 0, powerT: 14, pendingBomb: 0,
 };
 const ship = { rx: -3.8, ry: 0, tx: -3.8, ty: 0, vx: 0, vy: 0, svy: 0, group: buildShip(), gun: 0 };
 scene.add(ship.group);
-const saucers = [], bases = [], missiles = [], orbs = [], bolts = [], bombs = [];
+const saucers = [], bases = [], missiles = [], orbs = [], bolts = [], bombs = [], powerups = [];
 const diff = () => Math.min(1, (G.sector - 1) / 6);
 const shipX = () => G.camX + ship.rx;
 
@@ -852,6 +855,8 @@ function startGame() {
   initAudio();
   G.state = 'play'; G.score = 0; G.lives = 3; G.sector = 1; G.dist = 0; G.speed = 6;
   G.saucerT = 3.5; G.invuln = 1.5; G.fireT = 0; G.bombT = 0;
+  G.shield = 0; G.beam = 0; G.emps = 0; G.powerT = 14; G.pendingBomb = 0;
+  for (const p of powerups) p.dead = true;
   terrain.d = 0;
   for (const p of terrain.pads) p.used = true; // no surprise silos left from the attract run
   ship.group.visible = true;
@@ -867,6 +872,7 @@ function shipDestroyed() {
   const x = shipX(), y = ship.ry;
   explode(x, y, 2.2, [0xc4cad8, 0x4a5670, 0xff6a24, 0xc4cad8]);
   ship.group.visible = false;
+  G.shield = 0; G.beam = 0; G.pendingBomb = 0; beamSound(false);
   G.lives--; updateLives();
   G.state = 'dead'; G.deadT = 1.8;
 }
@@ -881,8 +887,13 @@ function respawn() {
   for (const m of missiles) if (Math.abs(m.x - sx) < 8) { m.dead = true; explode(m.x, m.y, 0.5); }
   for (const o of orbs) if (Math.abs(o.x - sx) < 8) o.dead = true;
 }
+function hurtShip() {
+  if (G.invuln > 0) return;
+  if (G.shield > 0) { G.shieldHit = 0.25; return; } // the shield takes it
+  shipDestroyed();
+}
 function gameOver() {
-  G.state = 'over'; G.overT = 0;
+  G.state = 'over'; G.overT = 0; G.emps = 0;
   const score = Math.floor(G.score), isBest = score > G.best;
   if (isBest) { G.best = score; localStorage.setItem('riftwing.best', String(score)); }
   $('finalscore').textContent = score.toLocaleString();
@@ -925,7 +936,12 @@ function tap() {
   if (G.paused) { setPaused(false); return; }
   if (G.state === 'title') startGame();
   else if (G.state === 'over') { if (G.overT > 1) startGame(); }
-  else if (G.state === 'play') dropBomb();
+  else if (G.state === 'play') {
+    if (G.emps > 0) {
+      // wait a moment to see if a second tap follows
+      if (G.pendingBomb > 0) { G.pendingBomb = 0; fireEMP(); } else G.pendingBomb = 0.3;
+    } else dropBomb();
+  }
 }
 window.addEventListener('keydown', e => {
   initAudio();
@@ -937,6 +953,7 @@ window.addEventListener('keydown', e => {
   }
   if (k === 'p' || k === 'escape') { if (G.state === 'play' || G.state === 'dead') setPaused(!G.paused); }
   if (k === 'm') setMuted(!muted);
+  if (k === 'e' && G.state === 'play' && !G.paused) fireEMP();
 });
 window.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
 $('mute').addEventListener('click', () => { initAudio(); setMuted(!muted); });
@@ -1000,6 +1017,220 @@ function launchMissile(b) {
   for (let i = 0; i < 10; i++) smoke.emit(b.x + 0.3, b.y + 1.1, 0, rand(-2, 2), rand(0, 1), 0, rand(0.6, 1.2), 0.4, 1.4, 0.3, 0.28, 0.3, 0.8, 2, 0);
   flashes.push({ x: b.x, y: b.y + 1, color: 0xff8030, i0: 40, t: 0, dur: 0.4, dist: 8 });
   sfx.launch();
+}
+
+// ---------------------------------------------------------------- power-ups
+// Fly through one to take it: a shield, a thick laser beam, or an EMP to keep
+// for later (double-tap to set it off).
+const SHIELD_TIME = 10, BEAM_TIME = 8, EMP_MAX = 3;
+const POWER = {
+  shield: { color: 0x40e0ff, name: 'SHIELD', sub: 'FOR 10 SECONDS' },
+  beam:   { color: 0xff4ccf, name: 'MEGA BEAM', sub: 'FOR 8 SECONDS' },
+  emp:    { color: 0xffe14a, name: 'EMP', sub: 'DOUBLE-TAP TO FIRE' },
+};
+const FRESNEL_VS = `varying vec3 vN; varying vec3 vV;
+void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+const FRESNEL_FS = `uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV;
+void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); f = pow(f, 2.2); gl_FragColor = vec4(uColor * (0.1 + f * 1.5) * uAlpha, 1.0); }`;
+const fresnelMat = color => new THREE.ShaderMaterial({
+  uniforms: { uColor: { value: new THREE.Color(color) }, uAlpha: { value: 1 } },
+  vertexShader: FRESNEL_VS, fragmentShader: FRESNEL_FS,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+});
+const powerTpl = {};
+for (const [type, P] of Object.entries(POWER)) {
+  const g = new THREE.Group();
+  const coreGeo = type === 'shield' ? new THREE.IcosahedronGeometry(0.3, 0)
+    : type === 'beam' ? new THREE.OctahedronGeometry(0.28, 0).scale(1.9, 0.7, 0.7)
+    : new THREE.DodecahedronGeometry(0.27, 0);
+  const core = new THREE.Mesh(coreGeo, new THREE.MeshPhongMaterial({ color: P.color, emissive: P.color, emissiveIntensity: 0.45, flatShading: true, shininess: 120, specular: 0xffffff }));
+  core.name = 'core';
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.62, 18, 12), fresnelMat(P.color));
+  g.add(core, shell);
+  const rings = type === 'emp' ? 3 : 2;
+  for (let i = 0; i < rings; i++) {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.5 + i * 0.06, 0.025, 4, 28), additive(P.color, 0.85));
+    r.rotation.set(i * 1.1, i * 0.7, 0); r.name = 'ring' + i;
+    g.add(r);
+  }
+  powerTpl[type] = g;
+}
+function spawnPowerup() {
+  const x = G.camX + halfW + 1.5;
+  const [f, c] = gapAt(x);
+  if (c - f < 3) return false;
+  const roll = Math.random();
+  const type = roll < 0.36 ? 'shield' : roll < 0.7 ? 'beam' : 'emp';
+  const m = powerTpl[type].clone();
+  scene.add(m);
+  powerups.push({ type, x, y: rand(f + 1.5, c - 1.5), m, ph: rand(0, 6) });
+  return true;
+}
+function collectPowerup(p) {
+  p.dead = true;
+  const P = POWER[p.type];
+  if (p.type === 'shield') G.shield = SHIELD_TIME;
+  else if (p.type === 'beam') { G.beam = BEAM_TIME; beamSound(true); }
+  else G.emps = Math.min(EMP_MAX, G.emps + 1);
+  banner(P.name, P.sub);
+  const c = new THREE.Color(P.color);
+  for (let i = 0; i < 24; i++) {
+    const a = rand(0, Math.PI * 2), sp = rand(2, 5);
+    glow.emit(p.x, p.y, 0.3, Math.cos(a) * sp, Math.sin(a) * sp, 0, rand(0.3, 0.6), 0.3, 0.05, c.r, c.g, c.b, 1, 2, 0);
+  }
+  spawnRing(p.x, p.y, 0.7, P.color);
+  flashes.push({ x: p.x, y: p.y, color: P.color, i0: 50, t: 0, dur: 0.4, dist: 8 });
+  addScore(100);
+  sfx.power();
+}
+function updatePowerups(dt, active, playing, right, left) {
+  if (playing) {
+    G.powerT -= dt;
+    if (G.powerT <= 0) G.powerT = spawnPowerup() ? rand(20, 30) : 2;
+  }
+  for (const p of powerups) {
+    p.ph += dt * 2;
+    p.x -= 0.8 * dt;
+    const [f, c] = gapAt(p.x);
+    p.y = clamp(p.y + Math.cos(p.ph) * 0.6 * dt, f + 1, Math.max(f + 1, c - 1));
+    p.m.position.set(p.x, p.y + Math.sin(p.ph) * 0.2, 0);
+    p.m.getObjectByName('core').rotation.set(p.ph * 0.7, p.ph, 0);
+    for (let i = 0; i < 3; i++) { const r = p.m.getObjectByName('ring' + i); if (r) { r.rotation.x += dt * (1.5 + i); r.rotation.y += dt * (1 + i * 0.5); } }
+    reqLight(p.x, p.y, 1, POWER[p.type].color, 6, 5);
+    if (playing && shipHits(p.x, p.y, 0.8, 0.8)) collectPowerup(p);
+    if (p.x < left - 2) p.dead = true;
+  }
+}
+
+// --- shield bubble around the ship
+const shieldGroup = new THREE.Group();
+const shieldShell = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), fresnelMat(0x40e0ff));
+const shieldWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.02, 1), new THREE.MeshBasicMaterial({ color: 0x40e0ff, wireframe: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+shieldGroup.add(shieldShell, shieldWire);
+shieldGroup.scale.set(1.6, 0.95, 1.3);
+shieldGroup.visible = false;
+scene.add(shieldGroup);
+function updateShield(dt) {
+  const on = G.shield > 0 && G.state === 'play';
+  shieldGroup.visible = on && (G.shield > 2 || ((G.shield * 8) | 0) % 2 === 0);
+  if (!on) return;
+  if (G.shieldHit > 0) G.shieldHit -= dt;
+  const hit = G.shieldHit > 0 ? 1 : 0;
+  shieldGroup.position.copy(ship.group.position);
+  shieldWire.rotation.y += dt * 0.8; shieldWire.rotation.x += dt * 0.3;
+  shieldShell.material.uniforms.uAlpha.value = 0.5 + Math.sin(G.t * 9) * 0.1 + hit * 1.2;
+  shieldWire.material.opacity = 0.1 + hit * 0.5;
+  reqLight(shipX(), ship.ry, 1.5, 0x40e0ff, 6 + hit * 30, 6);
+}
+
+// --- the thick laser beam
+const beamGroup = new THREE.Group();
+const beamBox = new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0, 0);
+const beamLayers = [
+  [new THREE.Mesh(beamBox, additive(0xffffff, 0.95)), 0.13],
+  [new THREE.Mesh(beamBox, additive(0xff4ccf, 0.6)), 0.42],
+  [new THREE.Mesh(beamBox, additive(0x8a2aff, 0.22)), 0.85],
+];
+for (const [m] of beamLayers) { m.renderOrder = 3; beamGroup.add(m); }
+beamGroup.visible = false;
+scene.add(beamGroup);
+function updateBeam(dt) {
+  const x0 = shipX() + 1.1, y = ship.ry + Math.sin(ship.group.rotation.z) * 1.1;
+  const right = G.camX + halfW + 1;
+  let x1 = x0, blocked = false;
+  while (x1 < right) {
+    x1 += 0.2;
+    if (y < terrain.floorAt(x1) || y > terrain.ceilAt(x1)) { blocked = true; break; }
+  }
+  const len = x1 - x0;
+  beamGroup.visible = true;
+  beamGroup.position.set(x0, y, 0);
+  const fade = G.beam < 1 ? G.beam : 1;
+  for (const [m, w] of beamLayers) {
+    const t = w * (0.85 + Math.random() * 0.3) * fade;
+    m.scale.set(len, t, t);
+  }
+  for (let k = 0; k < 3; k++) reqLight(x0 + len * (k + 0.5) / 3, y, 1, 0xff4ccf, 12, 6);
+  if (Math.random() < 0.6) glow.emit(x0, y, 0.3, G.speed, rand(-1, 1), 0, 0.12, 0.8, 1.4, 1, 0.5, 0.9, 1, 0, 0);
+  if (blocked) {
+    for (let i = 0; i < 2; i++) {
+      const a = rand(Math.PI * 0.5, Math.PI * 1.5), sp = rand(2, 6);
+      glow.emit(x1, y, 0.3, Math.cos(a) * sp, Math.sin(a) * sp, rand(-1, 1), rand(0.2, 0.4), 0.2, 0.04, 1, 0.6, 0.9, 1, 2, -5);
+    }
+    if (Math.random() < 0.3) smoke.emit(x1, y, 0, rand(-0.5, 0.5), rand(0.5, 1.5), 0, rand(0.6, 1), 0.3, 1, 0.3, 0.2, 0.3, 0.6, 1, 0);
+  }
+  // it cuts through everything in its path
+  const inBeam = (ex, ey, r) => ex > x0 - r && ex < x1 + r && Math.abs(ey - y) < r + 0.25;
+  for (const s of saucers) if (!s.dead && inBeam(s.x, s.y, 0.5)) {
+    s.hp -= 7 * dt; s.flash = 0.05;
+    if (s.hp <= 0) { s.dead = true; explode(s.x, s.y, 1.2); addScore(150); }
+  }
+  for (const m of missiles) if (!m.dead && inBeam(m.x, m.y, 0.3)) { m.dead = true; explode(m.x, m.y, 0.7, [0xdedede, 0xd02424]); addScore(50); }
+  for (const o of orbs) if (!o.dead && inBeam(o.x, o.y, 0.2)) { o.dead = true; sparks(o.x, o.y, [1, 0.3, 0.8], 10); addScore(10); }
+  for (const ba of bases) if (!ba.dead && ba.x > x0 - 1 && ba.x < x1 + 1 && Math.abs(ba.y + 0.6 - y) < 0.95) {
+    ba.hp -= 4 * dt;
+    if (Math.random() < 0.4) sparks(ba.x - 0.6, y, [1, 0.7, 0.3], 2);
+    if (ba.hp <= 0) killBase(ba);
+  }
+}
+
+// --- the EMP: a shockwave from the ship that destroys every enemy it reaches
+const empShell = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), fresnelMat(0x7ad8ff));
+const empRing = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), additive(0xd8f4ff, 0.9));
+empShell.visible = empRing.visible = false;
+empShell.renderOrder = empRing.renderOrder = 4;
+scene.add(empShell, empRing);
+let emp = null;
+function fireEMP() {
+  if (G.state !== 'play' || G.emps <= 0 || emp) return;
+  G.emps--;
+  emp = { cx: ship.rx, y: ship.ry, r: 0.5, max: Math.hypot(halfW * 2, halfH * 2) + 2 };
+  flashes.push({ x: shipX(), y: ship.ry, color: 0x9ae4ff, i0: 260, t: 0, dur: 0.8, dist: 26 });
+  G.shake = Math.min(1.2, G.shake + 0.6);
+  sfx.emp();
+}
+function updateEMP(dt) {
+  if (!emp) { empShell.visible = empRing.visible = false; return; }
+  emp.r += 24 * dt;
+  const cx = G.camX + emp.cx, k = emp.r / emp.max;
+  if (k >= 1) { emp = null; empShell.visible = empRing.visible = false; return; }
+  empShell.visible = empRing.visible = true;
+  empShell.position.set(cx, emp.y, 0); empShell.scale.set(emp.r, emp.r, emp.r * 0.25);
+  empShell.material.uniforms.uAlpha.value = (1 - k) * 1.3;
+  empRing.position.set(cx, emp.y, 0.6); empRing.scale.setScalar(emp.r);
+  empRing.material.opacity = (1 - k) * 0.9;
+  for (let i = 0; i < 24; i++) {
+    const a = rand(0, Math.PI * 2);
+    glow.emit(cx + Math.cos(a) * emp.r, emp.y + Math.sin(a) * emp.r, 0.5, Math.cos(a) * 3, Math.sin(a) * 3, 0, rand(0.15, 0.3), rand(0.2, 0.4), 0.05, 0.6, 0.9, 1, 1, 1, 0);
+  }
+  for (let i = 0; i < 2; i++) {
+    const a = rand(0, Math.PI * 2);
+    reqLight(cx + Math.cos(a) * emp.r, emp.y + Math.sin(a) * emp.r, 1.5, 0x9ae4ff, 40 * (1 - k), 10);
+  }
+  const reached = (x, y) => Math.hypot(x - cx, y - emp.y) < emp.r;
+  for (const s of saucers) if (!s.dead && reached(s.x, s.y)) { s.dead = true; explode(s.x, s.y, 1.2); addScore(150); }
+  for (const m of missiles) if (!m.dead && reached(m.x, m.y)) { m.dead = true; explode(m.x, m.y, 0.7, [0xdedede, 0xd02424]); addScore(50); }
+  for (const o of orbs) if (!o.dead && reached(o.x, o.y)) { o.dead = true; sparks(o.x, o.y, [0.6, 0.9, 1], 8); addScore(10); }
+  for (const ba of bases) if (!ba.dead && reached(ba.x, ba.y + 0.5)) killBase(ba);
+}
+
+// --- a steady hum while the beam is on
+let beamOsc = null;
+function beamSound(on) {
+  if (!actx) return;
+  if (on && !beamOsc) {
+    const o = actx.createOscillator(), o2 = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 110; o2.type = 'square'; o2.frequency.value = 221;
+    f.type = 'lowpass'; f.frequency.value = 1400;
+    g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(0.045, actx.currentTime + 0.1);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(master); o.start(); o2.start();
+    beamOsc = { o, o2, g };
+  } else if (!on && beamOsc) {
+    const b = beamOsc, t = actx.currentTime;
+    b.g.gain.setValueAtTime(b.g.gain.value, t); b.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    b.o.stop(t + 0.2); b.o2.stop(t + 0.2);
+    beamOsc = null;
+  }
 }
 
 // ---------------------------------------------------------------- update
@@ -1069,14 +1300,15 @@ function updateShip(dt) {
   // guns
   if ((G.state === 'play' || G.state === 'title') && !G.paused) {
     G.fireT -= dt;
-    if (G.fireT <= 0) { fireLaser(); G.fireT = G.state === 'title' ? 0.35 : 0.15; }
+    if (G.beam > 0 && G.state === 'play') updateBeam(dt);
+    else if (G.fireT <= 0) { fireLaser(); G.fireT = G.state === 'title' ? 0.35 : 0.15; }
   }
   if (G.bombT > 0) G.bombT -= dt;
 
   // terrain
   if (G.state === 'play') {
     if (shipTerrainHit()) {
-      if (G.invuln > 0 || G.state === 'title') {
+      if (G.invuln > 0 || G.shield > 0) {
         const [f, c] = gapAt(shipX());
         ship.ry = ship.ty = clamp(ship.ry, f + 0.6, Math.max(f + 0.6, c - 0.6));
       } else shipDestroyed();
@@ -1125,7 +1357,7 @@ function updateEntities(dt) {
     }
     if (playing && shipHits(s.x, s.y, 0.95, 0.38)) {
       s.dead = true; explode(s.x, s.y, 1.2);
-      if (G.invuln <= 0) shipDestroyed();
+      hurtShip();
     }
     if (s.x < left - 3) s.dead = true;
   }
@@ -1166,7 +1398,7 @@ function updateEntities(dt) {
     if (m.y < terrain.floorAt(m.x) - 0.2 && m.life < 5.7 || m.y > terrain.ceilAt(m.x)) { m.dead = true; explode(m.x, m.y, 0.6, [0xdedede, 0xd02424]); }
     if (playing && shipHits(m.x, m.y, 0.32, 0.32)) {
       m.dead = true; explode(m.x, m.y, 0.8, [0xdedede, 0xd02424]);
-      if (G.invuln <= 0) shipDestroyed();
+      hurtShip();
     }
     if (m.life <= 0 || m.x < left - 3 || m.y > halfH + 3) { m.dead = true; if (m.life <= 0) explode(m.x, m.y, 0.5); }
   }
@@ -1181,7 +1413,7 @@ function updateEntities(dt) {
     if (o.y < terrain.floorAt(o.x) || o.y > terrain.ceilAt(o.x)) { o.dead = true; sparks(o.x, o.y, [1, 0.3, 0.8]); }
     if (playing && shipHits(o.x, o.y, 0.2, 0.2)) {
       o.dead = true; sparks(o.x, o.y, [1, 0.3, 0.8], 12);
-      if (G.invuln <= 0) shipDestroyed();
+      hurtShip();
     }
     if (o.life <= 0 || o.x < left - 2) o.dead = true;
   }
@@ -1234,8 +1466,11 @@ function updateEntities(dt) {
     }
   }
 
+  updatePowerups(dt, active, playing, right, left);
+  updateEMP(dt);
+
   // tidy up
-  for (const list of [saucers, bases, missiles, orbs, bolts, bombs]) {
+  for (const list of [saucers, bases, missiles, orbs, bolts, bombs, powerups]) {
     for (let i = list.length - 1; i >= 0; i--) if (list[i].dead) { scene.remove(list[i].m); list.splice(i, 1); }
   }
 }
@@ -1264,6 +1499,13 @@ function update(dt) {
     terrain.d = diff();
   }
   if (G.state === 'dead') { G.deadT -= dt; if (G.deadT <= 0) respawn(); }
+  if (G.pendingBomb > 0) { G.pendingBomb -= dt; if (G.pendingBomb <= 0) dropBomb(); }
+  if (G.state === 'play') {
+    if (G.shield > 0) G.shield -= dt;
+    if (G.beam > 0) { G.beam -= dt; if (G.beam <= 0) beamSound(false); }
+  }
+  updateShield(dt);
+  if (!(G.beam > 0 && G.state === 'play')) beamGroup.visible = false;
   if (G.state === 'over') {
     G.overT += dt;
     if (G.overT > 1) $('overtap').style.visibility = 'visible';
@@ -1283,6 +1525,11 @@ function update(dt) {
   if (sc !== G.shownScore) { G.shownScore = sc; $('score').textContent = sc.toLocaleString(); }
   const bestNow = Math.max(G.best, sc);
   if (bestNow !== G.shownBest) { G.shownBest = bestNow; $('hudbest').textContent = 'BEST ' + bestNow.toLocaleString(); }
+  let pw = '';
+  if (G.shield > 0) pw += `<span class="pw-s">SHIELD ${Math.ceil(G.shield)}</span>`;
+  if (G.beam > 0) pw += `<span class="pw-b">BEAM ${Math.ceil(G.beam)}</span>`;
+  if (G.emps > 0) pw += `<span class="pw-e">EMP ×${G.emps}</span>`;
+  if (pw !== G.shownPw) { G.shownPw = pw; $('powers').innerHTML = pw; }
   if (G.sector !== G.shownSector) { G.shownSector = G.sector; $('sector').textContent = 'SECTOR ' + G.sector; }
 }
 
@@ -1313,4 +1560,4 @@ showTitle();
 setMuted(muted);
 ship.ry = ship.ty = safeY(shipX());
 requestAnimationFrame(frame);
-window.__riftwing = { G, ship, terrain: () => terrain, startGame };
+window.__riftwing = { G, ship, terrain: () => terrain, startGame, powerups, spawnPowerup };
