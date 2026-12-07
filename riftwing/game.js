@@ -964,7 +964,11 @@ function setPaused(p) {
   $('pausescreen').classList.toggle('hidden', !p);
   if (actx) p ? actx.suspend() : actx.resume();
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
+// a phone keeps a hidden page's sound playing: go silent on every screen while hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { setPaused(true); if (actx) actx.suspend(); }
+  else if (actx && !G.paused) actx.resume();
+});
 
 // ---------------------------------------------------------------- weapons
 function fireLaser() {
