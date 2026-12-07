@@ -76,9 +76,9 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="interrobang-a79.icon.png" />
-<link rel="apple-touch-icon" href="interrobang-a79.apple-touch-icon.png"/>
-
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="interrobang-a80.icon.png" />
+<link rel="apple-touch-icon" href="interrobang-a80.apple-touch-icon.png"/>
+<script>/* Silence the game while its page is hidden or left (dezboi/interrobang#188): phones keep a hidden page's sound playing. */(function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctxs=[];var W=class extends AC{constructor(a){super(a);ctxs.push(this);}};window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;function quiet(){ctxs.forEach(function(c){if(c.state==='running')c.suspend().catch(function(){});});}function wake(){if(document.hidden)return;ctxs.forEach(function(c){if(c.state!=='closed'&&c.state!=='running')c.resume().catch(function(){});});}document.addEventListener('visibilitychange',function(){if(document.hidden)quiet();else wake();});window.addEventListener('pagehide',quiet);window.addEventListener('blur',function(){if(document.hidden)quiet();});window.addEventListener('pageshow',wake);})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -90,14 +90,14 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" src="interrobang-a79.png" alt="">
+			<img id="status-splash" src="interrobang-a80.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="interrobang-a79.js"></script>
+		<script src="interrobang-a80.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"interrobang-a79","experimentalVK":true,"fileSizes":{"interrobang-a79.pck":5674320,"interrobang-a79.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"interrobang-a80","experimentalVK":true,"fileSizes":{"interrobang-a80.pck":5674368,"interrobang-a80.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
