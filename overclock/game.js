@@ -1,5 +1,5 @@
 // OVERCLOCK — a one-thumb 3D arcade shooter for phones held upright.
-// Each room is full of robots that plod toward you. The walls are live: touching
+// Each room is full of robots that come for you; some shoot, some steer round walls. The walls are live: touching
 // one is death, for you and for them. Destroy every robot, then take the exit
 // before the clock runs out, or the Master Robot comes for you through the walls.
 // three.js for the 3D; every model, the room and the sound are made in code.
@@ -42,6 +42,36 @@ const circleHitsRect = (r, x, z, rad) => {
 const rectDist = (r, x, z) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
 const inRect = (r, x, z, pad = 0) => x >= r.x0 - pad && x <= r.x1 + pad && z >= r.z0 - pad && z <= r.z1 + pad;
 const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.z0 < b.z1 && a.z1 > b.z0;
+
+// ---------------------------------------------------------------- robot types
+// walker: the plodder, straight at you, into walls and all
+// gunner: plods like a walker, and fires slow shots when it can see you
+// seeker: smart, finds its way around the walls and never touches one
+// hunter: smart and fires back
+const RTYPES = {
+  walker: { color: 0xd08a30, spark: 0xffa040, pts: 50, shoots: false, smart: false },
+  gunner: { color: 0xd8409c, spark: 0xff60c0, pts: 75, shoots: true, smart: false },
+  seeker: { color: 0x58c050, spark: 0x90ff70, pts: 100, shoots: false, smart: true },
+  hunter: { color: 0x8458e0, spark: 0xb090ff, pts: 150, shoots: true, smart: true },
+};
+// new kinds join as the rooms go on: gunners from room 3, seekers from 5, hunters from 7
+function robotMix(n, count) {
+  const m = {
+    gunner: n >= 3 ? Math.min(1 + Math.floor((n - 3) / 2), 4) : 0,
+    seeker: n >= 5 ? Math.min(1 + Math.floor((n - 5) / 2), 4) : 0,
+    hunter: n >= 7 ? Math.min(1 + Math.floor((n - 7) / 3), 3) : 0,
+  };
+  // always leave at least three walkers
+  while (m.gunner + m.seeker + m.hunter > count - 3) {
+    const k = ['gunner', 'seeker', 'hunter'].reduce((a, b) => (m[b] > m[a] ? b : a));
+    m[k]--;
+  }
+  const list = [];
+  for (const k of ['hunter', 'seeker', 'gunner']) for (let i = 0; i < m[k]; i++) list.push(k);
+  while (list.length < count) list.push('walker');
+  return list;
+}
+const NEWS = { 3: 'PINK ROBOTS SHOOT BACK', 5: 'GREEN ROBOTS STEER AROUND WALLS', 7: 'PURPLE ROBOTS DO BOTH' };
 
 // ---------------------------------------------------------------- room layouts
 // Inner walls run along a coarse grid, so there is always room to walk between
@@ -109,6 +139,8 @@ function genRoom(n) {
       robots.push({ x, z });
     }
     if (robots.length < nRobots - 2) continue;
+    const mix = robotMix(n, robots.length);
+    robots.forEach((r, i) => { r.type = mix[i]; });
 
     // power-ups: somewhere you can walk to
     const nPow = n >= 3 ? 2 : 1, pows = [];
@@ -124,7 +156,7 @@ function genRoom(n) {
     return { n, exitX, walls, robots, pows, time };
   }
   // should never get here: an empty room
-  return { n, exitX: 0, walls: [], robots: [{ x: -3, z: -4 }, { x: 3, z: -4 }], pows: [], time: 30 };
+  return { n, exitX: 0, walls: [], robots: [{ x: -3, z: -4, type: 'walker' }, { x: 3, z: -4, type: 'walker' }], pows: [], time: 30 };
 }
 
 // ---------------------------------------------------------------- renderer, camera, view
@@ -493,7 +525,7 @@ function buildPlayer() {
 // Boxy walkers with one red visor. They plod straight at you and don't look
 // where they're going.
 const robotMats = {
-  body: phong(0xd08a30), dark: phong(0x4a3c34, { shininess: 40 }), steel: phong(0x8a94a8),
+  bodies: Object.fromEntries(Object.entries(RTYPES).map(([k, t]) => [k, phong(t.color)])), dark: phong(0x4a3c34, { shininess: 40 }), steel: phong(0x8a94a8),
   visor: new THREE.MeshBasicMaterial({ color: 0x401010 }),
 };
 const robotGeos = {
@@ -502,10 +534,11 @@ const robotGeos = {
   ant: new THREE.CylinderGeometry(0.015, 0.015, 0.2, 4), antTip: new THREE.OctahedronGeometry(0.04, 0),
   leg: new THREE.BoxGeometry(0.14, 0.42, 0.16), foot: new THREE.BoxGeometry(0.18, 0.07, 0.26),
   arm: new THREE.BoxGeometry(0.11, 0.38, 0.12), hip: new THREE.BoxGeometry(0.44, 0.1, 0.22),
+  cannon: new THREE.CylinderGeometry(0.05, 0.06, 0.22, 6), dome: new THREE.SphereGeometry(0.12, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2),
 };
-function buildRobot() {
+function buildRobot(type) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const M = robotMats, Gm = robotGeos;
+  const Gm = robotGeos, T = RTYPES[type], M = { ...robotMats, body: robotMats.bodies[type] };
   const legs = [], arms = [];
   const hip = new THREE.Mesh(Gm.hip, M.dark); hip.position.y = 0.46; body.add(hip);
   for (const s of [-1, 1]) {
@@ -520,6 +553,8 @@ function buildRobot() {
   for (const s of [-1, 1]) {
     const piv = new THREE.Group(); piv.position.set(s * 0.35, 0.16, 0);
     const a = new THREE.Mesh(Gm.arm, M.steel); a.position.y = -0.18; piv.add(a);
+    // the ones that shoot carry a cannon on the right arm
+    if (T.shoots && s > 0) { const c = new THREE.Mesh(Gm.cannon, M.dark); c.position.y = -0.42; piv.add(c); }
     torso.add(piv); arms.push(piv);
   }
   const head = new THREE.Group(); head.position.y = 0.36; torso.add(head);
@@ -527,6 +562,8 @@ function buildRobot() {
   const v = new THREE.Mesh(Gm.visor, M.visor); v.position.set(0, 0.02, -0.16); head.add(v);
   const ant = new THREE.Mesh(Gm.ant, M.dark); ant.position.set(0.1, 0.22, 0); head.add(ant);
   const tip = new THREE.Mesh(Gm.antTip, M.visor); tip.position.set(0.1, 0.33, 0); head.add(tip);
+  // the smart ones have a sensor dome on top
+  if (T.smart) { const d = new THREE.Mesh(Gm.dome, M.body); d.position.set(-0.05, 0.13, 0); d.scale.set(1.2, 0.9, 1.1); head.add(d); }
   body.scale.setScalar(1.25);
   g.add(blobShadow(1.2));
   g.traverse(c => { if (c.isMesh) c.userData.sharedGeo = true; });
@@ -656,6 +693,8 @@ const sfx = {
   time: () => { [0, 0.08, 0.16].forEach((w, i) => tone('triangle', [1047, 1319, 1568][i], [1047, 1319, 1568][i], 0.18, 0.08, w)); },
   start: () => { [0, 0.09, 0.18].forEach((w, i) => tone('triangle', [392, 523, 659][i], [392, 523, 659][i], 0.16, 0.08, w)); },
   step: n => noise(0.05, 0.035, 'bandpass', n % 2 ? 700 : 560, 300, 3),
+  enemyShot: () => { tone('square', 420, 160, 0.22, 0.05); tone('sine', 900, 400, 0.15, 0.03); },
+  aim: () => tone('triangle', 500, 900, 0.3, 0.03),
   whoosh: () => noise(0.6, 0.15, 'bandpass', 400, 2400, 2),
   shut: () => { tone('square', 140, 70, 0.15, 0.08); noise(0.12, 0.1, 'lowpass', 900, 200); },
 };
@@ -704,7 +743,7 @@ const G = {
 };
 const player = { x: 0, z: START_Z, vx: 0, vz: 0, yaw: 0, yawRate: 0, fx: 0, fz: -1, alive: true, group: buildPlayer(), shadow: blobShadow(1.2), walk: 0, stepN: 0, accel: 0 };
 scene.add(player.group); scene.add(player.shadow);
-let robots = [], bolts = [], powerups = [], solids = [], liveWalls = [];
+let robots = [], bolts = [], powerups = [], solids = [], liveWalls = [], shots = [];
 let masterBot = null;
 const roomGroup = new THREE.Group(); scene.add(roomGroup);
 let barrier = null, shutterMesh = null, exitGlow = null, exitArrows = [];
@@ -760,13 +799,62 @@ function updateSolids() {
   solids = liveWalls.slice();
   if (!G.cleared) solids.push(G.barrierRect);
   if (G.shutter > 0.5) solids.push(G.shutterRect);
+  // which spots on the route grid a robot can stand on without touching a wall
+  for (let j = 0; j < NH; j++) for (let i = 0; i < NW; i++) {
+    const x = -HW + (i + 0.5) * NC, z = -HH + (j + 0.5) * NC;
+    let b = false;
+    for (const w of solids) if (circleHitsRect(w, x, z, ROBOT_R + 0.1)) { b = true; break; }
+    navBlocked[j * NW + i] = b ? 1 : 0;
+  }
+  navT = 0;
 }
+
+// ---------------------------------------------------------------- how the smart robots find you
+// The room is cut into half-unit squares. Every fifth of a second the game works
+// out, for every square, how many steps it is from the player without crossing
+// a wall. A smart robot steps to whichever neighbouring square is closer.
+const NC = 0.5, NW = Math.round(RW / NC), NH = Math.round(RH / NC);
+const navBlocked = new Uint8Array(NW * NH), navDist = new Int16Array(NW * NH);
+const navQ = new Int32Array(NW * NH);
+let navT = 0;
+const navCell = (x, z) => clamp(Math.floor((z + HH) / NC), 0, NH - 1) * NW + clamp(Math.floor((x + HW) / NC), 0, NW - 1);
+const NB8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+function buildNav() {
+  navDist.fill(-1);
+  // flood outward from the player's square, one step at a time
+  const start = navCell(player.x, player.z);
+  navDist[start] = 0;
+  let head = 0, tail = 0;
+  navQ[tail++] = start;
+  while (head < tail) {
+    const c = navQ[head++], i = c % NW, j = (c / NW) | 0, d = navDist[c];
+    for (const [di, dj] of NB8) {
+      const ni = i + di, nj = j + dj;
+      if (ni < 0 || nj < 0 || ni >= NW || nj >= NH) continue;
+      const n = nj * NW + ni;
+      if (navBlocked[n] || navDist[n] >= 0) continue;
+      if (di && dj && (navBlocked[j * NW + ni] || navBlocked[nj * NW + i])) continue;   // no cutting corners
+      navDist[n] = d + 1; navQ[tail++] = n;
+    }
+  }
+}
+// is the straight line between two points clear of walls, for something this wide?
+function lineClear(x0, z0, x1, z1, rad) {
+  const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / 0.2));
+  for (let k = 0; k <= n; k++) {
+    const x = lerp(x0, x1, k / n), z = lerp(z0, z1, k / n);
+    for (const w of solids) if (circleHitsRect(w, x, z, rad)) return false;
+  }
+  return true;
+}
+const hitsSolid = (x, z, rad) => solids.some(w => circleHitsRect(w, x, z, rad));
 
 function clearActors() {
   for (const r of robots) scene.remove(r.m);
   for (const b of bolts) scene.remove(b.m);
   for (const p of powerups) scene.remove(p.m);
-  robots = []; bolts = []; powerups = [];
+  for (const o of shots) scene.remove(o.m);
+  robots = []; bolts = []; powerups = []; shots = [];
   if (masterBot) { scene.remove(masterBot.m); masterBot = null; }
   glow.clear(); smoke.clear();
   for (const d of debris) scene.remove(d.m);
@@ -779,8 +867,8 @@ function startRoom(def) {
   G.def = def; G.cleared = false; G.shutter = 0;
   buildRoom(def);
   for (const p of def.robots) {
-    const m = buildRobot();
-    const r = { x: p.x, z: p.z, yaw: rand(-0.4, 0.4), phase: rand(0, 6), seed: rand(0, 100), m, step: 0 };
+    const type = p.type || 'walker', m = buildRobot(type);
+    const r = { x: p.x, z: p.z, type, T: RTYPES[type], yaw: rand(-0.4, 0.4), phase: rand(0, 6), seed: rand(0, 100), m, step: 0, cd: rand(1.8, 3.2), aim: 0 };
     m.position.set(r.x, 0, r.z); m.rotation.y = r.yaw;
     scene.add(m); robots.push(r);
   }
@@ -951,7 +1039,7 @@ function fire() {
 function killRobot(r, byWall) {
   scene.remove(r.m);
   robots.splice(robots.indexOf(r), 1);
-  G.score += 50;
+  G.score += r.T.pts;
   const y = 0.7;
   if (byWall) {
     // fried on a live wall: a white-blue electric burst
@@ -961,12 +1049,12 @@ function killRobot(r, byWall) {
     smokePuff(r.x, 0.6, r.z, 5);
     sfx.zap();
   } else {
-    burst(r.x, y, r.z, 0xffa040, 30, 8, 0.45); burst(r.x, y, r.z, 0xffffff, 8, 4, 0.3);
-    flash(r.x, r.z, 0xff9a40, 40, 7, 0.45);
+    burst(r.x, y, r.z, r.T.spark, 30, 8, 0.45); burst(r.x, y, r.z, 0xffffff, 8, 4, 0.3);
+    flash(r.x, r.z, r.T.spark, 40, 7, 0.45);
     smokePuff(r.x, 0.6, r.z, 3);
     sfx.robot();
   }
-  for (let i = 0; i < 8; i++) spawnDebris(r.x, y, r.z, [0xd08a30, 0x8a94a8, 0x4a3c34][i % 3], rand(0.08, 0.16), 6, i % 2 === 0);
+  for (let i = 0; i < 8; i++) spawnDebris(r.x, y, r.z, [r.T.color, 0x8a94a8, 0x4a3c34][i % 3], rand(0.08, 0.16), 6, i % 2 === 0);
   G.shake = Math.max(G.shake, 0.1);
   if (!robots.length && G.state === 'play' && !G.cleared) roomCleared();
 }
@@ -1107,16 +1195,76 @@ function updatePlayer(dt, st) {
   }
 }
 
+// the robots' shots: slow glowing orbs, stopped by walls
+const shotGeo = new THREE.IcosahedronGeometry(0.11, 0);
+const shotHaloGeo = new THREE.SphereGeometry(0.26, 8, 6);
+const shotMat = new THREE.MeshBasicMaterial({ color: 0xffe0f0 });
+const shotHaloMat = additive(0xff3a90, 0.55);
+const SHOT_V = 5;
+function robotFire(r) {
+  const dx = player.x - r.x, dz = player.z - r.z, D = Math.hypot(dx, dz) || 1;
+  const ux = dx / D, uz = dz / D;
+  // from the cannon on its right arm
+  const x = r.x + ux * 0.5 - uz * 0.3, z = r.z + uz * 0.5 + ux * 0.3, y = 0.95;
+  const m = new THREE.Mesh(shotGeo, shotMat), h = new THREE.Mesh(shotHaloGeo, shotHaloMat);
+  m.add(h); m.position.set(x, y, z); m.renderOrder = 3; scene.add(m);
+  shots.push({ x, z, ux, uz, m, life: 5 });
+  burst(x, y, z, r.T.spark, 8, 3, 0.25);
+  flash(x, z, 0xff4aa0, 15, 4, 0.15, y);
+  sfx.enemyShot();
+}
+function updateShots(dt, st) {
+  for (let i = shots.length - 1; i >= 0; i--) {
+    const o = shots[i];
+    o.life -= dt;
+    o.x += o.ux * SHOT_V * dt; o.z += o.uz * SHOT_V * dt;
+    let gone = o.life <= 0;
+    if (!gone && hitsSolid(o.x, o.z, 0.08)) {
+      gone = true;
+      burst(o.x, 0.95, o.z, 0xff70b0, 8, 3, 0.22); flash(o.x, o.z, 0xff4aa0, 12, 3, 0.15, 1);
+    }
+    if (!gone && st === 'play' && player.alive && Math.hypot(o.x - player.x, o.z - player.z) < PLAYER_R + 0.14) { gone = true; killPlayer('shot'); }
+    if (gone) { scene.remove(o.m); shots.splice(i, 1); continue; }
+    o.m.position.set(o.x, 0.95, o.z);
+    o.m.rotation.x += dt * 5; o.m.rotation.y += dt * 4;
+    o.m.children[0].material.opacity = 0.45 + Math.sin(G.t * 20 + i) * 0.15;
+    glow.emit(o.x, 0.95, o.z, 0, 0, 0, 0.25, 0.3, 0.05, 1, 0.3, 0.6, 0.6, 0, 0);
+    reqLight(o.x, 1.0, o.z, 0xff3a90, 3.5, 3);
+  }
+}
+
 function updateRobots(dt, st) {
   const awake = st === 'play' && G.wake >= 1 && player.alive;
   const speed = Math.min(0.9 + (G.room - 1) * 0.07, 1.9);
+  // the smart ones' map of the way to the player, kept fresh
+  if (awake && robots.some(r => r.T.smart)) { navT -= dt; if (navT <= 0) { buildNav(); navT = 0.2; } }
   for (let i = robots.length - 1; i >= 0; i--) {
     const r = robots[i], u = r.m.userData;
     if (awake) {
-      // a slow, plodding walk straight at the player, swaying a little off line
       const dx = player.x - r.x, dz = player.z - r.z, D = Math.hypot(dx, dz) || 1;
-      const wob = Math.sin(G.t * 0.6 + r.seed) * 0.35, c = Math.cos(wob), s = Math.sin(wob);
-      let ux = dx / D * c - dz / D * s, uz = dx / D * s + dz / D * c;
+      let ux, uz;
+      if (r.T.smart) {
+        // straight at you if the way is clear; otherwise one square closer along the map
+        if (lineClear(r.x, r.z, player.x, player.z, ROBOT_R + 0.08)) { ux = dx / D; uz = dz / D; }
+        else {
+          const c = navCell(r.x, r.z), ci = c % NW, cj = (c / NW) | 0;
+          let best = -1, bd = navDist[c] >= 0 ? navDist[c] : 1e9;
+          for (const [di, dj] of NB8) {
+            const ni = ci + di, nj = cj + dj;
+            if (ni < 0 || nj < 0 || ni >= NW || nj >= NH) continue;
+            const n = nj * NW + ni;
+            if (navDist[n] >= 0 && navDist[n] < bd) { bd = navDist[n]; best = n; }
+          }
+          if (best >= 0) {
+            const tx = -HW + ((best % NW) + 0.5) * NC, tz = -HH + (((best / NW) | 0) + 0.5) * NC;
+            const L = Math.hypot(tx - r.x, tz - r.z) || 1; ux = (tx - r.x) / L; uz = (tz - r.z) / L;
+          } else { ux = dx / D; uz = dz / D; }
+        }
+      } else {
+        // a slow, plodding walk straight at the player, swaying a little off line
+        const wob = Math.sin(G.t * 0.6 + r.seed) * 0.35, c = Math.cos(wob), s = Math.sin(wob);
+        ux = dx / D * c - dz / D * s; uz = dx / D * s + dz / D * c;
+      }
       let sx = 0, sz = 0;
       for (const o of robots) {
         if (o === r) continue;
@@ -1124,24 +1272,41 @@ function updateRobots(dt, st) {
         if (e < 1.0 && e > 0.001) { sx += ex / e * (1 - e); sz += ez / e * (1 - e); }
       }
       r.phase += dt * (3 + speed * 1.6);
-      const stride = 0.3 + 0.7 * Math.abs(Math.sin(r.phase));
-      r.x += (ux * speed * stride + sx * 1.6) * dt;
-      r.z += (uz * speed * stride + sz * 1.6) * dt;
-      r.yaw += angDiff(r.yaw, Math.atan2(-ux, -uz)) * (1 - Math.exp(-dt * 4));
+      const stride = (0.3 + 0.7 * Math.abs(Math.sin(r.phase))) * (r.aim > 0 ? 0.3 : 1);   // they slow to aim
+      const mx = (ux * speed * stride + sx * 1.6) * dt, mz = (uz * speed * stride + sz * 1.6) * dt;
+      if (r.T.smart) {
+        // never step into a wall: slide along it, or wait
+        if (!hitsSolid(r.x + mx, r.z + mz, ROBOT_R)) { r.x += mx; r.z += mz; }
+        else if (!hitsSolid(r.x + mx, r.z, ROBOT_R)) r.x += mx;
+        else if (!hitsSolid(r.x, r.z + mz, ROBOT_R)) r.z += mz;
+      } else { r.x += mx; r.z += mz; }
+      const faceX = r.aim > 0 ? dx : ux, faceZ = r.aim > 0 ? dz : uz;
+      r.yaw += angDiff(r.yaw, Math.atan2(-faceX, -faceZ)) * (1 - Math.exp(-dt * (r.aim > 0 ? 8 : 4)));
       r.step = 1;
-    } else r.step *= Math.exp(-dt * 3);
+      // the shooters: when you're in sight, raise the cannon, then fire
+      if (r.T.shoots) {
+        r.cd -= dt;
+        if (r.aim > 0) {
+          r.aim -= dt;
+          if (r.aim <= 0) { robotFire(r); r.cd = rand(2.8, 4.2) - Math.min(0.8, G.room * 0.04); }
+        } else if (r.cd <= 0 && D < 15 && lineClear(r.x, r.z, player.x, player.z, 0.1)) { r.aim = 0.5; sfx.aim(); }
+      }
+    } else { r.step *= Math.exp(-dt * 3); r.aim = 0; }
     const sw = Math.sin(r.phase) * 0.6 * r.step;
     u.legs[0].rotation.x = sw; u.legs[1].rotation.x = -sw;
-    u.arms[0].rotation.x = -sw * 0.8; u.arms[1].rotation.x = sw * 0.8;
+    u.arms[0].rotation.x = -sw * 0.8;
+    const armWant = r.aim > 0 ? 1.5 : sw * 0.8;
+    u.arms[1].rotation.x += (armWant - u.arms[1].rotation.x) * (1 - Math.exp(-dt * 16));
     u.body.position.y = Math.abs(Math.cos(r.phase)) * 0.06 * r.step;
     u.body.rotation.z = Math.sin(r.phase) * 0.06 * r.step;
     u.torso.rotation.x = -0.1 * r.step;
     u.head.rotation.y = Math.sin(G.t * 0.7 + r.seed) * 0.3 * (1 - r.step);
     r.m.position.set(r.x, 0, r.z);
     r.m.rotation.y = r.yaw;
+    if (r.aim > 0) reqLight(r.x, 1.0, r.z, 0xff3a90, 3 * (1 - r.aim / 0.5) + 1, 2.5);
     if (awake) {
-      for (const w of solids) if (circleHitsRect(w, r.x, r.z, ROBOT_R)) { killRobot(r, true); break; }
-      if (robots.includes(r) && Math.hypot(r.x - player.x, r.z - player.z) < ROBOT_R + PLAYER_R) { killPlayer('robot'); return; }
+      if (!r.T.smart && hitsSolid(r.x, r.z, ROBOT_R)) { killRobot(r, true); continue; }
+      if (Math.hypot(r.x - player.x, r.z - player.z) < ROBOT_R + PLAYER_R) { killPlayer('robot'); return; }
     }
   }
   // footfalls: one clank for the whole crowd, in time
@@ -1316,6 +1481,7 @@ function update(dt) {
 
   updatePlayer(dt, G.state);
   updateRobots(dt, G.state);
+  updateShots(dt, G.state);
   updateMaster(dt, G.state);
   updateBolts(dt);
   updatePowerups(dt, G.state);
@@ -1329,7 +1495,7 @@ function update(dt) {
       startRoom(genRoom(G.room));
       G.state = 'enter'; G.stateT = 0;
       fade(false);
-      banner('ROOM ' + G.room, G.exitBonus ? `TIME BONUS ${G.exitBonus}` : '');
+      banner('ROOM ' + G.room, NEWS[G.room] || (G.exitBonus ? `TIME BONUS ${G.exitBonus}` : ''));
       sfx.start();
     }
   }
@@ -1398,4 +1564,4 @@ player.z = START_Z; player.vz = 0; G.shutter = 1;
 showTitle();
 setMuted(muted);
 requestAnimationFrame(frame);
-window.__overclock = { camera, fit, updateProjection, G, player, robots: () => robots, master: () => masterBot, powerups: () => powerups, solids: () => solids, startGame, genRoom, killRobot, spawnMaster };
+window.__overclock = { shots: () => shots, RTYPES, robotMix, startRoom, camera, fit, updateProjection, G, player, robots: () => robots, master: () => masterBot, powerups: () => powerups, solids: () => solids, startGame, genRoom, killRobot, spawnMaster };
