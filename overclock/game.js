@@ -973,9 +973,7 @@ function killRobot(r, byWall) {
 function roomCleared() {
   G.cleared = true;
   updateSolids();
-  const bonus = !G.dread ? Math.ceil(G.timer) * 10 : 0;
-  G.score += bonus;
-  banner('ROOM CLEAR', (bonus ? `TIME BONUS ${bonus} · ` : '') + 'EXIT OPEN');
+  banner('ROOM CLEAR', 'EXIT OPEN · BEAT THE CLOCK');
   sfx.open();
   const bx = G.def.exitX;
   burst(bx, 0.6, -HH - WT / 2, 0xff4060, 24, 5, 0.35);
@@ -1100,7 +1098,12 @@ function updatePlayer(dt, st) {
     // once the room is clear there is nothing left to shoot, so the blaster stops
     if (G.fireCD <= 0 && !G.cleared) fire();
     // out through the open exit
-    if (G.cleared && player.z < -HH - 0.15) { G.state = 'exit'; G.stateT = 0; sfx.whoosh(); }
+    if (G.cleared && player.z < -HH - 0.15) {
+      // the time left on the clock as you walk out is the bonus
+      G.exitBonus = !G.dread ? Math.ceil(G.timer) * 10 : 0;
+      G.score += G.exitBonus;
+      G.state = 'exit'; G.stateT = 0; sfx.whoosh();
+    }
   }
 }
 
@@ -1296,11 +1299,12 @@ function update(dt) {
       G.wake += dt / 0.9;
       robotMats.visor.color.setHex(Math.random() < G.wake ? 0xff3030 : 0x401010);
       if (G.wake >= 1) robotMats.visor.color.setHex(0xff3030);
-    } else if (!G.cleared || G.dread) {
+    } else {
+      // the clock runs until you're out of the room, cleared or not
       const before = G.timer;
-      if (!G.cleared) G.timer = Math.max(0, G.timer - dt);
-      if (!G.cleared && Math.ceil(before) !== Math.ceil(G.timer) && G.timer > 0 && G.timer <= 5) sfx.tick();
-      if (G.timer <= 0 && !G.dread && !G.cleared) { G.dread = true; G.dreadT = 0; G.beatT = 0; startDread(); }
+      G.timer = Math.max(0, G.timer - dt);
+      if (Math.ceil(before) !== Math.ceil(G.timer) && G.timer > 0 && G.timer <= 5) sfx.tick();
+      if (G.timer <= 0 && !G.dread) { G.dread = true; G.dreadT = 0; G.beatT = 0; startDread(); }
     }
   }
   if (G.dread && (st === 'play' || st === 'dead')) {
@@ -1325,7 +1329,7 @@ function update(dt) {
       startRoom(genRoom(G.room));
       G.state = 'enter'; G.stateT = 0;
       fade(false);
-      banner('ROOM ' + G.room);
+      banner('ROOM ' + G.room, G.exitBonus ? `TIME BONUS ${G.exitBonus}` : '');
       sfx.start();
     }
   }
