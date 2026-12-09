@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Interrobang bake-off (three.js)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2e211a; overflow: hidden; touch-action: none; font-family: system-ui, sans-serif; }
+  canvas { display: block; }
+  .ui { position: fixed; color: #f2f2f5; text-shadow: 0 0 4px #000, 0 0 2px #000; user-select: none; }
+  button { font: 600 22px system-ui, sans-serif; color: #f2f2f5; background: rgba(20,20,26,.8); border: 0; border-radius: 6px; padding: 12px 18px; }
+  #top { top: 12px; left: 12px; }
+  #side { right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
+  #side button { width: 72px; height: 72px; font-size: 34px; padding: 0; }
+  #info { left: 16px; bottom: 14px; font-size: 16px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<div id="top" class="ui"><button id="time">Night</button></div>
+<div id="side" class="ui">
+  <button id="zin">+</button><button id="zout">−</button><button id="tl">&lt;</button><button id="tr">&gt;</button>
+</div>
+<div id="info" class="ui"></div>
+<script type="module" src="./bakeoff.js"></script>
+</body>
+</html>
