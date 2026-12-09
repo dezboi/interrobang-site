@@ -1,0 +1,12 @@
+{
+ "about": "Game-wide settings: camera and character size.",
+ "camera": {
+  "pitch": -35.264,
+  "yaw": -45.0,
+  "ortho_size": 30.0,
+  "min": 8.0,
+  "max": 50.0,
+  "distance": 60.0
+ },
+ "character_height": 1.75
+}

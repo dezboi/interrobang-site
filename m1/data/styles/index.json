@@ -1,0 +1,7 @@
+{
+ "about": "Style sheets the game can show. The first is the default.",
+ "styles": [
+  "diorama",
+  "contrast-test"
+ ]
+}
