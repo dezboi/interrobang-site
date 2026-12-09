@@ -1,9 +1,9 @@
 {
- "about": "Missions and arcs. TEST CONTENT ONLY: placeholder missions that exercise the mission system (decisions 12-17), not story.",
+ "about": "Missions and arcs. TEST CONTENT ONLY: placeholder missions that exercise the mission system (decisions 12-17) and combat (M3), not story.",
  "arcs": [
   {
    "id": "test_arc",
-   "title": "Test arc: three linked jobs"
+   "title": "Test arc: linked jobs"
   }
  ],
  "missions": [
@@ -105,6 +105,39 @@
    },
    "flags": [
     "t3_done"
+   ]
+  },
+  {
+   "id": "t4_mugging",
+   "arc": "test_arc",
+   "title": "Test 4: mugging",
+   "text": "A thug jumps you on the street.",
+   "trigger": {
+    "type": "flag",
+    "flag": "t3_done"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "fight",
+     "layout": "sleep-pods-street",
+     "fight": {
+      "enemies": [
+       {
+        "k": "thug",
+        "at": [
+         3,
+         2
+        ]
+       }
+      ],
+      "lose": "knockout"
+     },
+     "text": "Fight off the thug on the sleep pods street."
+    }
+   ],
+   "flags": [
+    "t4_done"
    ]
   }
  ]
