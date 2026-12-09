@@ -1,0 +1,12 @@
+{
+ "about": "Weapons (M3, decisions 22-28). TEST WEAPONS ONLY: placeholder stats. kind melee swings whether or not anyone is in range; kind ranged auto-aims at the nearest enemy in front. Moves unlock with combat skill (decision 28).",
+ "weapons": {
+  "fists": { "name": "Fists", "kind": "melee", "damage": 6, "reach": 1.2, "arc": 90, "cooldown": 0.45, "anim": "Unarmed_Melee_Attack_Punch_A" },
+  "pipe": { "name": "Pipe", "kind": "melee", "damage": 18, "reach": 1.7, "arc": 120, "cooldown": 0.6, "anim": "1H_Melee_Attack_Slice_Horizontal",
+   "model": { "t": "cyl", "s": [0.05, 0.9], "color": [0.42, 0.44, 0.47] },
+   "moves": [ { "name": "Combo finisher", "level": 2, "text": "The third quick swing in a row hits twice as hard." } ] },
+  "pistol": { "name": "Pistol", "kind": "ranged", "damage": 30, "range": 12, "cooldown": 0.55, "anim": "1H_Ranged_Shoot",
+   "model": { "t": "box", "s": [0.08, 0.14, 0.3], "color": [0.12, 0.12, 0.14] } }
+ },
+ "test_weapons": ["fists", "pipe", "pistol"]
+}

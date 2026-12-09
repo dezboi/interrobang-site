@@ -15,5 +15,14 @@
   "money": 15,
   "skills": {},
   "items": []
+ },
+ "player": {
+  "about": "Player health (M3, decision 27): regenerates on its own up to regen_cap of max; beyond that needs rest, medicine or a clinic. Placeholder numbers.",
+  "hp": 100,
+  "regen_cap": 0.6,
+  "regen_per_sec": 1.5,
+  "healing_kit": 50,
+  "knockout_hp": 0.25,
+  "knockout_minutes": 60
  }
 }
