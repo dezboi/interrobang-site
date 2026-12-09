@@ -453,7 +453,8 @@
 "k": "wall_door",
 "x": -5,
 "z": -6.5,
-"r": 0
+"r": 0,
+"id": "pods_door"
 },
 {
 "k": "wall_plaster",
@@ -516,16 +517,24 @@
 "r": 0
 },
 {
-"k": "wall_brick",
+"k": "wall_door",
 "x": 9,
 "z": -6.5,
-"r": 0
+"r": 0,
+"link": {
+"to": "courier-depot",
+"spawn": [
+6.3,
+1
+]
+}
 },
 {
 "k": "food_stall",
 "x": 4,
 "z": -4.5,
-"r": 0
+"r": 0,
+"id": "food_stall"
 },
 {
 "k": "neon_sign_b",

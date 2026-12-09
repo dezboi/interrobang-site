@@ -1,0 +1,111 @@
+{
+ "about": "Missions and arcs. TEST CONTENT ONLY: placeholder missions that exercise the mission system (decisions 12-17), not story.",
+ "arcs": [
+  {
+   "id": "test_arc",
+   "title": "Test arc: three linked jobs"
+  }
+ ],
+ "missions": [
+  {
+   "id": "t1_report",
+   "arc": "test_arc",
+   "title": "Test 1: report to dispatch",
+   "text": "Walk to the Courier Depot and talk to the dispatcher.",
+   "trigger": {
+    "type": "start"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Talk to the dispatcher at the Depot counter (the door at the east end of the street)."
+    }
+   ],
+   "flags": [
+    "t1_done"
+   ]
+  },
+  {
+   "id": "t2_trial",
+   "arc": "test_arc",
+   "title": "Test 2: timed delivery",
+   "text": "Take a parcel to the sleep pods door and come back.",
+   "trigger": {
+    "type": "talk",
+    "target": "dispatcher"
+   },
+   "requires": {
+    "flags": [
+     "t1_done"
+    ]
+   },
+   "accept": true,
+   "time": 90,
+   "retry": true,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "take": "parcel",
+     "text": "Pick up the parcel from the dispatcher."
+    },
+    {
+     "do": "go",
+     "target": "pods_door",
+     "layout": "sleep-pods-street",
+     "give": "parcel",
+     "text": "Deliver the parcel to the sleep pods door."
+    },
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Report back to the dispatcher."
+    }
+   ],
+   "rewards": {
+    "money": 20,
+    "items": [
+     "bike"
+    ]
+   },
+   "flags": [
+    "t2_done"
+   ],
+   "failFlags": [
+    "t2_missed"
+   ]
+  },
+  {
+   "id": "t3_stall",
+   "arc": "test_arc",
+   "title": "Test 3: chained follow-up",
+   "text": "Started automatically when Test 2 finished.",
+   "trigger": {
+    "type": "flag",
+    "flag": "t2_done"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "go",
+     "target": "food_stall",
+     "layout": "sleep-pods-street",
+     "text": "Walk to the food stall."
+    }
+   ],
+   "rewards": {
+    "skills": {
+     "test skill": 1
+    }
+   },
+   "flags": [
+    "t3_done"
+   ]
+  }
+ ]
+}

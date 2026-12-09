@@ -429,7 +429,14 @@
 "k": "wall_door",
 "x": 7.9,
 "z": 1,
-"r": 3
+"r": 3,
+"link": {
+"to": "sleep-pods-street",
+"spawn": [
+7.5,
+-4
+]
+}
 },
 {
 "k": "wall_panel",
@@ -465,7 +472,8 @@
 "k": "counter",
 "x": 3,
 "z": -1,
-"r": 0
+"r": 0,
+"id": "dispatcher"
 },
 {
 "k": "counter",
