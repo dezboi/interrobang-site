@@ -1,0 +1,7 @@
+{
+ "about": "Layouts the game can show. The first is the default.",
+ "layouts": [
+  "street-starter",
+  "depot-starter"
+ ]
+}
