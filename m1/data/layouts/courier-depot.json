@@ -1,4 +1,5 @@
 {
+"v": 2,
 "about": "The Courier Depot (Tidewater), inside: the counter where you deal with the dispatcher, the vehicle bay shutters, storage. Built on Mark's depot edit. Alpha decisions 75, 263, 348, 389, 394 via decision 11.",
 "name": "Courier Depot",
 "style": "slips-interior",
@@ -433,8 +434,8 @@
 "link": {
 "to": "sleep-pods-street",
 "spawn": [
-7.5,
--4
+9,
+-5
 ]
 }
 },
