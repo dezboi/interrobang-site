@@ -8,5 +8,12 @@
   "max": 50.0,
   "distance": 60.0
  },
- "character_height": 1.75
+ "character_height": 1.75,
+ "start": {
+  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15).",
+  "clock": 480,
+  "money": 15,
+  "skills": {},
+  "items": []
+ }
 }
