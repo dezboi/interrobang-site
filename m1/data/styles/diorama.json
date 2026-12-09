@@ -715,6 +715,91 @@
    ],
    "alpha": 1.0,
    "wet": false
+  },
+  "pod": {
+   "color": [
+    0.86,
+    0.86,
+    0.82
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.4,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "pod_dark": {
+   "color": [
+    0.08,
+    0.08,
+    0.1
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.6,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "panel": {
+   "color": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.4,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "panel_light": {
+   "color": [
+    0.3,
+    1.0,
+    0.8
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.4,
+   "metal": 0,
+   "glow": [
+    0.8,
+    3.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sign_c": {
+   "color": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0,
+   "glow": [
+    1.0,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
   }
  },
  "times": {
@@ -836,6 +921,30 @@
     1.0,
     0.6,
     0.25
+   ],
+   "energy": 2.5
+  },
+  "pendant": {
+   "color": [
+    1.0,
+    0.72,
+    0.4
+   ],
+   "energy": 2.0
+  },
+  "lantern": {
+   "color": [
+    1.0,
+    0.7,
+    0.35
+   ],
+   "energy": 2.0
+  },
+  "sign_c": {
+   "color": [
+    1.0,
+    0.2,
+    0.2
    ],
    "energy": 2.5
   }

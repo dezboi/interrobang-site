@@ -2,6 +2,8 @@
  "about": "Style sheets the game can show. The first is the default.",
  "styles": [
   "diorama",
+  "slips-street",
+  "slips-interior",
   "contrast-test"
  ]
 }
