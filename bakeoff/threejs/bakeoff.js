@@ -1,7 +1,7 @@
 // ENGINE BAKE-OFF, three.js version. Builds the textured diorama corner described in data/scene.json
 // (made by ../shared/gen_scene.py, the same file the Godot and Unity versions read).
 // Runs in any browser: ambient occlusion, bloom on the lights, and a tilt-shift blur as screen effects.
-// Controls: Day / Night button or N, < > or Q / E turn the view, drag to pan, pinch, + / − or the wheel to zoom.
+// Controls: tap the ground to walk there (far taps run), Day / Night button or N, < > or Q / E turn the view, drag to pan, pinch, + / − or the wheel to zoom.
 // ?shot=day or ?shot=night freezes on that time for screenshots.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -10,6 +10,8 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const data = await (await fetch('./data/scene.json')).json();
 const params = new URLSearchParams(location.search);
@@ -109,6 +111,71 @@ const lamps = data.lamps.map((l) => {
   return o;
 });
 
+// ------------------------------------------------------------ characters
+// Animated models (KayKit, CC0). Weapons in the pack are hidden; the player walks where you tap.
+const PROPS = /Knife|Crossbow|Throwable|Staff|Wand|Spellbook|Sword|Axe|Shield|Mug/;
+const gltfs = {};
+const gltfLoader = new GLTFLoader();
+for (const name of new Set(data.characters.map((c) => c.model))) gltfs[name] = await gltfLoader.loadAsync(`./data/characters/${name}.glb`);
+const mixers = [];
+let player = null;
+for (const c of data.characters) {
+  const g = gltfs[c.model];
+  const model = SkeletonUtils.clone(g.scene);
+  model.traverse((o) => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (PROPS.test(o.name)) o.visible = false; }
+  });
+  const box = new THREE.Box3().setFromObject(model);
+  model.scale.setScalar(data.character_height / (box.max.y - box.min.y));
+  const root = new THREE.Group();
+  root.add(model);
+  root.position.set(...c.p);
+  root.rotation.y = deg(c.ry);
+  scene.add(root);
+  const mixer = new THREE.AnimationMixer(model);
+  const clip = (n) => THREE.AnimationClip.findByName(g.animations, n);
+  const actions = { idle: mixer.clipAction(clip('Unarmed_Idle')), walk: mixer.clipAction(clip('Walking_A')), run: mixer.clipAction(clip('Running_A')) };
+  const start = c.anim === 'Idle' ? actions.idle : mixer.clipAction(clip(c.anim));
+  start.play();
+  mixers.push(mixer);
+  if (c.player) player = { root, actions, current: actions.idle, target: null };
+}
+function playerAnim(a) {
+  if (player.current === a) return;
+  a.reset().play();
+  player.current.crossFadeTo(a, 0.25, false);
+  player.current = a;
+}
+const blocked = (x, z) => data.blockers.some((b) => x > b[0] - 0.3 && x < b[2] + 0.3 && z > b[1] - 0.3 && z < b[3] + 0.3);
+function walkTo(clientX, clientY) {
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1), cam);
+  const hit = new THREE.Vector3();
+  if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.12), hit)) return;
+  const B = data.bounds;
+  if (Math.abs(hit.x) > B || Math.abs(hit.z) > B || blocked(hit.x, hit.z)) return;
+  player.target = hit;
+}
+function stepPlayer(dt) {
+  if (!player.target) { playerAnim(player.actions.idle); return; }
+  const p = player.root.position;
+  const to = new THREE.Vector3(player.target.x - p.x, 0, player.target.z - p.z);
+  const d = to.length();
+  if (d < 0.08) { player.target = null; playerAnim(player.actions.idle); return; }
+  const run = d > 6;
+  const speed = run ? 4.5 : 1.6;
+  to.normalize();
+  const nx = p.x + to.x * Math.min(d, speed * dt), nz = p.z + to.z * Math.min(d, speed * dt);
+  if (blocked(nx, nz)) { player.target = null; playerAnim(player.actions.idle); return; }
+  p.x = nx; p.z = nz;
+  p.y = Math.abs(p.x) > 3 && Math.abs(p.z) > 3 ? 0.12 : 0.0;
+  const want = Math.atan2(to.x, to.z);
+  let diff = want - player.root.rotation.y;
+  diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+  player.root.rotation.y += diff * Math.min(1, dt * 12);
+  playerAnim(run ? player.actions.run : player.actions.walk);
+}
+
 // ------------------------------------------------------------ light and sky
 const sun = new THREE.DirectionalLight();
 sun.castShadow = true;
@@ -207,7 +274,16 @@ addEventListener('keydown', (e) => {
 addEventListener('wheel', (e) => zoomBy(Math.sign(e.deltaY) * 1.5));
 const pointers = new Map();
 let pinchDist = 0;
-renderer.domElement.addEventListener('pointerdown', (e) => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+let tapStart = null;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  tapStart = pointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  // A quick tap that didn't drag sends the player walking there
+  if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) < 10 && performance.now() - tapStart.t < 400) walkTo(e.clientX, e.clientY);
+  tapStart = null;
+});
 addEventListener('pointerup', (e) => { pointers.delete(e.pointerId); pinchDist = 0; });
 addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); pinchDist = 0; });
 addEventListener('pointermove', (e) => {
@@ -239,6 +315,9 @@ renderer.setAnimationLoop((now) => {
   const dt = Math.min((now - last) / 1000, 0.1); last = now;
   const step = dt * 360;
   yaw += THREE.MathUtils.clamp(yawTarget - yaw, -step, step);
+  stepPlayer(dt);
+  if (player.target) focus.lerp(new THREE.Vector3(player.root.position.x, 0, player.root.position.z), Math.min(1, dt * 1.5));
+  for (const m of mixers) m.update(dt);
   // Portrait phones show the corner by width; landscape screens by height
   const aspect = innerWidth / innerHeight;
   const portrait = aspect < 1;
