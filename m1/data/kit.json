@@ -1620,6 +1620,45 @@
     "range": 6
    }
   },
+  "sign_sleep_pods": {
+   "group": "Slips",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      3.25,
+      0
+     ],
+     "s": [
+      2.6,
+      0.75,
+      0.1
+     ],
+     "m": "sign_bg"
+    },
+    {
+     "t": "text",
+     "text": "SLEEP PODS",
+     "p": [
+      0,
+      3.25,
+      0.07
+     ],
+     "h": 0.5,
+     "m": "sign_a"
+    }
+   ],
+   "light": {
+    "kind": "sign_a",
+    "p": [
+     0,
+     3.0,
+     0.9
+    ],
+    "range": 6
+   }
+  },
   "food_stall": {
    "group": "Slips",
    "prims": [
