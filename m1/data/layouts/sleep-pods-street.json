@@ -1,5 +1,5 @@
 {
-"v": 2,
+"v": 3,
 "about": "The street in front of the sleep pods, with a food stall next door, in The Slips. Alpha decisions 38, 152-153, 306, 323, 360 via decisions 10-11.",
 "name": "Sleep pods street",
 "style": "slips-street",
@@ -595,6 +595,18 @@
 "k": "wall_shopfront",
 "x": -1,
 "z": -6.5,
+"r": 0
+},
+{
+"k": "bike_rack",
+"x": 7.4,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "bike_rack",
+"x": -7.6,
+"z": -5.9,
 "r": 0
 }
 ]

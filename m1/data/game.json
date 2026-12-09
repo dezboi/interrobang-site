@@ -24,5 +24,18 @@
   "healing_kit": 50,
   "knockout_hp": 0.25,
   "knockout_minutes": 60
+ },
+ "bike": {
+  "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
+  "speed_vs_run": 2,
+  "crash_damage": 15,
+  "theft_per_hour": 0.33,
+  "locks": {
+   "basic lock": 0.5,
+   "heavy lock": 0.25
+  },
+  "rough_layouts": [
+   "sleep-pods-street"
+  ]
  }
 }
