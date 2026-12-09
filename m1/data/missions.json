@@ -139,6 +139,85 @@
    "flags": [
     "t4_done"
    ]
+  },
+  {
+   "id": "t5_courier",
+   "arc": "test_arc",
+   "title": "Test 5: courier run",
+   "text": "A rush delivery to the sleep pods door and back. Too far to make it on foot in time: take the bike.",
+   "trigger": {
+    "type": "talk",
+    "target": "dispatcher"
+   },
+   "requires": {
+    "flags": [
+     "t4_done"
+    ]
+   },
+   "accept": true,
+   "time": 10,
+   "retry": true,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "take": "parcel",
+     "text": "Pick up the rush parcel from the dispatcher."
+    },
+    {
+     "do": "go",
+     "target": "pods_door",
+     "layout": "sleep-pods-street",
+     "give": "parcel",
+     "text": "Deliver it to the sleep pods door."
+    },
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Report back to the dispatcher."
+    }
+   ],
+   "rewards": {
+    "money": 25
+   },
+   "flags": [
+    "t5_done"
+   ]
+  },
+  {
+   "id": "bike_theft",
+   "title": "Stolen bike",
+   "text": "Someone stole your bike. Track down the thief.",
+   "trigger": {
+    "type": "flag",
+    "flag": "bike_stolen"
+   },
+   "accept": false,
+   "repeatable": true,
+   "steps": [
+    {
+     "do": "fight",
+     "layout": "sleep-pods-street",
+     "fight": {
+      "enemies": [
+       {
+        "k": "thug",
+        "at": [
+         -6,
+         2
+        ]
+       }
+      ],
+      "lose": "knockout"
+     },
+     "text": "The thief was seen on the sleep pods street. Get your bike back."
+    }
+   ],
+   "flags": [
+    "bike_recovered"
+   ]
   }
  ]
 }
