@@ -1,8 +1,71 @@
 {
- "about": "Backgrounds (M7, decision 72). TEST BACKGROUNDS ONLY, not story: the real ones come with part one's content (M11). Each: name, a short description, starting skills (added on top of game.json start), money (replaces the start money), one item, and flags that people and jobs can check (a conversation line with if: {flags: [...]}).",
+ "about": "Backgrounds (M7 decision 72; M11 decisions 111, 113-115: blended with Alpha's origins). Each: name, its origin story (Alpha decisions 97, 214-215), starting skills (added on top of game.json start), money (replaces the start money), one item, flags that people and jobs can check, and where a new game starts (start: a layout and a spot in it). message: a day-one message on your device (the Courier's food delivery nudge, Alpha decisions 142, 172, 217).",
  "backgrounds": [
-  { "id": "courier", "name": "Courier", "text": "You've run parcels across the city for years.", "skills": { "riding": 1 }, "money": 20, "item": "basic lock", "flags": ["bg_courier"] },
-  { "id": "brawler", "name": "Brawler", "text": "You've settled more arguments with your fists than with words.", "skills": { "combat": 1 }, "money": 10, "item": "healing kit", "flags": ["bg_brawler"] },
-  { "id": "hustler", "name": "Hustler", "text": "You can talk your way into, or out of, almost anything.", "skills": { "social": 1 }, "money": 25, "item": "snack", "flags": ["bg_hustler"] }
+  {
+   "id": "courier",
+   "name": "Courier",
+   "text": "You grew up in the Under-Span and know its tunnels and people, but never found steady work. You're done scraping by and want something more.",
+   "skills": {
+    "riding": 1
+   },
+   "money": 20,
+   "item": "basic lock",
+   "flags": [
+    "bg_courier"
+   ],
+   "origin": "Born in town",
+   "start": {
+    "layout": "under-span-1",
+    "at": [
+     -6,
+     -1.5
+    ],
+    "where": "the mouth of the Under-Span"
+   },
+   "message": {
+    "from": "An old friend from the Under-Span",
+    "text": "Heard you're looking for work. I drive for the food delivery app now. It beats nothing, swear. Give it a go."
+   }
+  },
+  {
+   "id": "brawler",
+   "name": "Brawler",
+   "text": "You used to load heavy cargo crawlers at the docks of another city until an automated crane accident cost you your job. You stowed aboard a cargo ship and landed in Stella Beach, wanting a new life in a new town.",
+   "skills": {
+    "combat": 1
+   },
+   "money": 10,
+   "item": "healing kit",
+   "flags": [
+    "bg_brawler"
+   ],
+   "origin": "Stowaway",
+   "start": {
+    "layout": "the-slips-26",
+    "at": [
+     -7,
+     1
+    ],
+    "where": "the docks in The Slips"
+   }
+  },
+  {
+   "id": "hustler",
+   "name": "Hustler",
+   "text": "You left a small town on another world with a one-way ticket and big hopes for the city. The ticket used up everything you had.",
+   "skills": {
+    "social": 1
+   },
+   "money": 25,
+   "item": "snack",
+   "flags": [
+    "bg_hustler"
+   ],
+   "origin": "New to town",
+   "start": {
+    "layout": "sleep-pods-street",
+    "where": "The Slips"
+   }
+  }
  ]
 }
