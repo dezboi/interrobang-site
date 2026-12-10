@@ -1,10 +1,10 @@
 {
- "about": "People (M5, decisions 53-54). TEST CONTENT ONLY. Each person: id (what missions call them), name, look (Rogue, Rogue_Hooded or Mage, recolored by tint), talk (their conversation in conversations.json), reach (how close you need to be, metres), schedule: time slots on the game clock (from/to hours; a slot can wrap past midnight) with a layout, a spot [x, z] and a facing in degrees.",
+ "about": "People (M5, decisions 53-54). TEST CONTENT ONLY. Each person: id (what missions call them), name, look (male or female body), tint (outfit colour), skin (skin tone; passers-by pick from skins), talk (their conversation in conversations.json), reach (how close you need to be, metres), schedule: time slots on the game clock (from/to hours; a slot can wrap past midnight) with a layout, a spot [x, z] and a facing in degrees.",
  "people": [
   {
    "id": "dispatcher",
    "name": "Dispatcher",
-   "look": "Mage",
+   "look": "female",
    "tint": [
     0.5,
     0.6,
@@ -23,12 +23,17 @@
      ],
      "face": 0
     }
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
    ]
   },
   {
    "id": "vendor",
    "name": "Food stall vendor",
-   "look": "Mage",
+   "look": "female",
    "tint": [
     1.0,
     0.55,
@@ -57,12 +62,17 @@
      ],
      "face": 0
     }
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
    ]
   },
   {
    "id": "dealer",
    "name": "Dealer",
-   "look": "Rogue_Hooded",
+   "look": "male",
    "tint": [
     0.45,
     0.35,
@@ -81,6 +91,11 @@
      ],
      "face": 90
     }
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
    ]
   }
  ],
@@ -90,8 +105,8 @@
    "sleep-pods-street": 3
   },
   "looks": [
-   "Rogue",
-   "Mage"
+   "male",
+   "female"
   ],
   "tints": [
    [
@@ -128,5 +143,27 @@
    "Don't look at me.",
    "Mind the puddles."
   ]
- }
+ },
+ "skins": [
+  [
+   0.96,
+   0.8,
+   0.66
+  ],
+  [
+   0.86,
+   0.64,
+   0.46
+  ],
+  [
+   0.62,
+   0.42,
+   0.28
+  ],
+  [
+   0.36,
+   0.24,
+   0.16
+  ]
+ ]
 }

@@ -9,13 +9,17 @@
   "distance": 60.0
  },
  "character_height": 1.75,
+ "looks": {
+  "about": "New game looks (M7, decision 74; placeholder choices): two bodies, outfit colours for the top, and skin tones.",
+  "bodies": ["male", "female"],
+  "outfits": [[0.08, 0.08, 0.09], [0.45, 0.08, 0.12], [0.10, 0.22, 0.45], [0.12, 0.35, 0.22], [0.55, 0.40, 0.12], [0.75, 0.75, 0.78]],
+  "skins": [[0.96, 0.80, 0.66], [0.86, 0.64, 0.46], [0.62, 0.42, 0.28], [0.36, 0.24, 0.16]]
+ },
  "start": {
-  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Social skill 1 is for testing haggling until backgrounds exist (M7, placeholder).",
+  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Your background (backgrounds.json) adds skills, money, an item and flags on top.",
   "clock": 480,
   "money": 15,
-  "skills": {
-   "social": 1
-  },
+  "skills": {},
   "items": []
  },
  "player": {
