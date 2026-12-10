@@ -800,6 +800,91 @@
    ],
    "alpha": 1.0,
    "wet": false
+  },
+  "sand": {
+   "color": [
+    0.93,
+    0.86,
+    0.68
+   ],
+   "tex": null,
+   "tile": 6.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "water": {
+   "color": [
+    0.08,
+    0.25,
+    0.33
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.05,
+   "metal": 0.3,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "rock": {
+   "color": [
+    0.42,
+    0.4,
+    0.38
+   ],
+   "tex": "soil",
+   "tile": 3.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "black": {
+   "color": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.35,
+   "metal": 0.2,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "violet": {
+   "color": [
+    0.55,
+    0.2,
+    1.0
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.0,
+   "glow": [
+    1.2,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
   }
  },
  "times": {
@@ -950,6 +1035,14 @@
     0.32
    ],
    "energy": 2.2
+  },
+  "violet": {
+   "color": [
+    0.6,
+    0.25,
+    1.0
+   ],
+   "energy": 2.5
   }
  }
 }

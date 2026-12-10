@@ -1,36 +1,3296 @@
 {
- "about": "Stella Beach, the first city (M9, decisions 87-93; Alpha decisions 11, 50-63, 119-141). Districts: name, tier (white, business or brown), the style sheet and street pattern their blocks are built with, and where they sit on the city map (map: x, y, width, height on a 1364 x 2000 drawing, north up, after Alpha's approved map). Blocks: the playable slice, on a grid (at: column east, row south). A block with a layout file uses it (hand-made); the rest are generated from their district's pattern. interiors: which block each indoor place opens onto. PLACEHOLDERS until Mark confirms: which blocks, block size, the business look.",
+ "about": "Stella Beach, the first city (M9 decisions 87-96, M11 decisions 112, 118-119; Alpha decisions 11, 50-63, 119-141). Districts: name, tier (white, business or brown), the style sheet and street pattern their blocks are built with, and where they sit on the city map (map: x, y, width, height on a 1364 x 2000 drawing, north up, after Alpha's approved map). Blocks: the whole city on a grid (at: column east, row south), laid out by tools/make_city.py. A block with a layout file uses it (hand-made); the rest are generated from their district's pattern. elevation: ground height (m) by row, north high, steps where the city climbs more steeply, and the beach. interiors: which block each indoor place opens onto.",
  "name": "Stella Beach",
- "block_size": [20, 14],
+ "block_size": [
+  20,
+  14
+ ],
  "coast_west_of_column": 0,
  "districts": {
-  "the-bluffs": { "name": "The Bluffs", "tier": "white", "note": "white spires, on the coast", "map": [310, 167, 258, 166] },
-  "highpoint": { "name": "Highpoint", "tier": "white", "note": "highest ground", "map": [621, 197, 197, 181] },
-  "beacon-hill": { "name": "Beacon Hill", "tier": "white", "note": "gated, ocean-view towers", "map": [969, 197, 243, 181] },
-  "marina-heights": { "name": "Marina Heights", "tier": "white", "note": "ocean-view towers", "map": [310, 409, 258, 166] },
-  "tech-industry": { "name": "Tech industry", "tier": "white", "note": "business-park grid", "map": [969, 454, 303, 136] },
-  "the-promenade": { "name": "The Promenade", "tier": "business", "note": "upper-crust arcades", "map": [318, 712, 288, 121] },
-  "aethelgard": { "name": "Aethelgard", "tier": "business", "note": "lone building", "map": [665, 757, 63, 63] },
-  "midtown-loop": { "name": "Midtown Loop", "tier": "business", "note": "elevated track ring", "map": [1026, 707, 190, 190], "round": true },
-  "the-concourse": { "name": "The Concourse", "tier": "business", "note": "transit hub", "map": [796, 917, 104, 104], "round": true },
-  "midtown-exchange": { "name": "Midtown Exchange", "tier": "business", "note": "big indoor mall", "map": [318, 1045, 288, 137], "style": "business-street", "pattern": "mall" },
-  "market-ward": { "name": "Market Ward", "tier": "business", "note": "carts, fast food", "map": [636, 1060, 182, 106], "style": "business-street", "pattern": "market", "on_foot": true },
-  "canal-street": { "name": "Canal Street", "tier": "business", "note": "busy high street", "map": [924, 1090, 288, 106] },
-  "the-slips": { "name": "The Slips", "tier": "brown", "note": "docks, unsafe at night", "map": [416, 1333, 303, 150], "style": "slips-street", "pattern": "slips" },
-  "blue-collar": { "name": "Warehouses", "tier": "brown", "note": "blue-collar industry", "map": [924, 1333, 333, 150] },
-  "under-span": { "name": "Under-Span", "tier": "brown", "note": "ship-cavern entrance", "map": [325, 1590, 168, 60] },
-  "the-trough": { "name": "The Trough", "tier": "brown", "note": "among the canals", "map": [712, 1727, 454, 212] }
+  "the-bluffs": {
+   "name": "The Bluffs",
+   "tier": "white",
+   "note": "white spires, on the coast",
+   "map": [
+    310,
+    167,
+    258,
+    166
+   ],
+   "pattern": "towers",
+   "style": "tower-street"
+  },
+  "highpoint": {
+   "name": "Highpoint",
+   "tier": "white",
+   "note": "highest ground",
+   "map": [
+    621,
+    197,
+    197,
+    181
+   ],
+   "pattern": "towers",
+   "style": "tower-street"
+  },
+  "beacon-hill": {
+   "name": "Beacon Hill",
+   "tier": "white",
+   "note": "gated, ocean-view towers",
+   "map": [
+    969,
+    197,
+    243,
+    181
+   ],
+   "pattern": "towers",
+   "style": "tower-street"
+  },
+  "marina-heights": {
+   "name": "Marina Heights",
+   "tier": "white",
+   "note": "ocean-view towers",
+   "map": [
+    310,
+    409,
+    258,
+    166
+   ],
+   "pattern": "towers",
+   "style": "tower-street"
+  },
+  "tech-industry": {
+   "name": "Tech industry",
+   "tier": "white",
+   "note": "business-park grid",
+   "map": [
+    969,
+    454,
+    303,
+    136
+   ],
+   "pattern": "park",
+   "style": "tower-street"
+  },
+  "the-promenade": {
+   "name": "The Promenade",
+   "tier": "business",
+   "note": "upper-crust arcades",
+   "map": [
+    318,
+    712,
+    288,
+    121
+   ],
+   "pattern": "arcade",
+   "style": "business-street"
+  },
+  "aethelgard": {
+   "name": "Aethelgard",
+   "tier": "business",
+   "note": "lone building",
+   "map": [
+    665,
+    757,
+    63,
+    63
+   ],
+   "pattern": "aethelgard",
+   "style": "business-street"
+  },
+  "midtown-loop": {
+   "name": "Midtown Loop",
+   "tier": "business",
+   "note": "elevated track ring",
+   "map": [
+    1026,
+    707,
+    190,
+    190
+   ],
+   "round": true,
+   "pattern": "loop",
+   "style": "business-street"
+  },
+  "the-concourse": {
+   "name": "The Concourse",
+   "tier": "business",
+   "note": "transit hub",
+   "map": [
+    796,
+    917,
+    104,
+    104
+   ],
+   "round": true,
+   "pattern": "plaza",
+   "style": "business-street"
+  },
+  "midtown-exchange": {
+   "name": "Midtown Exchange",
+   "tier": "business",
+   "note": "big indoor mall",
+   "map": [
+    318,
+    1045,
+    288,
+    137
+   ],
+   "style": "business-street",
+   "pattern": "mall"
+  },
+  "market-ward": {
+   "name": "Market Ward",
+   "tier": "business",
+   "note": "carts, fast food",
+   "map": [
+    636,
+    1060,
+    182,
+    106
+   ],
+   "style": "business-street",
+   "pattern": "market",
+   "on_foot": true
+  },
+  "canal-street": {
+   "name": "Canal Street",
+   "tier": "business",
+   "note": "busy high street",
+   "map": [
+    924,
+    1090,
+    288,
+    106
+   ],
+   "pattern": "highstreet",
+   "style": "business-street"
+  },
+  "the-slips": {
+   "name": "The Slips",
+   "tier": "brown",
+   "note": "docks, unsafe at night",
+   "map": [
+    416,
+    1333,
+    303,
+    150
+   ],
+   "style": "slips-street",
+   "pattern": "slips"
+  },
+  "blue-collar": {
+   "name": "Warehouses",
+   "tier": "brown",
+   "note": "blue-collar industry",
+   "map": [
+    924,
+    1333,
+    333,
+    150
+   ],
+   "pattern": "warehouse",
+   "style": "slips-street"
+  },
+  "under-span": {
+   "name": "Under-Span",
+   "tier": "brown",
+   "note": "ship-cavern entrance",
+   "map": [
+    325,
+    1590,
+    168,
+    60
+   ],
+   "pattern": "cavern",
+   "style": "slips-street"
+  },
+  "the-trough": {
+   "name": "The Trough",
+   "tier": "brown",
+   "note": "among the canals",
+   "map": [
+    712,
+    1727,
+    454,
+    212
+   ],
+   "pattern": "canal",
+   "style": "slips-street"
+  },
+  "beach": {
+   "name": "The Beach",
+   "tier": "white",
+   "note": "white sand below the bluffs",
+   "map": [
+    255,
+    60,
+    34,
+    640
+   ],
+   "pattern": "beach",
+   "style": "tower-street"
+  }
  },
  "blocks": [
-  { "id": "midtown-exchange-1", "district": "midtown-exchange", "at": [0, 0] },
-  { "id": "midtown-exchange-2", "district": "midtown-exchange", "at": [1, 0] },
-  { "id": "market-ward-1", "district": "market-ward", "at": [2, 0] },
-  { "id": "market-ward-2", "district": "market-ward", "at": [3, 0] },
-  { "id": "slips-1", "district": "the-slips", "at": [0, 1] },
-  { "id": "sleep-pods-street", "district": "the-slips", "at": [1, 1], "layout": true },
-  { "id": "slips-2", "district": "the-slips", "at": [2, 1] },
-  { "id": "slips-3", "district": "the-slips", "at": [3, 1] }
+  {
+   "id": "beach-1",
+   "district": "beach",
+   "at": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "the-bluffs-1",
+   "district": "the-bluffs",
+   "at": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "the-bluffs-2",
+   "district": "the-bluffs",
+   "at": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "the-bluffs-3",
+   "district": "the-bluffs",
+   "at": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "highpoint-1",
+   "district": "highpoint",
+   "at": [
+    4,
+    0
+   ]
+  },
+  {
+   "id": "highpoint-2",
+   "district": "highpoint",
+   "at": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "highpoint-3",
+   "district": "highpoint",
+   "at": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "beacon-hill-1",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "beacon-hill-2",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    0
+   ]
+  },
+  {
+   "id": "beacon-hill-3",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    0
+   ]
+  },
+  {
+   "id": "beacon-hill-4",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    0
+   ]
+  },
+  {
+   "id": "beacon-hill-5",
+   "district": "beacon-hill",
+   "at": [
+    11,
+    0
+   ]
+  },
+  {
+   "id": "beach-2",
+   "district": "beach",
+   "at": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "the-bluffs-4",
+   "district": "the-bluffs",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "the-bluffs-5",
+   "district": "the-bluffs",
+   "at": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "the-bluffs-6",
+   "district": "the-bluffs",
+   "at": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "highpoint-4",
+   "district": "highpoint",
+   "at": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "highpoint-5",
+   "district": "highpoint",
+   "at": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "highpoint-6",
+   "district": "highpoint",
+   "at": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "beacon-hill-6",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    1
+   ]
+  },
+  {
+   "id": "beacon-hill-7",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    1
+   ]
+  },
+  {
+   "id": "beacon-hill-8",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    1
+   ]
+  },
+  {
+   "id": "beacon-hill-9",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "id": "beacon-hill-10",
+   "district": "beacon-hill",
+   "at": [
+    11,
+    1
+   ]
+  },
+  {
+   "id": "beach-3",
+   "district": "beach",
+   "at": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "the-bluffs-7",
+   "district": "the-bluffs",
+   "at": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "the-bluffs-8",
+   "district": "the-bluffs",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": "the-bluffs-9",
+   "district": "the-bluffs",
+   "at": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "highpoint-7",
+   "district": "highpoint",
+   "at": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "highpoint-8",
+   "district": "highpoint",
+   "at": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "highpoint-9",
+   "district": "highpoint",
+   "at": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": "beacon-hill-11",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    2
+   ]
+  },
+  {
+   "id": "beacon-hill-12",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "beacon-hill-13",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    2
+   ]
+  },
+  {
+   "id": "beacon-hill-14",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    2
+   ]
+  },
+  {
+   "id": "beacon-hill-15",
+   "district": "beacon-hill",
+   "at": [
+    11,
+    2
+   ]
+  },
+  {
+   "id": "beach-4",
+   "district": "beach",
+   "at": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "the-bluffs-10",
+   "district": "the-bluffs",
+   "at": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "the-bluffs-11",
+   "district": "the-bluffs",
+   "at": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "the-bluffs-12",
+   "district": "the-bluffs",
+   "at": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "highpoint-10",
+   "district": "highpoint",
+   "at": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "highpoint-11",
+   "district": "highpoint",
+   "at": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "highpoint-12",
+   "district": "highpoint",
+   "at": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "beacon-hill-16",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "beacon-hill-17",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "beacon-hill-18",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    3
+   ]
+  },
+  {
+   "id": "beacon-hill-19",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    3
+   ]
+  },
+  {
+   "id": "beacon-hill-20",
+   "district": "beacon-hill",
+   "at": [
+    11,
+    3
+   ]
+  },
+  {
+   "id": "beach-5",
+   "district": "beach",
+   "at": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "the-bluffs-13",
+   "district": "the-bluffs",
+   "at": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "the-bluffs-14",
+   "district": "the-bluffs",
+   "at": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "the-bluffs-15",
+   "district": "the-bluffs",
+   "at": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "highpoint-13",
+   "district": "highpoint",
+   "at": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "highpoint-14",
+   "district": "highpoint",
+   "at": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "highpoint-15",
+   "district": "highpoint",
+   "at": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "beacon-hill-21",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "beacon-hill-22",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "id": "beacon-hill-23",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "beacon-hill-24",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "beacon-hill-25",
+   "district": "beacon-hill",
+   "at": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "beach-6",
+   "district": "beach",
+   "at": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "marina-heights-1",
+   "district": "marina-heights",
+   "at": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "marina-heights-2",
+   "district": "marina-heights",
+   "at": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "marina-heights-3",
+   "district": "marina-heights",
+   "at": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "highpoint-16",
+   "district": "highpoint",
+   "at": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "highpoint-17",
+   "district": "highpoint",
+   "at": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "highpoint-18",
+   "district": "highpoint",
+   "at": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "beacon-hill-26",
+   "district": "beacon-hill",
+   "at": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": "beacon-hill-27",
+   "district": "beacon-hill",
+   "at": [
+    8,
+    5
+   ]
+  },
+  {
+   "id": "beacon-hill-28",
+   "district": "beacon-hill",
+   "at": [
+    9,
+    5
+   ]
+  },
+  {
+   "id": "beacon-hill-29",
+   "district": "beacon-hill",
+   "at": [
+    10,
+    5
+   ]
+  },
+  {
+   "id": "tech-industry-1",
+   "district": "tech-industry",
+   "at": [
+    11,
+    5
+   ]
+  },
+  {
+   "id": "beach-7",
+   "district": "beach",
+   "at": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "marina-heights-4",
+   "district": "marina-heights",
+   "at": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "marina-heights-5",
+   "district": "marina-heights",
+   "at": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "marina-heights-6",
+   "district": "marina-heights",
+   "at": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "highpoint-19",
+   "district": "highpoint",
+   "at": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "highpoint-20",
+   "district": "highpoint",
+   "at": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "highpoint-21",
+   "district": "highpoint",
+   "at": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "tech-industry-2",
+   "district": "tech-industry",
+   "at": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "tech-industry-3",
+   "district": "tech-industry",
+   "at": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "tech-industry-4",
+   "district": "tech-industry",
+   "at": [
+    9,
+    6
+   ]
+  },
+  {
+   "id": "tech-industry-5",
+   "district": "tech-industry",
+   "at": [
+    10,
+    6
+   ]
+  },
+  {
+   "id": "tech-industry-6",
+   "district": "tech-industry",
+   "at": [
+    11,
+    6
+   ]
+  },
+  {
+   "id": "beach-8",
+   "district": "beach",
+   "at": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "marina-heights-7",
+   "district": "marina-heights",
+   "at": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "marina-heights-8",
+   "district": "marina-heights",
+   "at": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "marina-heights-9",
+   "district": "marina-heights",
+   "at": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "marina-heights-10",
+   "district": "marina-heights",
+   "at": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "highpoint-22",
+   "district": "highpoint",
+   "at": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-7",
+   "district": "tech-industry",
+   "at": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-8",
+   "district": "tech-industry",
+   "at": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-9",
+   "district": "tech-industry",
+   "at": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-10",
+   "district": "tech-industry",
+   "at": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-11",
+   "district": "tech-industry",
+   "at": [
+    10,
+    7
+   ]
+  },
+  {
+   "id": "tech-industry-12",
+   "district": "tech-industry",
+   "at": [
+    11,
+    7
+   ]
+  },
+  {
+   "id": "beach-9",
+   "district": "beach",
+   "at": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "marina-heights-11",
+   "district": "marina-heights",
+   "at": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "marina-heights-12",
+   "district": "marina-heights",
+   "at": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "marina-heights-13",
+   "district": "marina-heights",
+   "at": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "marina-heights-14",
+   "district": "marina-heights",
+   "at": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "marina-heights-15",
+   "district": "marina-heights",
+   "at": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-13",
+   "district": "tech-industry",
+   "at": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-14",
+   "district": "tech-industry",
+   "at": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-15",
+   "district": "tech-industry",
+   "at": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-16",
+   "district": "tech-industry",
+   "at": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-17",
+   "district": "tech-industry",
+   "at": [
+    10,
+    8
+   ]
+  },
+  {
+   "id": "tech-industry-18",
+   "district": "tech-industry",
+   "at": [
+    11,
+    8
+   ]
+  },
+  {
+   "id": "beach-10",
+   "district": "beach",
+   "at": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-1",
+   "district": "the-promenade",
+   "at": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-2",
+   "district": "the-promenade",
+   "at": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-3",
+   "district": "the-promenade",
+   "at": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-4",
+   "district": "the-promenade",
+   "at": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-5",
+   "district": "the-promenade",
+   "at": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "tech-industry-19",
+   "district": "tech-industry",
+   "at": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "tech-industry-20",
+   "district": "tech-industry",
+   "at": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "midtown-loop-1",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "midtown-loop-2",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": "midtown-loop-3",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    9
+   ]
+  },
+  {
+   "id": "tech-industry-21",
+   "district": "tech-industry",
+   "at": [
+    11,
+    9
+   ]
+  },
+  {
+   "id": "the-promenade-6",
+   "district": "the-promenade",
+   "at": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-7",
+   "district": "the-promenade",
+   "at": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-8",
+   "district": "the-promenade",
+   "at": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-9",
+   "district": "the-promenade",
+   "at": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-10",
+   "district": "the-promenade",
+   "at": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-11",
+   "district": "the-promenade",
+   "at": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "tech-industry-22",
+   "district": "tech-industry",
+   "at": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "midtown-loop-4",
+   "district": "midtown-loop",
+   "at": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "midtown-loop-5",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "midtown-loop-6",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "midtown-loop-7",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    10
+   ]
+  },
+  {
+   "id": "midtown-loop-8",
+   "district": "midtown-loop",
+   "at": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "the-promenade-12",
+   "district": "the-promenade",
+   "at": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "the-promenade-13",
+   "district": "the-promenade",
+   "at": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "the-promenade-14",
+   "district": "the-promenade",
+   "at": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "the-promenade-15",
+   "district": "the-promenade",
+   "at": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "aethelgard-1",
+   "district": "aethelgard",
+   "at": [
+    4,
+    11
+   ]
+  },
+  {
+   "id": "the-promenade-16",
+   "district": "the-promenade",
+   "at": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-9",
+   "district": "midtown-loop",
+   "at": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-10",
+   "district": "midtown-loop",
+   "at": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-11",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-12",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-13",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "midtown-loop-14",
+   "district": "midtown-loop",
+   "at": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": "the-promenade-17",
+   "district": "the-promenade",
+   "at": [
+    0,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-18",
+   "district": "the-promenade",
+   "at": [
+    1,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-19",
+   "district": "the-promenade",
+   "at": [
+    2,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-20",
+   "district": "the-promenade",
+   "at": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-21",
+   "district": "the-promenade",
+   "at": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-22",
+   "district": "the-promenade",
+   "at": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-15",
+   "district": "midtown-loop",
+   "at": [
+    6,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-16",
+   "district": "midtown-loop",
+   "at": [
+    7,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-17",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-18",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-19",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    12
+   ]
+  },
+  {
+   "id": "midtown-loop-20",
+   "district": "midtown-loop",
+   "at": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "the-promenade-23",
+   "district": "the-promenade",
+   "at": [
+    0,
+    13
+   ]
+  },
+  {
+   "id": "the-promenade-24",
+   "district": "the-promenade",
+   "at": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "the-promenade-25",
+   "district": "the-promenade",
+   "at": [
+    2,
+    13
+   ]
+  },
+  {
+   "id": "the-promenade-26",
+   "district": "the-promenade",
+   "at": [
+    3,
+    13
+   ]
+  },
+  {
+   "id": "the-promenade-27",
+   "district": "the-promenade",
+   "at": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "the-promenade-28",
+   "district": "the-promenade",
+   "at": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "market-ward-3",
+   "district": "market-ward",
+   "at": [
+    6,
+    13
+   ]
+  },
+  {
+   "id": "midtown-loop-21",
+   "district": "midtown-loop",
+   "at": [
+    7,
+    13
+   ]
+  },
+  {
+   "id": "midtown-loop-22",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    13
+   ]
+  },
+  {
+   "id": "midtown-loop-23",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "midtown-loop-24",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    13
+   ]
+  },
+  {
+   "id": "midtown-loop-25",
+   "district": "midtown-loop",
+   "at": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "midtown-exchange-3",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "midtown-exchange-4",
+   "district": "midtown-exchange",
+   "at": [
+    1,
+    14
+   ]
+  },
+  {
+   "id": "midtown-exchange-5",
+   "district": "midtown-exchange",
+   "at": [
+    2,
+    14
+   ]
+  },
+  {
+   "id": "midtown-exchange-6",
+   "district": "midtown-exchange",
+   "at": [
+    3,
+    14
+   ]
+  },
+  {
+   "id": "market-ward-4",
+   "district": "market-ward",
+   "at": [
+    4,
+    14
+   ]
+  },
+  {
+   "id": "market-ward-5",
+   "district": "market-ward",
+   "at": [
+    5,
+    14
+   ]
+  },
+  {
+   "id": "the-concourse-1",
+   "district": "the-concourse",
+   "at": [
+    6,
+    14
+   ]
+  },
+  {
+   "id": "midtown-loop-26",
+   "district": "midtown-loop",
+   "at": [
+    7,
+    14
+   ]
+  },
+  {
+   "id": "midtown-loop-27",
+   "district": "midtown-loop",
+   "at": [
+    8,
+    14
+   ]
+  },
+  {
+   "id": "midtown-loop-28",
+   "district": "midtown-loop",
+   "at": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "midtown-loop-29",
+   "district": "midtown-loop",
+   "at": [
+    10,
+    14
+   ]
+  },
+  {
+   "id": "midtown-loop-30",
+   "district": "midtown-loop",
+   "at": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "midtown-exchange-7",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    15
+   ]
+  },
+  {
+   "id": "midtown-exchange-8",
+   "district": "midtown-exchange",
+   "at": [
+    1,
+    15
+   ]
+  },
+  {
+   "id": "midtown-exchange-1",
+   "district": "midtown-exchange",
+   "at": [
+    2,
+    15
+   ]
+  },
+  {
+   "id": "midtown-exchange-9",
+   "district": "midtown-exchange",
+   "at": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "market-ward-1",
+   "district": "market-ward",
+   "at": [
+    4,
+    15
+   ]
+  },
+  {
+   "id": "market-ward-6",
+   "district": "market-ward",
+   "at": [
+    5,
+    15
+   ]
+  },
+  {
+   "id": "the-concourse-2",
+   "district": "the-concourse",
+   "at": [
+    6,
+    15
+   ]
+  },
+  {
+   "id": "canal-street-1",
+   "district": "canal-street",
+   "at": [
+    7,
+    15
+   ]
+  },
+  {
+   "id": "canal-street-2",
+   "district": "canal-street",
+   "at": [
+    8,
+    15
+   ]
+  },
+  {
+   "id": "canal-street-3",
+   "district": "canal-street",
+   "at": [
+    9,
+    15
+   ]
+  },
+  {
+   "id": "canal-street-4",
+   "district": "canal-street",
+   "at": [
+    10,
+    15
+   ]
+  },
+  {
+   "id": "canal-street-5",
+   "district": "canal-street",
+   "at": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "midtown-exchange-10",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    16
+   ]
+  },
+  {
+   "id": "midtown-exchange-11",
+   "district": "midtown-exchange",
+   "at": [
+    1,
+    16
+   ]
+  },
+  {
+   "id": "midtown-exchange-2",
+   "district": "midtown-exchange",
+   "at": [
+    2,
+    16
+   ]
+  },
+  {
+   "id": "midtown-exchange-12",
+   "district": "midtown-exchange",
+   "at": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "market-ward-2",
+   "district": "market-ward",
+   "at": [
+    4,
+    16
+   ]
+  },
+  {
+   "id": "market-ward-7",
+   "district": "market-ward",
+   "at": [
+    5,
+    16
+   ]
+  },
+  {
+   "id": "market-ward-8",
+   "district": "market-ward",
+   "at": [
+    6,
+    16
+   ]
+  },
+  {
+   "id": "canal-street-6",
+   "district": "canal-street",
+   "at": [
+    7,
+    16
+   ]
+  },
+  {
+   "id": "canal-street-7",
+   "district": "canal-street",
+   "at": [
+    8,
+    16
+   ]
+  },
+  {
+   "id": "canal-street-8",
+   "district": "canal-street",
+   "at": [
+    9,
+    16
+   ]
+  },
+  {
+   "id": "canal-street-9",
+   "district": "canal-street",
+   "at": [
+    10,
+    16
+   ]
+  },
+  {
+   "id": "canal-street-10",
+   "district": "canal-street",
+   "at": [
+    11,
+    16
+   ]
+  },
+  {
+   "id": "midtown-exchange-13",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "midtown-exchange-14",
+   "district": "midtown-exchange",
+   "at": [
+    1,
+    17
+   ]
+  },
+  {
+   "id": "midtown-exchange-15",
+   "district": "midtown-exchange",
+   "at": [
+    2,
+    17
+   ]
+  },
+  {
+   "id": "midtown-exchange-16",
+   "district": "midtown-exchange",
+   "at": [
+    3,
+    17
+   ]
+  },
+  {
+   "id": "market-ward-9",
+   "district": "market-ward",
+   "at": [
+    4,
+    17
+   ]
+  },
+  {
+   "id": "market-ward-10",
+   "district": "market-ward",
+   "at": [
+    5,
+    17
+   ]
+  },
+  {
+   "id": "market-ward-11",
+   "district": "market-ward",
+   "at": [
+    6,
+    17
+   ]
+  },
+  {
+   "id": "canal-street-11",
+   "district": "canal-street",
+   "at": [
+    7,
+    17
+   ]
+  },
+  {
+   "id": "canal-street-12",
+   "district": "canal-street",
+   "at": [
+    8,
+    17
+   ]
+  },
+  {
+   "id": "canal-street-13",
+   "district": "canal-street",
+   "at": [
+    9,
+    17
+   ]
+  },
+  {
+   "id": "canal-street-14",
+   "district": "canal-street",
+   "at": [
+    10,
+    17
+   ]
+  },
+  {
+   "id": "canal-street-15",
+   "district": "canal-street",
+   "at": [
+    11,
+    17
+   ]
+  },
+  {
+   "id": "midtown-exchange-17",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    18
+   ]
+  },
+  {
+   "id": "midtown-exchange-18",
+   "district": "midtown-exchange",
+   "at": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "midtown-exchange-19",
+   "district": "midtown-exchange",
+   "at": [
+    2,
+    18
+   ]
+  },
+  {
+   "id": "midtown-exchange-20",
+   "district": "midtown-exchange",
+   "at": [
+    3,
+    18
+   ]
+  },
+  {
+   "id": "market-ward-12",
+   "district": "market-ward",
+   "at": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "market-ward-13",
+   "district": "market-ward",
+   "at": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "market-ward-14",
+   "district": "market-ward",
+   "at": [
+    6,
+    18
+   ]
+  },
+  {
+   "id": "canal-street-16",
+   "district": "canal-street",
+   "at": [
+    7,
+    18
+   ]
+  },
+  {
+   "id": "canal-street-17",
+   "district": "canal-street",
+   "at": [
+    8,
+    18
+   ]
+  },
+  {
+   "id": "canal-street-18",
+   "district": "canal-street",
+   "at": [
+    9,
+    18
+   ]
+  },
+  {
+   "id": "canal-street-19",
+   "district": "canal-street",
+   "at": [
+    10,
+    18
+   ]
+  },
+  {
+   "id": "canal-street-20",
+   "district": "canal-street",
+   "at": [
+    11,
+    18
+   ]
+  },
+  {
+   "id": "midtown-exchange-21",
+   "district": "midtown-exchange",
+   "at": [
+    0,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-1",
+   "district": "the-slips",
+   "at": [
+    1,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-2",
+   "district": "the-slips",
+   "at": [
+    2,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-3",
+   "district": "the-slips",
+   "at": [
+    3,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-4",
+   "district": "the-slips",
+   "at": [
+    4,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-5",
+   "district": "the-slips",
+   "at": [
+    5,
+    19
+   ]
+  },
+  {
+   "id": "market-ward-15",
+   "district": "market-ward",
+   "at": [
+    6,
+    19
+   ]
+  },
+  {
+   "id": "blue-collar-1",
+   "district": "blue-collar",
+   "at": [
+    7,
+    19
+   ]
+  },
+  {
+   "id": "blue-collar-2",
+   "district": "blue-collar",
+   "at": [
+    8,
+    19
+   ]
+  },
+  {
+   "id": "blue-collar-3",
+   "district": "blue-collar",
+   "at": [
+    9,
+    19
+   ]
+  },
+  {
+   "id": "blue-collar-4",
+   "district": "blue-collar",
+   "at": [
+    10,
+    19
+   ]
+  },
+  {
+   "id": "blue-collar-5",
+   "district": "blue-collar",
+   "at": [
+    11,
+    19
+   ]
+  },
+  {
+   "id": "the-slips-6",
+   "district": "the-slips",
+   "at": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-7",
+   "district": "the-slips",
+   "at": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-8",
+   "district": "the-slips",
+   "at": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-9",
+   "district": "the-slips",
+   "at": [
+    3,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-10",
+   "district": "the-slips",
+   "at": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-11",
+   "district": "the-slips",
+   "at": [
+    5,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-6",
+   "district": "blue-collar",
+   "at": [
+    6,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-7",
+   "district": "blue-collar",
+   "at": [
+    7,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-8",
+   "district": "blue-collar",
+   "at": [
+    8,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-9",
+   "district": "blue-collar",
+   "at": [
+    9,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-10",
+   "district": "blue-collar",
+   "at": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "blue-collar-11",
+   "district": "blue-collar",
+   "at": [
+    11,
+    20
+   ]
+  },
+  {
+   "id": "the-slips-12",
+   "district": "the-slips",
+   "at": [
+    0,
+    21
+   ]
+  },
+  {
+   "id": "the-slips-13",
+   "district": "the-slips",
+   "at": [
+    1,
+    21
+   ]
+  },
+  {
+   "id": "slips-1",
+   "district": "the-slips",
+   "at": [
+    2,
+    21
+   ]
+  },
+  {
+   "id": "sleep-pods-street",
+   "district": "the-slips",
+   "at": [
+    3,
+    21
+   ],
+   "layout": true
+  },
+  {
+   "id": "slips-2",
+   "district": "the-slips",
+   "at": [
+    4,
+    21
+   ]
+  },
+  {
+   "id": "slips-3",
+   "district": "the-slips",
+   "at": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-12",
+   "district": "blue-collar",
+   "at": [
+    6,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-13",
+   "district": "blue-collar",
+   "at": [
+    7,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-14",
+   "district": "blue-collar",
+   "at": [
+    8,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-15",
+   "district": "blue-collar",
+   "at": [
+    9,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-16",
+   "district": "blue-collar",
+   "at": [
+    10,
+    21
+   ]
+  },
+  {
+   "id": "blue-collar-17",
+   "district": "blue-collar",
+   "at": [
+    11,
+    21
+   ]
+  },
+  {
+   "id": "the-slips-14",
+   "district": "the-slips",
+   "at": [
+    0,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-15",
+   "district": "the-slips",
+   "at": [
+    1,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-16",
+   "district": "the-slips",
+   "at": [
+    2,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-17",
+   "district": "the-slips",
+   "at": [
+    3,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-18",
+   "district": "the-slips",
+   "at": [
+    4,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-19",
+   "district": "the-slips",
+   "at": [
+    5,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-18",
+   "district": "blue-collar",
+   "at": [
+    6,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-19",
+   "district": "blue-collar",
+   "at": [
+    7,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-20",
+   "district": "blue-collar",
+   "at": [
+    8,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-21",
+   "district": "blue-collar",
+   "at": [
+    9,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-22",
+   "district": "blue-collar",
+   "at": [
+    10,
+    22
+   ]
+  },
+  {
+   "id": "blue-collar-23",
+   "district": "blue-collar",
+   "at": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "the-slips-20",
+   "district": "the-slips",
+   "at": [
+    0,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-21",
+   "district": "the-slips",
+   "at": [
+    1,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-22",
+   "district": "the-slips",
+   "at": [
+    2,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-23",
+   "district": "the-slips",
+   "at": [
+    3,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-24",
+   "district": "the-slips",
+   "at": [
+    4,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-25",
+   "district": "the-slips",
+   "at": [
+    5,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-24",
+   "district": "blue-collar",
+   "at": [
+    6,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-25",
+   "district": "blue-collar",
+   "at": [
+    7,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-26",
+   "district": "blue-collar",
+   "at": [
+    8,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-27",
+   "district": "blue-collar",
+   "at": [
+    9,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-28",
+   "district": "blue-collar",
+   "at": [
+    10,
+    23
+   ]
+  },
+  {
+   "id": "blue-collar-29",
+   "district": "blue-collar",
+   "at": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "the-slips-26",
+   "district": "the-slips",
+   "at": [
+    0,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-27",
+   "district": "the-slips",
+   "at": [
+    1,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-28",
+   "district": "the-slips",
+   "at": [
+    2,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-29",
+   "district": "the-slips",
+   "at": [
+    3,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-30",
+   "district": "the-slips",
+   "at": [
+    4,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-31",
+   "district": "the-slips",
+   "at": [
+    5,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-30",
+   "district": "blue-collar",
+   "at": [
+    6,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-31",
+   "district": "blue-collar",
+   "at": [
+    7,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-32",
+   "district": "blue-collar",
+   "at": [
+    8,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-33",
+   "district": "blue-collar",
+   "at": [
+    9,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-34",
+   "district": "blue-collar",
+   "at": [
+    10,
+    24
+   ]
+  },
+  {
+   "id": "blue-collar-35",
+   "district": "blue-collar",
+   "at": [
+    11,
+    24
+   ]
+  },
+  {
+   "id": "the-slips-32",
+   "district": "the-slips",
+   "at": [
+    0,
+    25
+   ]
+  },
+  {
+   "id": "under-span-1",
+   "district": "under-span",
+   "at": [
+    1,
+    25
+   ]
+  },
+  {
+   "id": "under-span-2",
+   "district": "under-span",
+   "at": [
+    2,
+    25
+   ]
+  },
+  {
+   "id": "the-slips-33",
+   "district": "the-slips",
+   "at": [
+    3,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-1",
+   "district": "the-trough",
+   "at": [
+    4,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-2",
+   "district": "the-trough",
+   "at": [
+    5,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-3",
+   "district": "the-trough",
+   "at": [
+    6,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-4",
+   "district": "the-trough",
+   "at": [
+    7,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-5",
+   "district": "the-trough",
+   "at": [
+    8,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-6",
+   "district": "the-trough",
+   "at": [
+    9,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-7",
+   "district": "the-trough",
+   "at": [
+    10,
+    25
+   ]
+  },
+  {
+   "id": "the-trough-8",
+   "district": "the-trough",
+   "at": [
+    11,
+    25
+   ]
+  },
+  {
+   "id": "the-slips-34",
+   "district": "the-slips",
+   "at": [
+    0,
+    26
+   ]
+  },
+  {
+   "id": "the-slips-35",
+   "district": "the-slips",
+   "at": [
+    1,
+    26
+   ]
+  },
+  {
+   "id": "the-slips-36",
+   "district": "the-slips",
+   "at": [
+    2,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-9",
+   "district": "the-trough",
+   "at": [
+    3,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-10",
+   "district": "the-trough",
+   "at": [
+    4,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-11",
+   "district": "the-trough",
+   "at": [
+    5,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-12",
+   "district": "the-trough",
+   "at": [
+    6,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-13",
+   "district": "the-trough",
+   "at": [
+    7,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-14",
+   "district": "the-trough",
+   "at": [
+    8,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-15",
+   "district": "the-trough",
+   "at": [
+    9,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-16",
+   "district": "the-trough",
+   "at": [
+    10,
+    26
+   ]
+  },
+  {
+   "id": "the-trough-17",
+   "district": "the-trough",
+   "at": [
+    11,
+    26
+   ]
+  },
+  {
+   "id": "the-slips-37",
+   "district": "the-slips",
+   "at": [
+    0,
+    27
+   ]
+  },
+  {
+   "id": "the-slips-38",
+   "district": "the-slips",
+   "at": [
+    1,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-18",
+   "district": "the-trough",
+   "at": [
+    2,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-19",
+   "district": "the-trough",
+   "at": [
+    3,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-20",
+   "district": "the-trough",
+   "at": [
+    4,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-21",
+   "district": "the-trough",
+   "at": [
+    5,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-22",
+   "district": "the-trough",
+   "at": [
+    6,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-23",
+   "district": "the-trough",
+   "at": [
+    7,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-24",
+   "district": "the-trough",
+   "at": [
+    8,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-25",
+   "district": "the-trough",
+   "at": [
+    9,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-26",
+   "district": "the-trough",
+   "at": [
+    10,
+    27
+   ]
+  },
+  {
+   "id": "the-trough-27",
+   "district": "the-trough",
+   "at": [
+    11,
+    27
+   ]
+  },
+  {
+   "id": "the-slips-39",
+   "district": "the-slips",
+   "at": [
+    0,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-28",
+   "district": "the-trough",
+   "at": [
+    1,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-29",
+   "district": "the-trough",
+   "at": [
+    2,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-30",
+   "district": "the-trough",
+   "at": [
+    3,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-31",
+   "district": "the-trough",
+   "at": [
+    4,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-32",
+   "district": "the-trough",
+   "at": [
+    5,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-33",
+   "district": "the-trough",
+   "at": [
+    6,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-34",
+   "district": "the-trough",
+   "at": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-35",
+   "district": "the-trough",
+   "at": [
+    8,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-36",
+   "district": "the-trough",
+   "at": [
+    9,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-37",
+   "district": "the-trough",
+   "at": [
+    10,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-38",
+   "district": "the-trough",
+   "at": [
+    11,
+    28
+   ]
+  },
+  {
+   "id": "the-trough-39",
+   "district": "the-trough",
+   "at": [
+    0,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-40",
+   "district": "the-trough",
+   "at": [
+    1,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-41",
+   "district": "the-trough",
+   "at": [
+    2,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-42",
+   "district": "the-trough",
+   "at": [
+    3,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-43",
+   "district": "the-trough",
+   "at": [
+    4,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-44",
+   "district": "the-trough",
+   "at": [
+    5,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-45",
+   "district": "the-trough",
+   "at": [
+    6,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-46",
+   "district": "the-trough",
+   "at": [
+    7,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-47",
+   "district": "the-trough",
+   "at": [
+    8,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-48",
+   "district": "the-trough",
+   "at": [
+    9,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-49",
+   "district": "the-trough",
+   "at": [
+    10,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-50",
+   "district": "the-trough",
+   "at": [
+    11,
+    29
+   ]
+  },
+  {
+   "id": "the-trough-51",
+   "district": "the-trough",
+   "at": [
+    0,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-52",
+   "district": "the-trough",
+   "at": [
+    1,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-53",
+   "district": "the-trough",
+   "at": [
+    2,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-54",
+   "district": "the-trough",
+   "at": [
+    3,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-55",
+   "district": "the-trough",
+   "at": [
+    4,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-56",
+   "district": "the-trough",
+   "at": [
+    5,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-57",
+   "district": "the-trough",
+   "at": [
+    6,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-58",
+   "district": "the-trough",
+   "at": [
+    7,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-59",
+   "district": "the-trough",
+   "at": [
+    8,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-60",
+   "district": "the-trough",
+   "at": [
+    9,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-61",
+   "district": "the-trough",
+   "at": [
+    10,
+    30
+   ]
+  },
+  {
+   "id": "the-trough-62",
+   "district": "the-trough",
+   "at": [
+    11,
+    30
+   ]
+  }
  ],
  "beyond": "Unbuilt blocks next to the slice are drawn (not playable) in the pattern of the nearest built block, so the street beyond is never empty (decision 93).",
- "interiors": { "courier-depot": "sleep-pods-street" }
+ "interiors": {
+  "courier-depot": "sleep-pods-street"
+ },
+ "grid": {
+  "cols": 12,
+  "rows": 31,
+  "map_x0": 255,
+  "map_cell": [
+   90,
+   62
+  ],
+  "map_y0": 60
+ },
+ "elevation": {
+  "rows": [
+   [
+    0,
+    11
+   ],
+   [
+    4,
+    12.5
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    10,
+    5.5
+   ],
+   [
+    19,
+    2.5
+   ],
+   [
+    20,
+    1.5
+   ],
+   [
+    30,
+    0.5
+   ]
+  ],
+  "steps": [
+   {
+    "row": 6,
+    "h": 1.5
+   },
+   {
+    "row": 10,
+    "h": 1.5
+   },
+   {
+    "row": 20,
+    "h": 1.5
+   }
+  ],
+  "inland": [
+   [
+    0.5,
+    0.45
+   ],
+   [
+    1.5,
+    0.6
+   ],
+   [
+    2.5,
+    0.8
+   ],
+   [
+    3.5,
+    1
+   ]
+  ],
+  "beach": {
+   "col": 0,
+   "h": 0.35
+  }
+ }
 }
