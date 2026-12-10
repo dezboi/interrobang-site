@@ -1,0 +1,3 @@
+Bodies: Quaternius Universal Base Characters (free version), CC0 1.0. https://quaternius.com
+Animations: Quaternius Universal Animation Library (standard), CC0 1.0. Clips renamed to the names the game uses.
+Clothes: simple garments made for the game in Blender (tools/dress_bodies.py).

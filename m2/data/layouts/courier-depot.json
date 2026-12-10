@@ -1,0 +1,529 @@
+{
+"v": 5,
+"about": "The Courier Depot (Tidewater), inside: the counter where you deal with the dispatcher, the vehicle bay shutters, storage. Built on Mark's depot edit. Alpha decisions 75, 263, 348, 389, 394 via decision 11.",
+"name": "Courier Depot",
+"style": "slips-interior",
+"size": [
+16,
+12
+],
+"player": [
+2,
+3
+],
+"pieces": [
+{
+"k": "concrete",
+"x": -7,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -7,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -7,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -7,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -7,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -7,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -5,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -3,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -1,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 1,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 3,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 5,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 7,
+"z": 5,
+"r": 0
+},
+{
+"k": "shelf",
+"x": -7.5,
+"z": -3.5,
+"r": 1,
+"id": "locker"
+},
+{
+"k": "shelf",
+"x": -7.5,
+"z": -0.5,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": -5,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": -3,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": -1,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": 1,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": 3,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -7.9,
+"z": 5,
+"r": 1
+},
+{
+"k": "wall_plaster",
+"x": -7,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "shutter",
+"x": -5,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "shutter",
+"x": -3,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": -1,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 1,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 3,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 5,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 7,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_brick",
+"x": 7.9,
+"z": -5,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": 7.9,
+"z": -3,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": 7.9,
+"z": -1,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": 7.9,
+"z": 3,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": 7.9,
+"z": 5,
+"r": 3
+},
+{
+"k": "wall_door",
+"x": 7.9,
+"z": 1,
+"r": 3,
+"link": {
+"to": "sleep-pods-street",
+"spawn": [
+9,
+-5
+]
+}
+},
+{
+"k": "wall_panel",
+"x": -1,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_panel",
+"x": 5,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "pipes",
+"x": 1,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "pipes",
+"x": 3,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "neon_sign_c",
+"x": 3,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "counter",
+"x": 3,
+"z": -1,
+"r": 0
+},
+{
+"k": "counter",
+"x": 5,
+"z": -1,
+"r": 0
+},
+{
+"k": "crate_stack",
+"x": -4.5,
+"z": 4,
+"r": 0
+},
+{
+"k": "crate",
+"x": -3,
+"z": 4.5,
+"r": 0
+},
+{
+"k": "crate",
+"x": -5,
+"z": 2.5,
+"r": 0
+},
+{
+"k": "crate_stack",
+"x": 0,
+"z": -4.5,
+"r": 0
+},
+{
+"k": "pendant_lamp",
+"x": 4,
+"z": -1,
+"r": 0
+},
+{
+"k": "pendant_lamp",
+"x": -4,
+"z": -3.5,
+"r": 0
+},
+{
+"k": "pendant_lamp",
+"x": -1,
+"z": 2,
+"r": 0
+}
+],
+"indoor": true
+}

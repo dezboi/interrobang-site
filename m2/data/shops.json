@@ -1,0 +1,43 @@
+{
+ "about": "Shops (M6, decisions 61-63). TEST CONTENT. Each shop belongs to a person, whose conversation has a reply that opens it (do: {shop: id}). sells: items and this shop's own prices. buys: \"all\", a list of items, or [] for none. buy_rate: the share of the price it pays when you sell (decision 61).",
+ "shops": {
+  "vendor": {
+   "name": "Food stall",
+   "sells": [
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "dealer": {
+   "name": "Back-alley dealer",
+   "sells": [
+    {
+     "item": "healing kit",
+     "price": 10
+    },
+    {
+     "item": "basic lock",
+     "price": 20
+    },
+    {
+     "item": "heavy lock",
+     "price": 45
+    },
+    {
+     "item": "big bag",
+     "price": 30
+    }
+   ],
+   "buys": "all",
+   "buy_rate": 0.5
+  }
+ }
+}
