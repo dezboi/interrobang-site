@@ -15,7 +15,7 @@ Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and We
 ## A room
 - **You walk in** through the entrance at the bottom. An amber shutter closes behind you, and it's live like the walls.
 - **The robots switch on** a moment later (their visors light red) and come for you. A robot that touches you destroys you. What else they do depends on their colour (below).
-- **The clock** starts when the robots switch on: about 30 seconds in room 1, more in rooms with more robots. It keeps running until you're out of the room, even after the room is clear, and ticks in the last five seconds.
+- **The clock** starts when the robots switch on: about 20 seconds in room 1, a little more in rooms with more robots (26 at most). It keeps running until you're out of the room, even after the room is clear, and ticks in the last five seconds.
 - **The exit** at the top is sealed by a red barrier (deadly too) until every robot is gone. Then it opens, your blaster stops firing and green arrows show the way. The time left on the clock when you walk out is a bonus (10 points a second).
 - **Too slow:** when the clock hits zero, a low droning dread and a heartbeat start, and after a few seconds the Master Robot materializes where you came in (or, if you're still near the entrance, at the far side of the room). It floats over the walls and through them, straight at you, a little faster the longer it's out. Shots can't hurt it. Its red glow lights up everything it passes. The clock can run out after the room is clear too, and then it still comes, so don't hang about.
 
@@ -34,7 +34,7 @@ The mix shifts as you go. Room 3 has one pink robot, room 5 two pink and one gre
 
 ## Power-ups
 They sit on the floor of the room: one per room, two from room 3. Walk into one to take it.
-- **Time** (gold clock): 10 more seconds. If the Master Robot is already out, it sends it away and the clock restarts at 10.
+- **Time** (gold clock): 5 more seconds, but never more than the room's clock started with. If the Master Robot is already out, it sends it away and the clock restarts at 5.
 - **Weapon** (cyan crystal): the next gun up. **Blaster** (one shot) → **Twin** (two side by side) → **Spread** (three in a fan) → **Storm** (four in a fan, fired twice as fast). Once you have Storm, rooms only hold time power-ups.
 
 ## Lives and scoring
