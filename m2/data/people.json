@@ -97,6 +97,64 @@
     0.24,
     0.16
    ]
+  },
+  {
+   "id": "old_man",
+   "name": "Old man on the stoop",
+   "look": "male",
+   "tint": [
+    0.35,
+    0.3,
+    0.25
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "old_man",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 19,
+     "layout": "the-slips-9",
+     "at": [
+      9,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "bar_owner",
+   "name": "Bar owner",
+   "look": "female",
+   "tint": [
+    0.5,
+    0.15,
+    0.2
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "bar_owner",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 16,
+     "to": 2,
+     "layout": "the-trough-1",
+     "at": [
+      -5,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {

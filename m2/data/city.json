@@ -1,5 +1,5 @@
 {
- "about": "Stella Beach, the first city (M9 decisions 87-96, M11 decisions 112, 118-119; Alpha decisions 11, 50-63, 119-141). Districts: name, tier (white, business or brown), the style sheet and street pattern their blocks are built with, and where they sit on the city map (map: x, y, width, height on a 1364 x 2000 drawing, north up, after Alpha's approved map). Blocks: the whole city on a grid (at: column east, row south), laid out by tools/make_city.py. A block with a layout file uses it (hand-made); the rest are generated from their district's pattern. elevation: ground height (m) by row, north high, steps where the city climbs more steeply, and the beach. interiors: which block each indoor place opens onto.",
+ "about": "Stella Beach, the first city (M9 decisions 87-96, M11 decisions 112, 118-119; Alpha decisions 11, 50-63, 119-141). Districts: name, tier (white, business or brown), the style sheet and street pattern their blocks are built with, and where they sit on the city map (map: x, y, width, height on a 1364 x 2000 drawing, north up, after Alpha's approved map). Blocks: the whole city on a grid (at: column east, row south), laid out by tools/make_city.py. A block with a layout file uses it (hand-made); the rest are generated from their district's pattern. elevation: ground height (m) by row, north high, steps where the city climbs more steeply, and the beach. interiors: which block each indoor place opens onto. notice_boards: the block in each rough neighbourhood with its community notice board (M11 odd jobs, Alpha decision 547).",
  "name": "Stella Beach",
  "block_size": [
   20,
@@ -3292,5 +3292,11 @@
    "col": 0,
    "h": 0.35
   }
+ },
+ "notice_boards": {
+  "the-slips": "the-slips-9",
+  "the-trough": "the-trough-1",
+  "blue-collar": "blue-collar-12",
+  "under-span": "under-span-1"
  }
 }

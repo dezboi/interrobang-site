@@ -41,6 +41,18 @@
   "food order": {
    "stack": 1,
    "noSell": true
+  },
+  "shopping": {
+   "stack": 1,
+   "noSell": true
+  },
+  "lost pet": {
+   "stack": 1,
+   "noSell": true
+  },
+  "box": {
+   "stack": 1,
+   "noSell": true
   }
  }
 }
