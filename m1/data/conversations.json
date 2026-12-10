@@ -22,6 +22,30 @@
       },
       "text": "Hey, it's you. Saw you deal with that mugger. Want something?"
      },
+     {
+      "if": {
+       "flags": [
+        "bg_courier"
+       ]
+      },
+      "text": "{name}! Still running parcels? Hot noodles, if you've got a minute."
+     },
+     {
+      "if": {
+       "flags": [
+        "bg_brawler"
+       ]
+      },
+      "text": "Easy there, {name}. No trouble at my stall, all right? Hot noodles."
+     },
+     {
+      "if": {
+       "flags": [
+        "bg_hustler"
+       ]
+      },
+      "text": "Oh no, not you, {name}. Whatever you're selling, I'm not buying. Noodles?"
+     },
      "Hot noodles. Want something?"
     ],
     "replies": [
