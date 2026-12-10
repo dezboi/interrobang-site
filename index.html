@@ -323,6 +323,47 @@
       .overclock { animation: none; }
     }
 
+    /* ---- LOWPASS: a ridge of particles drifting past under the name ---- */
+    .lowpass {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #d8f2ff;
+      padding: .45em .7em .45em 1em;
+      background: rgba(4,9,15,.65);
+      border: 1px solid rgba(120,160,255,.45);
+      text-shadow: 0 0 8px rgba(120,190,255,.8);
+    }
+    .lowpass::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0; height: 60%;
+      background-image: radial-gradient(circle, rgba(140,200,255,.9) 0 1px, transparent 1.5px);
+      background-size: 7px 5px;
+      -webkit-mask-image: linear-gradient(170deg, transparent 45%, #000 70%);
+      mask-image: linear-gradient(170deg, transparent 45%, #000 70%);
+      opacity: .55;
+      animation: lowpass-drift 2.4s linear infinite;
+      pointer-events: none;
+    }
+    .lowpass:hover, .lowpass:focus-visible {
+      outline: none;
+      color: #fff;
+      border-color: rgba(190,160,255,.9);
+      background: rgba(14,16,40,.85);
+    }
+    .lowpass:hover::after, .lowpass:focus-visible::after { animation-duration: .8s; opacity: .8; }
+    @keyframes lowpass-drift { to { background-position: -35px 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .lowpass::after { animation: none; }
+    }
+
     /* ---- Text sections ---- */
     .poc, .world {
       max-width: 1100px;
@@ -409,6 +450,7 @@
       <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
       <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
       <a class="overclock" href="overclock/" aria-label="Play OVERCLOCK, an arcade game">‽ OVERCLOCK</a>
+      <a class="lowpass" href="lowpass/" aria-label="Fly LOWPASS, a particle-mountain flight">‽ LOWPASS</a>
     </nav>
     <div class="title">
       <h1>Interrobang</h1>
