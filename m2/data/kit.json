@@ -2692,6 +2692,46 @@
     1.6,
     0.3
    ]
+  },
+  "name_sign": {
+   "group": "Props",
+   "about": "A place's name over its door; the text comes from the piece's sign field",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      3.3,
+      0.16
+     ],
+     "s": [
+      1.6,
+      0.8,
+      0.08
+     ],
+     "m": "sign_bg"
+    },
+    {
+     "t": "text",
+     "text": "NAME",
+     "p": [
+      0,
+      3.3,
+      0.21
+     ],
+     "h": 0.5,
+     "m": "sign_a"
+    }
+   ],
+   "light": {
+    "kind": "sign_a",
+    "p": [
+     0,
+     3.0,
+     0.9
+    ],
+    "range": 6
+   }
   }
  }
 }
