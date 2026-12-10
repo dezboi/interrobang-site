@@ -1,0 +1,73 @@
+{
+ "about": "Odd jobs (M11 stage 5, decision 108, from Alpha decisions 190, 542-547). PLACEHOLDER NUMBERS until Mark confirms. neighbourhoods: the rough ones, each with its own standing. locals: regular faces (people.json) with the kinds of job they ask for; one new ask a day. pay: $ by kind; a local's job pays standing_bonus more per point of your standing there, up to standing_max_bonus. Moving jobs from locals need move_standing. board_jobs: how many jobs a notice board shows; board_kinds: which kinds. range_blocks: how far a job sends you. stall: watching the food stall (where you stand, how long, the chance a thief turns up and where). move: boxes per job.",
+ "neighbourhoods": {
+  "the-slips": "The Slips",
+  "the-trough": "The Trough",
+  "blue-collar": "the warehouses",
+  "under-span": "the Under-Span"
+ },
+ "locals": {
+  "vendor": {
+   "name": "the food stall vendor",
+   "district": "the-slips",
+   "layout": "sleep-pods-street",
+   "kinds": [
+    "stall",
+    "errand",
+    "pet"
+   ]
+  },
+  "old_man": {
+   "name": "the old man on the stoop",
+   "district": "the-slips",
+   "layout": "the-slips-9",
+   "kinds": [
+    "errand",
+    "pet",
+    "move"
+   ]
+  },
+  "bar_owner": {
+   "name": "the bar owner",
+   "district": "the-trough",
+   "layout": "the-trough-1",
+   "kinds": [
+    "errand",
+    "pet",
+    "move"
+   ]
+  }
+ },
+ "pay": {
+  "errand": 15,
+  "pet": 25,
+  "stall": 25,
+  "move": 40
+ },
+ "standing_bonus": 0.1,
+ "standing_max_bonus": 0.5,
+ "move_standing": 2,
+ "board_jobs": 2,
+ "board_kinds": [
+  "errand",
+  "pet",
+  "move"
+ ],
+ "range_blocks": 2,
+ "stall": {
+  "layout": "sleep-pods-street",
+  "at": [
+   4,
+   -2.8
+  ],
+  "minutes": 45,
+  "thief_chance": 0.5,
+  "thief_at": [
+   8,
+   0
+  ]
+ },
+ "move": {
+  "loads": 3
+ }
+}
