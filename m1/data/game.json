@@ -10,10 +10,12 @@
  },
  "character_height": 1.75,
  "start": {
-  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15).",
+  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Social skill 1 is for testing haggling until backgrounds exist (M7, placeholder).",
   "clock": 480,
   "money": 15,
-  "skills": {},
+  "skills": {
+   "social": 1
+  },
   "items": []
  },
  "player": {
@@ -40,5 +42,13 @@
   "rough_layouts": [
    "sleep-pods-street"
   ]
+ },
+ "bag": {
+  "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",
+  "slots": 12,
+  "haggle": {
+   "skill": 1,
+   "better": 0.1
+  }
  }
 }

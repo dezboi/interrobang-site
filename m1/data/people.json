@@ -58,6 +58,30 @@
      "face": 0
     }
    ]
+  },
+  {
+   "id": "dealer",
+   "name": "Dealer",
+   "look": "Rogue_Hooded",
+   "tint": [
+    0.45,
+    0.35,
+    0.6
+   ],
+   "talk": "dealer",
+   "reach": 2.0,
+   "schedule": [
+    {
+     "from": 20,
+     "to": 4,
+     "layout": "sleep-pods-street",
+     "at": [
+      -8,
+      0
+     ],
+     "face": 90
+    }
+   ]
   }
  ],
  "passersby": {
