@@ -1,0 +1,20 @@
+{
+  "about": "M10 sound settings (decisions 97-102). Effects: name -> how many versions (name_0.ogg ...). Volumes are 0-1. Placeholders until Mark confirms.",
+  "music": {
+    "city": "stella_beach.ogg",
+    "districts": { "the-slips": "stella_beach.ogg", "market-ward": "stella_beach.ogg", "midtown-exchange": "stella_beach.ogg" },
+    "fight": null
+  },
+  "music_volume": 0.35,
+  "effects_volume": 0.9,
+  "crossfade_seconds": 2,
+  "muffled": { "music_volume": 0.5, "music_cutoff": 700, "ambience_volume": 0.4, "ambience_cutoff": 450 },
+  "ambience": "city_loop.ogg",
+  "ambience_volume": 0.22,
+  "ambience_night": 0.6,
+  "effects": {
+    "step": 5, "step_in": 5, "swing": 4, "punch": 5, "punch_heavy": 5, "pipe_hit": 5, "pistol": 1, "dodge": 2, "fall": 3,
+    "crash": 3, "bike_on": 1, "door": 2, "coins": 2, "pickup": 2, "skill": 1, "click": 2
+  },
+  "volume": { "step": 0.35, "step_in": 0.35, "swing": 0.6, "pistol": 0.7, "click": 0.5, "bike_spokes": 0.5, "coins": 0.8, "skill": 0.7, "door": 0.8 }
+}
