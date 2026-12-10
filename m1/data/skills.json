@@ -1,0 +1,28 @@
+{
+ "about": "Skills (M8, decisions 81-85). Skills grow by doing them. PLACEHOLDER NUMBERS until Mark confirms. Each level from n to n+1 takes xp_base x (n+1) progress, up to max_level. earn = progress for each thing you do. per_level = what each level adds (0.05 = 5%). gain_text and unlocks are what the level-up pop-up says; the unlocks themselves are switched on where they live (combo finisher: weapons.json moves; haggle: game.json bag.skill).",
+ "xp_base": 20,
+ "max_level": 10,
+ "skills": {
+  "combat": {
+   "name": "Combat",
+   "earn": { "hit": 1, "fight_won": 5 },
+   "per_level": { "damage": 0.05, "attack_speed": 0.04 },
+   "gain_text": "Damage +5%",
+   "unlocks": [ { "level": 2, "text": "Combo finisher with the pipe" } ]
+  },
+  "social": {
+   "name": "Social",
+   "earn": { "first_talk_today": 2, "trade": 1, "haggle": 3 },
+   "per_level": { "prices": 0.02 },
+   "gain_text": "Prices 2% better",
+   "unlocks": [ { "level": 1, "text": "Haggle in shops" } ]
+  },
+  "riding": {
+   "name": "Riding",
+   "earn": { "metres_per_point": 50 },
+   "per_level": { "top_speed": 0.03, "quicker_to_full_speed": 0.05 },
+   "gain_text": "Top speed +3%",
+   "unlocks": []
+  }
+ }
+}
