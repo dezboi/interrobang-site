@@ -1,0 +1,223 @@
+{
+ "about": "Missions and arcs. TEST CONTENT ONLY: placeholder missions that exercise the mission system (decisions 12-17) and combat (M3), not story.",
+ "arcs": [
+  {
+   "id": "test_arc",
+   "title": "Test arc: linked jobs"
+  }
+ ],
+ "missions": [
+  {
+   "id": "t1_report",
+   "arc": "test_arc",
+   "title": "Test 1: report to dispatch",
+   "text": "Walk to the Courier Depot and talk to the dispatcher.",
+   "trigger": {
+    "type": "start"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Talk to the dispatcher at the Depot counter (the door at the east end of the street)."
+    }
+   ],
+   "flags": [
+    "t1_done"
+   ]
+  },
+  {
+   "id": "t2_trial",
+   "arc": "test_arc",
+   "title": "Test 2: timed delivery",
+   "text": "Take a parcel to the sleep pods door and come back.",
+   "trigger": {
+    "type": "talk",
+    "target": "dispatcher"
+   },
+   "requires": {
+    "flags": [
+     "t1_done"
+    ]
+   },
+   "accept": true,
+   "time": 90,
+   "retry": true,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "take": "parcel",
+     "text": "Pick up the parcel from the dispatcher."
+    },
+    {
+     "do": "go",
+     "target": "pods_door",
+     "layout": "sleep-pods-street",
+     "give": "parcel",
+     "text": "Deliver the parcel to the sleep pods door."
+    },
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Report back to the dispatcher."
+    }
+   ],
+   "rewards": {
+    "money": 20,
+    "items": [
+     "bike"
+    ]
+   },
+   "flags": [
+    "t2_done"
+   ],
+   "failFlags": [
+    "t2_missed"
+   ]
+  },
+  {
+   "id": "t3_stall",
+   "arc": "test_arc",
+   "title": "Test 3: chained follow-up",
+   "text": "Started automatically when Test 2 finished.",
+   "trigger": {
+    "type": "flag",
+    "flag": "t2_done"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "go",
+     "target": "food_stall",
+     "layout": "sleep-pods-street",
+     "text": "Walk to the food stall."
+    }
+   ],
+   "rewards": {
+    "skills": {
+     "test skill": 1
+    }
+   },
+   "flags": [
+    "t3_done"
+   ]
+  },
+  {
+   "id": "t4_mugging",
+   "arc": "test_arc",
+   "title": "Test 4: mugging",
+   "text": "A thug jumps you on the street.",
+   "trigger": {
+    "type": "flag",
+    "flag": "t3_done"
+   },
+   "accept": false,
+   "steps": [
+    {
+     "do": "fight",
+     "layout": "sleep-pods-street",
+     "fight": {
+      "enemies": [
+       {
+        "k": "thug",
+        "at": [
+         1,
+         2
+        ]
+       }
+      ],
+      "lose": "knockout"
+     },
+     "text": "Fight off the thug on the sleep pods street."
+    }
+   ],
+   "flags": [
+    "t4_done"
+   ]
+  },
+  {
+   "id": "t5_courier",
+   "arc": "test_arc",
+   "title": "Test 5: courier run",
+   "text": "A rush delivery to the sleep pods door and back. Too far to make it on foot in time: take the bike.",
+   "trigger": {
+    "type": "talk",
+    "target": "dispatcher"
+   },
+   "requires": {
+    "flags": [
+     "t4_done"
+    ]
+   },
+   "accept": true,
+   "time": 10,
+   "retry": true,
+   "steps": [
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "take": "parcel",
+     "text": "Pick up the rush parcel from the dispatcher."
+    },
+    {
+     "do": "go",
+     "target": "pods_door",
+     "layout": "sleep-pods-street",
+     "give": "parcel",
+     "text": "Deliver it to the sleep pods door."
+    },
+    {
+     "do": "talk",
+     "target": "dispatcher",
+     "layout": "courier-depot",
+     "text": "Report back to the dispatcher."
+    }
+   ],
+   "rewards": {
+    "money": 25
+   },
+   "flags": [
+    "t5_done"
+   ]
+  },
+  {
+   "id": "bike_theft",
+   "title": "Stolen bike",
+   "text": "Someone stole your bike. Track down the thief.",
+   "trigger": {
+    "type": "flag",
+    "flag": "bike_stolen"
+   },
+   "accept": false,
+   "repeatable": true,
+   "steps": [
+    {
+     "do": "fight",
+     "layout": "sleep-pods-street",
+     "fight": {
+      "enemies": [
+       {
+        "k": "thug",
+        "at": [
+         -6,
+         2
+        ]
+       }
+      ],
+      "lose": "knockout"
+     },
+     "text": "The thief was seen on the sleep pods street. Get your bike back."
+    }
+   ],
+   "flags": [
+    "bike_recovered"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "about": "Game-wide settings: camera and character size.",
+ "camera": {
+  "pitch": -35.264,
+  "yaw": -45.0,
+  "ortho_size": 30.0,
+  "min": 8.0,
+  "max": 50.0,
+  "distance": 60.0
+ },
+ "character_height": 1.75,
+ "looks": {
+  "about": "New game looks (M7, decision 74; placeholder choices): two bodies, outfit colours for the top, and skin tones.",
+  "bodies": ["male", "female"],
+  "outfits": [[0.08, 0.08, 0.09], [0.45, 0.08, 0.12], [0.10, 0.22, 0.45], [0.12, 0.35, 0.22], [0.55, 0.40, 0.12], [0.75, 0.75, 0.78]],
+  "skins": [[0.96, 0.80, 0.66], [0.86, 0.64, 0.46], [0.62, 0.42, 0.28], [0.36, 0.24, 0.16]]
+ },
+ "start": {
+  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Your background (backgrounds.json) adds skills, money, an item and flags on top.",
+  "clock": 480,
+  "money": 15,
+  "skills": {},
+  "items": []
+ },
+ "player": {
+  "about": "Player health (M3, decision 27): regenerates on its own up to regen_cap of max; beyond that needs rest, medicine or a clinic. Placeholder numbers.",
+  "hp": 100,
+  "regen_cap": 0.6,
+  "regen_per_sec": 1.5,
+  "healing_kit": 50,
+  "knockout_hp": 0.25,
+  "knockout_minutes": 60
+ },
+ "bike": {
+  "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
+  "speed_vs_run": 2,
+  "crash_damage": 15,
+  "seconds_to_full_speed": 2.5,
+  "crash_at_speed": 0.95,
+  "glance_keeps_speed": 0.6,
+  "theft_per_hour": 0.33,
+  "locks": {
+   "basic lock": 0.5,
+   "heavy lock": 0.25
+  },
+  "rough_layouts": [
+   "sleep-pods-street"
+  ]
+ },
+ "bag": {
+  "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",
+  "slots": 12,
+  "haggle": {
+   "skill": 1,
+   "better": 0.1
+  }
+ }
+}
