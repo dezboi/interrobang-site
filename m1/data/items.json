@@ -1,0 +1,41 @@
+{
+ "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items).",
+ "items": {
+  "healing kit": {
+   "stack": 5,
+   "value": 15,
+   "use": {
+    "heal": 50
+   }
+  },
+  "snack": {
+   "stack": 5,
+   "value": 3,
+   "use": {
+    "heal": 10
+   }
+  },
+  "basic lock": {
+   "stack": 1,
+   "value": 20
+  },
+  "heavy lock": {
+   "stack": 1,
+   "value": 45
+  },
+  "big bag": {
+   "stack": 1,
+   "value": 30,
+   "use": {
+    "slots": 6
+   }
+  },
+  "parcel": {
+   "stack": 1,
+   "noSell": true
+  },
+  "bike": {
+   "noSlot": true
+  }
+ }
+}

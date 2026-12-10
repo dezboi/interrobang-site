@@ -26,13 +26,21 @@
     ],
     "replies": [
      {
+      "label": "Let's trade",
+      "say": "Let's see what you've got.",
+      "do": {
+       "shop": "vendor"
+      }
+     },
+     {
       "label": "Buy a snack ($3)",
       "say": "One snack, please.",
       "needs": {
        "money": 3
       },
       "do": {
-       "money": -3
+       "money": -3,
+       "give": "snack"
       },
       "next": "bought"
      },
@@ -57,6 +65,13 @@
     "text": "Here you go. Enjoy.",
     "replies": [
      {
+      "label": "Let's trade",
+      "say": "Let's see what you've got.",
+      "do": {
+       "shop": "vendor"
+      }
+     },
+     {
       "label": "Small talk",
       "say": "Busy tonight?",
       "next": "chat"
@@ -67,13 +82,21 @@
     "text": "Good. He'd been scaring off my customers.",
     "replies": [
      {
+      "label": "Let's trade",
+      "say": "Let's see what you've got.",
+      "do": {
+       "shop": "vendor"
+      }
+     },
+     {
       "label": "Buy a snack ($3)",
       "say": "One snack, please.",
       "needs": {
        "money": 3
       },
       "do": {
-       "money": -3
+       "money": -3,
+       "give": "snack"
       },
       "next": "bought"
      }
@@ -83,15 +106,40 @@
     "text": "Always is on this street.",
     "replies": [
      {
+      "label": "Let's trade",
+      "say": "Let's see what you've got.",
+      "do": {
+       "shop": "vendor"
+      }
+     },
+     {
       "label": "Buy a snack ($3)",
       "say": "One snack, please.",
       "needs": {
        "money": 3
       },
       "do": {
-       "money": -3
+       "money": -3,
+       "give": "snack"
       },
       "next": "bought"
+     }
+    ]
+   }
+  }
+ },
+ "dealer": {
+  "start": "hello",
+  "nodes": {
+   "hello": {
+    "text": "Looking for something? Keep it quiet.",
+    "replies": [
+     {
+      "label": "Let's trade",
+      "say": "Show me what you've got.",
+      "do": {
+       "shop": "dealer"
+      }
      }
     ]
    }
