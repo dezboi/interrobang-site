@@ -154,7 +154,8 @@
      ],
      "face": 0
     }
-   ]
+   ],
+   "sign": "Bar"
   },
   {
    "id": "fixer",
@@ -270,7 +271,8 @@
      ],
      "face": 0
     }
-   ]
+   ],
+   "sign": "Used Bikes"
   },
   {
    "id": "bike_clerk",
@@ -299,7 +301,8 @@
      ],
      "face": 0
     }
-   ]
+   ],
+   "sign": "Bike Showroom"
   }
  ],
  "passersby": {
