@@ -1,0 +1,76 @@
+{
+ "about": "Underworld errands (M11 stage 6, decision 108, from Alpha decisions 188, 192, 548-559). PLACEHOLDER NUMBERS, PEOPLE AND LINES until Mark confirms. steps: the ladder of contacts (people.json ids), where they are, their pay range, the underworld name that gets you introduced (from_name) and how that introduction reads; with the boss, losing a fight to rivals can kill you (lose_fight: death, back to before the fight). name_gain / name_loss: per errand done / failed. kinds: carry a package, collect a payment, keep watch, move hot goods. risks: chance rivals jump you, the mark comes up short (you get short_share of the pay) or turns on you. police: the chance of a stop for each block you enter in those tiers while carrying the goods, and the fine. down_on_luck: below this much cash, word reaches you about the fixer (once).",
+ "steps": [
+  {
+   "id": "fixer",
+   "name": "the fixer",
+   "layout": "the-slips-14",
+   "pay": [
+    30,
+    60
+   ],
+   "from_name": 0
+  },
+  {
+   "id": "middleman",
+   "name": "the middleman",
+   "layout": "under-span-1",
+   "pay": [
+    60,
+    120
+   ],
+   "from_name": 3,
+   "intro": "The fixer says someone at the Under-Span wants to meet you: a middleman, by the mouth of the old ship cavern. Bigger jobs, better money."
+  },
+  {
+   "id": "boss",
+   "name": "the boss",
+   "layout": "the-trough-20",
+   "pay": [
+    120,
+    250
+   ],
+   "from_name": 8,
+   "lose_fight": "death",
+   "intro": "The middleman passes you up: the boss in The Trough has heard of you. This is organised crime now. Lose a fight on the boss's work and it could be your last."
+  }
+ ],
+ "name_gain": 1,
+ "name_loss": 2,
+ "kinds": [
+  "package",
+  "collect",
+  "watch",
+  "hot"
+ ],
+ "range_blocks": [
+  1,
+  4
+ ],
+ "risks": {
+  "rivals": 0.25,
+  "mark_short": 0.2,
+  "mark_turns": 0.2
+ },
+ "short_share": 0.6,
+ "watch_minutes": 40,
+ "chop_shop": {
+  "layout": "under-span-1",
+  "at": [
+   -8,
+   -1.5
+  ]
+ },
+ "police": {
+  "tiers": [
+   "business",
+   "white"
+  ],
+  "chance_per_block": 0.12,
+  "fine": 40
+ },
+ "down_on_luck": {
+  "money": 5,
+  "text": "Someone at the bar says you look like you need money. There's a fixer in The Slips with work for people who don't ask questions: The Slips 14, from mid-afternoon to the small hours."
+ }
+}
