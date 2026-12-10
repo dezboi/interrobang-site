@@ -242,10 +242,68 @@
      "face": 0
     }
    ]
+  },
+  {
+   "id": "bike_dealer",
+   "name": "Used bike dealer",
+   "look": "male",
+   "tint": [
+    0.25,
+    0.3,
+    0.4
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "bike_dealer",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "blue-collar-6",
+     "at": [
+      -5,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "bike_clerk",
+   "name": "Bike showroom clerk",
+   "look": "female",
+   "tint": [
+    0.85,
+    0.85,
+    0.9
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "bike_clerk",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 9,
+     "to": 19,
+     "layout": "the-concourse-1",
+     "at": [
+      5.5,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {
-  "about": "Background pedestrians: how many per layout, their looks and colors, and the short remarks they make when you talk to them. Placeholder lines. per_block: passers-by in each generated city block (M9, placeholder).",
+  "about": "Background pedestrians: how many per layout, their looks and colors, and the short remarks they make when you talk to them. Placeholder lines. per_block: passers-by in each generated city block (M9, placeholder). rumours: what people say about the mysteries (M11, Alpha's vanished race, Aethelgard and ATV), said instead of a remark rumour_chance of the time. Placeholder lines.",
   "per_layout": {
    "sleep-pods-street": 3
   },
@@ -288,7 +346,16 @@
    "Nice night for it.",
    "Don't look at me.",
    "Mind the puddles."
-  ]
+  ],
+  "rumours": [
+   "They say the Ghosts left their toys all over the stars, and not one grave.",
+   "Aethelgard buys up every scrap of old artifact. Who are they, really?",
+   "Funny, isn't it? No Under-Span exits anywhere near the Aethelgard building.",
+   "ATV ore. Holds more power than anything, if anyone could crack it. Aethelgard buys all of it.",
+   "My cousin swears Aethelgard gave us the stars in the first place.",
+   "Nobody's ever seen inside that black hexagon. Nobody."
+  ],
+  "rumour_chance": 0.3
  },
  "skins": [
   [
