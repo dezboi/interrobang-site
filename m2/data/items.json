@@ -37,6 +37,10 @@
   "bike": {
    "noSlot": true,
    "unique": true
+  },
+  "food order": {
+   "stack": 1,
+   "noSell": true
   }
  }
 }
