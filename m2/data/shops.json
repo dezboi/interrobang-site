@@ -39,5 +39,35 @@
    "buys": "all",
    "buy_rate": 0.5
   }
+ },
+ "bikes_used": {
+  "name": "Used bikes",
+  "sells": [
+   {
+    "item": "used motorbike",
+    "price": 400
+   },
+   {
+    "item": "used hover bike",
+    "price": 1500
+   }
+  ],
+  "buys": [],
+  "buy_rate": 0.5
+ },
+ "bikes_new": {
+  "name": "Bike showroom",
+  "sells": [
+   {
+    "item": "motorbike",
+    "price": 900
+   },
+   {
+    "item": "hover bike",
+    "price": 3000
+   }
+  ],
+  "buys": [],
+  "buy_rate": 0.5
  }
 }

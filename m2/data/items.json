@@ -65,6 +65,22 @@
   "hot goods": {
    "stack": 1,
    "noSell": true
+  },
+  "used motorbike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "motorbike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "used hover bike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "hover bike": {
+   "noSlot": true,
+   "noSell": true
   }
  }
 }

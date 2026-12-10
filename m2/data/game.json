@@ -12,9 +12,64 @@
  "character_height": 1.75,
  "looks": {
   "about": "New game looks (M7, decision 74; placeholder choices): two bodies, outfit colours for the top, and skin tones.",
-  "bodies": ["male", "female"],
-  "outfits": [[0.08, 0.08, 0.09], [0.45, 0.08, 0.12], [0.10, 0.22, 0.45], [0.12, 0.35, 0.22], [0.55, 0.40, 0.12], [0.75, 0.75, 0.78]],
-  "skins": [[0.96, 0.80, 0.66], [0.86, 0.64, 0.46], [0.62, 0.42, 0.28], [0.36, 0.24, 0.16]]
+  "bodies": [
+   "male",
+   "female"
+  ],
+  "outfits": [
+   [
+    0.08,
+    0.08,
+    0.09
+   ],
+   [
+    0.45,
+    0.08,
+    0.12
+   ],
+   [
+    0.1,
+    0.22,
+    0.45
+   ],
+   [
+    0.12,
+    0.35,
+    0.22
+   ],
+   [
+    0.55,
+    0.4,
+    0.12
+   ],
+   [
+    0.75,
+    0.75,
+    0.78
+   ]
+  ],
+  "skins": [
+   [
+    0.96,
+    0.8,
+    0.66
+   ],
+   [
+    0.86,
+    0.64,
+    0.46
+   ],
+   [
+    0.62,
+    0.42,
+    0.28
+   ],
+   [
+    0.36,
+    0.24,
+    0.16
+   ]
+  ]
  },
  "start": {
   "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Your background (backgrounds.json) adds skills, money, an item and flags on top.",
@@ -46,7 +101,34 @@
   },
   "rough_layouts": [
    "sleep-pods-street"
-  ]
+  ],
+  "kinds": {
+   "about": "M11 stage 7 (decision 117, Alpha decisions 257-262): speed is times the pedal bike's; lift: a hover bike floats this high, with no wheels; water: it can cross the canals.",
+   "pedal": {
+    "name": "pedal bike",
+    "speed": 1
+   },
+   "motor": {
+    "name": "motorized bike",
+    "speed": 1.5,
+    "seconds_to_full_speed": 1.5,
+    "colour": "#b03a2e"
+   },
+   "hover": {
+    "name": "hover bike",
+    "speed": 2,
+    "seconds_to_full_speed": 1.2,
+    "colour": "#6c7a89",
+    "lift": 0.35,
+    "water": true
+   }
+  },
+  "upgrades": {
+   "motorbike": "motor",
+   "used motorbike": "motor",
+   "hover bike": "hover",
+   "used hover bike": "hover"
+  }
  },
  "bag": {
   "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",
