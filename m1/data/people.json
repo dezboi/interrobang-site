@@ -100,10 +100,11 @@
   }
  ],
  "passersby": {
-  "about": "Background pedestrians: how many per layout, their looks and colors, and the short remarks they make when you talk to them. Placeholder lines.",
+  "about": "Background pedestrians: how many per layout, their looks and colors, and the short remarks they make when you talk to them. Placeholder lines. per_block: passers-by in each generated city block (M9, placeholder).",
   "per_layout": {
    "sleep-pods-street": 3
   },
+  "per_block": 2,
   "looks": [
    "male",
    "female"

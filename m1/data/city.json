@@ -1,0 +1,36 @@
+{
+ "about": "Stella Beach, the first city (M9, decisions 87-93; Alpha decisions 11, 50-63, 119-141). Districts: name, tier (white, business or brown), the style sheet and street pattern their blocks are built with, and where they sit on the city map (map: x, y, width, height on a 1364 x 2000 drawing, north up, after Alpha's approved map). Blocks: the playable slice, on a grid (at: column east, row south). A block with a layout file uses it (hand-made); the rest are generated from their district's pattern. interiors: which block each indoor place opens onto. PLACEHOLDERS until Mark confirms: which blocks, block size, the business look.",
+ "name": "Stella Beach",
+ "block_size": [20, 14],
+ "coast_west_of_column": 0,
+ "districts": {
+  "the-bluffs": { "name": "The Bluffs", "tier": "white", "note": "white spires, on the coast", "map": [310, 167, 258, 166] },
+  "highpoint": { "name": "Highpoint", "tier": "white", "note": "highest ground", "map": [621, 197, 197, 181] },
+  "beacon-hill": { "name": "Beacon Hill", "tier": "white", "note": "gated, ocean-view towers", "map": [969, 197, 243, 181] },
+  "marina-heights": { "name": "Marina Heights", "tier": "white", "note": "ocean-view towers", "map": [310, 409, 258, 166] },
+  "tech-industry": { "name": "Tech industry", "tier": "white", "note": "business-park grid", "map": [969, 454, 303, 136] },
+  "the-promenade": { "name": "The Promenade", "tier": "business", "note": "upper-crust arcades", "map": [318, 712, 288, 121] },
+  "aethelgard": { "name": "Aethelgard", "tier": "business", "note": "lone building", "map": [665, 757, 63, 63] },
+  "midtown-loop": { "name": "Midtown Loop", "tier": "business", "note": "elevated track ring", "map": [1026, 707, 190, 190], "round": true },
+  "the-concourse": { "name": "The Concourse", "tier": "business", "note": "transit hub", "map": [796, 917, 104, 104], "round": true },
+  "midtown-exchange": { "name": "Midtown Exchange", "tier": "business", "note": "big indoor mall", "map": [318, 1045, 288, 137], "style": "business-street", "pattern": "mall" },
+  "market-ward": { "name": "Market Ward", "tier": "business", "note": "carts, fast food", "map": [636, 1060, 182, 106], "style": "business-street", "pattern": "market", "on_foot": true },
+  "canal-street": { "name": "Canal Street", "tier": "business", "note": "busy high street", "map": [924, 1090, 288, 106] },
+  "the-slips": { "name": "The Slips", "tier": "brown", "note": "docks, unsafe at night", "map": [416, 1333, 303, 150], "style": "slips-street", "pattern": "slips" },
+  "blue-collar": { "name": "Warehouses", "tier": "brown", "note": "blue-collar industry", "map": [924, 1333, 333, 150] },
+  "under-span": { "name": "Under-Span", "tier": "brown", "note": "ship-cavern entrance", "map": [325, 1590, 168, 60] },
+  "the-trough": { "name": "The Trough", "tier": "brown", "note": "among the canals", "map": [712, 1727, 454, 212] }
+ },
+ "blocks": [
+  { "id": "midtown-exchange-1", "district": "midtown-exchange", "at": [0, 0] },
+  { "id": "midtown-exchange-2", "district": "midtown-exchange", "at": [1, 0] },
+  { "id": "market-ward-1", "district": "market-ward", "at": [2, 0] },
+  { "id": "market-ward-2", "district": "market-ward", "at": [3, 0] },
+  { "id": "slips-1", "district": "the-slips", "at": [0, 1] },
+  { "id": "sleep-pods-street", "district": "the-slips", "at": [1, 1], "layout": true },
+  { "id": "slips-2", "district": "the-slips", "at": [2, 1] },
+  { "id": "slips-3", "district": "the-slips", "at": [3, 1] }
+ ],
+ "beyond": "Unbuilt blocks next to the slice are drawn (not playable) in the pattern of the nearest built block, so the street beyond is never empty (decision 93).",
+ "interiors": { "courier-depot": "sleep-pods-street" }
+}
