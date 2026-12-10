@@ -53,6 +53,18 @@
   "box": {
    "stack": 1,
    "noSell": true
+  },
+  "sealed package": {
+   "stack": 1,
+   "noSell": true
+  },
+  "envelope": {
+   "stack": 1,
+   "noSell": true
+  },
+  "hot goods": {
+   "stack": 1,
+   "noSell": true
   }
  }
 }

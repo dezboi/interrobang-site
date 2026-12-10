@@ -155,6 +155,93 @@
      "face": 0
     }
    ]
+  },
+  {
+   "id": "fixer",
+   "name": "The fixer",
+   "look": "male",
+   "tint": [
+    0.12,
+    0.12,
+    0.14
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "fixer",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 14,
+     "to": 4,
+     "layout": "the-slips-14",
+     "at": [
+      9,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "middleman",
+   "name": "The middleman",
+   "look": "female",
+   "tint": [
+    0.3,
+    0.32,
+    0.2
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "middleman",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 0,
+     "to": 24,
+     "layout": "under-span-1",
+     "at": [
+      6,
+      -1.5
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "name": "The boss",
+   "look": "male",
+   "tint": [
+    0.45,
+    0.05,
+    0.08
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "boss",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 18,
+     "to": 6,
+     "layout": "the-trough-20",
+     "at": [
+      5,
+      -3.0
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {
