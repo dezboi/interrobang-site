@@ -1,7 +1,7 @@
 {
  "about": "Backgrounds (M7, decision 72). TEST BACKGROUNDS ONLY, not story: the real ones come with part one's content (M11). Each: name, a short description, starting skills (added on top of game.json start), money (replaces the start money), one item, and flags that people and jobs can check (a conversation line with if: {flags: [...]}).",
  "backgrounds": [
-  { "id": "courier", "name": "Courier", "text": "You've run parcels across the city for years.", "skills": { "courier": 1 }, "money": 20, "item": "basic lock", "flags": ["bg_courier"] },
+  { "id": "courier", "name": "Courier", "text": "You've run parcels across the city for years.", "skills": { "riding": 1 }, "money": 20, "item": "basic lock", "flags": ["bg_courier"] },
   { "id": "brawler", "name": "Brawler", "text": "You've settled more arguments with your fists than with words.", "skills": { "combat": 1 }, "money": 10, "item": "healing kit", "flags": ["bg_brawler"] },
   { "id": "hustler", "name": "Hustler", "text": "You can talk your way into, or out of, almost anything.", "skills": { "social": 1 }, "money": 25, "item": "snack", "flags": ["bg_hustler"] }
  ]
