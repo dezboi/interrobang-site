@@ -1,5 +1,6 @@
 {
- "about": "Game-wide settings: camera and character size.",
+ "about": "Game-wide settings: camera and character size. splash: false skips the logo sequence and opens straight on the title menu (temporarily off, Mark's request 2026-12-10).",
+ "splash": false,
  "camera": {
   "pitch": -35.264,
   "yaw": -45.0,
