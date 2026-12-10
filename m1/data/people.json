@@ -1,0 +1,108 @@
+{
+ "about": "People (M5, decisions 53-54). TEST CONTENT ONLY. Each person: id (what missions call them), name, look (Rogue, Rogue_Hooded or Mage, recolored by tint), talk (their conversation in conversations.json), reach (how close you need to be, metres), schedule: time slots on the game clock (from/to hours; a slot can wrap past midnight) with a layout, a spot [x, z] and a facing in degrees.",
+ "people": [
+  {
+   "id": "dispatcher",
+   "name": "Dispatcher",
+   "look": "Mage",
+   "tint": [
+    0.5,
+    0.6,
+    0.95
+   ],
+   "talk": "dispatcher",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "courier-depot",
+     "at": [
+      3,
+      -1.9
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "vendor",
+   "name": "Food stall vendor",
+   "look": "Mage",
+   "tint": [
+    1.0,
+    0.55,
+    0.3
+   ],
+   "talk": "vendor",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 6,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      2.4,
+      -4.4
+     ],
+     "face": 45
+    },
+    {
+     "from": 20,
+     "to": 6,
+     "layout": "sleep-pods-street",
+     "at": [
+      6.5,
+      -3.7
+     ],
+     "face": 0
+    }
+   ]
+  }
+ ],
+ "passersby": {
+  "about": "Background pedestrians: how many per layout, their looks and colors, and the short remarks they make when you talk to them. Placeholder lines.",
+  "per_layout": {
+   "sleep-pods-street": 3
+  },
+  "looks": [
+   "Rogue",
+   "Mage"
+  ],
+  "tints": [
+   [
+    0.6,
+    0.6,
+    0.65
+   ],
+   [
+    0.8,
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.7,
+    0.6
+   ],
+   [
+    0.7,
+    0.6,
+    0.9
+   ],
+   [
+    0.9,
+    0.85,
+    0.6
+   ]
+  ],
+  "remarks": [
+   "Watch where you're going.",
+   "Spare some change? No? Fine.",
+   "Can't stop, I'm late.",
+   "Nice night for it.",
+   "Don't look at me.",
+   "Mind the puddles."
+  ]
+ }
+}
