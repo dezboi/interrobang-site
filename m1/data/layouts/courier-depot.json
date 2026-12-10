@@ -1,5 +1,5 @@
 {
-"v": 3,
+"v": 4,
 "about": "The Courier Depot (Tidewater), inside: the counter where you deal with the dispatcher, the vehicle bay shutters, storage. Built on Mark's depot edit. Alpha decisions 75, 263, 348, 389, 394 via decision 11.",
 "name": "Courier Depot",
 "style": "slips-interior",
@@ -473,8 +473,7 @@
 "k": "counter",
 "x": 3,
 "z": -1,
-"r": 0,
-"id": "dispatcher"
+"r": 0
 },
 {
 "k": "counter",

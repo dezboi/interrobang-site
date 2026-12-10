@@ -1,0 +1,100 @@
+{
+ "about": "Conversations (M5, decisions 49-52). TEST CONTENT ONLY, placeholder lines, not story. See src/talk.js for the format.",
+ "dispatcher": {
+  "start": "hello",
+  "nodes": {
+   "hello": {
+    "text": "Depot counter. Jobs come through here.",
+    "replies": []
+   }
+  }
+ },
+ "vendor": {
+  "start": "hello",
+  "nodes": {
+   "hello": {
+    "text": [
+     {
+      "if": {
+       "flags": [
+        "t4_done"
+       ]
+      },
+      "text": "Hey, it's you. Saw you deal with that mugger. Want something?"
+     },
+     "Hot noodles. Want something?"
+    ],
+    "replies": [
+     {
+      "label": "Buy a snack ($3)",
+      "say": "One snack, please.",
+      "needs": {
+       "money": 3
+      },
+      "do": {
+       "money": -3
+      },
+      "next": "bought"
+     },
+     {
+      "label": "Ask about the mugger",
+      "say": "That mugger won't bother anyone now.",
+      "needs": {
+       "flags": [
+        "t4_done"
+       ]
+      },
+      "next": "mugger"
+     },
+     {
+      "label": "Small talk",
+      "say": "Busy tonight?",
+      "next": "chat"
+     }
+    ]
+   },
+   "bought": {
+    "text": "Here you go. Enjoy.",
+    "replies": [
+     {
+      "label": "Small talk",
+      "say": "Busy tonight?",
+      "next": "chat"
+     }
+    ]
+   },
+   "mugger": {
+    "text": "Good. He'd been scaring off my customers.",
+    "replies": [
+     {
+      "label": "Buy a snack ($3)",
+      "say": "One snack, please.",
+      "needs": {
+       "money": 3
+      },
+      "do": {
+       "money": -3
+      },
+      "next": "bought"
+     }
+    ]
+   },
+   "chat": {
+    "text": "Always is on this street.",
+    "replies": [
+     {
+      "label": "Buy a snack ($3)",
+      "say": "One snack, please.",
+      "needs": {
+       "money": 3
+      },
+      "do": {
+       "money": -3
+      },
+      "next": "bought"
+     }
+    ]
+   }
+  }
+ }
+}
