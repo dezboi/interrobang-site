@@ -152,11 +152,11 @@ function genRoom(n) {
       if (robots.some(o => Math.hypot(o.x - x, o.z - z) < 1.4) || pows.some(o => Math.hypot(o.x - x, o.z - z) < 4)) continue;
       pows.push({ x, z });
     }
-    const time = clamp(Math.round(18 + robots.length * 2.4 - n * 0.5), 18, 40);
+    const time = clamp(Math.round(12 + robots.length * 1.6 - n * 0.4), 12, 26);
     return { n, exitX, walls, robots, pows, time };
   }
   // should never get here: an empty room
-  return { n, exitX: 0, walls: [], robots: [{ x: -3, z: -4, type: 'walker' }, { x: 3, z: -4, type: 'walker' }], pows: [], time: 30 };
+  return { n, exitX: 0, walls: [], robots: [{ x: -3, z: -4, type: 'walker' }, { x: 3, z: -4, type: 'walker' }], pows: [], time: 20 };
 }
 
 // ---------------------------------------------------------------- renderer, camera, view
@@ -611,7 +611,7 @@ function buildMaster() {
 
 // ---------------------------------------------------------------- power-ups
 const POWER = {
-  time: { color: 0xffc23a, label: '+10 SECONDS' },
+  time: { color: 0xffc23a, label: '+5 SECONDS' },
   weapon: { color: 0x50e8ff },
 };
 function buildPowerup(type) {
@@ -1103,7 +1103,8 @@ function spawnMaster() {
 function takePowerup(p) {
   const P = POWER[p.type];
   if (p.type === 'time') {
-    G.timer += 10;
+    // 5 more seconds, but never more than the room started with
+    G.timer = Math.min(G.def.time, G.timer + 5);
     // turning the clock back sends the Master Robot away
     if (G.dread) {
       G.dread = false; G.dreadT = 0; stopDread();
