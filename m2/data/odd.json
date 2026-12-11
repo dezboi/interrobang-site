@@ -30,7 +30,7 @@
   "bar_owner": {
    "name": "the bar owner",
    "district": "the-trough",
-   "layout": "the-trough-1",
+   "layout": "in~the-trough-1~nw",
    "kinds": [
     "errand",
     "pet",

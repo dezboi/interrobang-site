@@ -81,6 +81,20 @@
   "hover bike": {
    "noSlot": true,
    "noSell": true
+  },
+  "meal": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 30
+   }
+  },
+  "drink": {
+   "stack": 5,
+   "value": 4,
+   "use": {
+    "heal": 5
+   }
   }
  }
 }

@@ -38,36 +38,89 @@
    ],
    "buys": "all",
    "buy_rate": 0.5
+  },
+  "bikes_used": {
+   "name": "Used bikes",
+   "sells": [
+    {
+     "item": "used motorbike",
+     "price": 400
+    },
+    {
+     "item": "used hover bike",
+     "price": 1500
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bikes_new": {
+   "name": "Bike showroom",
+   "sells": [
+    {
+     "item": "motorbike",
+     "price": 900
+    },
+    {
+     "item": "hover bike",
+     "price": 3000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "diner": {
+   "name": "Diner",
+   "sells": [
+    {
+     "item": "meal",
+     "price": 8
+    },
+    {
+     "item": "snack",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bar": {
+   "name": "Bar",
+   "sells": [
+    {
+     "item": "drink",
+     "price": 4
+    },
+    {
+     "item": "snack",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "general": {
+   "name": "Shop",
+   "sells": [
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    },
+    {
+     "item": "basic lock",
+     "price": 22
+    },
+    {
+     "item": "big bag",
+     "price": 32
+    }
+   ],
+   "buys": "all",
+   "buy_rate": 0.4
   }
- },
- "bikes_used": {
-  "name": "Used bikes",
-  "sells": [
-   {
-    "item": "used motorbike",
-    "price": 400
-   },
-   {
-    "item": "used hover bike",
-    "price": 1500
-   }
-  ],
-  "buys": [],
-  "buy_rate": 0.5
- },
- "bikes_new": {
-  "name": "Bike showroom",
-  "sells": [
-   {
-    "item": "motorbike",
-    "price": 900
-   },
-   {
-    "item": "hover bike",
-    "price": 3000
-   }
-  ],
-  "buys": [],
-  "buy_rate": 0.5
  }
 }
