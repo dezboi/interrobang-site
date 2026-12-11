@@ -3,7 +3,7 @@
   "music": {
     "city": "stella_beach.ogg",
     "districts": { "the-slips": "stella_beach.ogg", "market-ward": "stella_beach.ogg", "midtown-exchange": "stella_beach.ogg" },
-    "fight": null
+    "fight": "fight_1.ogg"
   },
   "music_volume": 0.35,
   "effects_volume": 0.9,
