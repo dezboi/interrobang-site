@@ -3221,6 +3221,37 @@
     1.8,
     0.6
    ]
+  },
+  "closed_sign": {
+   "group": "Props",
+   "about": "Hangs on a business's door after hours with its opening hours (2026-12-11); shown only while it's closed",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.55,
+      0.16
+     ],
+     "s": [
+      1.2,
+      0.42,
+      0.03
+     ],
+     "m": "sign_bg"
+    },
+    {
+     "t": "text",
+     "text": "CLOSED",
+     "p": [
+      0,
+      1.55,
+      0.18
+     ],
+     "h": 0.24,
+     "m": "sign_c"
+    }
+   ]
   }
  }
 }
