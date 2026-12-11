@@ -88,6 +88,8 @@
   "knockout_minutes": 60
  },
  "bike": {
+  "seat_pedal": [0.02, -0.17],
+  "seat_motor": [0.03, -0.12],
   "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
   "speed_vs_run": 2,
   "crash_damage": 15,
