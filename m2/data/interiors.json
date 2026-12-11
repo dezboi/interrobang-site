@@ -1,27 +1,127 @@
 {
- "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix.",
+ "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom).",
  "diner_blocks": 8,
- "diner_patterns": ["slips", "canal"],
+ "diner_patterns": [
+  "slips",
+  "canal"
+ ],
  "kinds": {
-  "diner": { "name": "Diner", "size": [12, 10], "floor": "tiles" },
-  "bar": { "name": "Bar", "size": [12, 10], "floor": "wood_floor" },
-  "shop": { "name": "Shop", "size": [10, 8], "floor": "tiles" },
-  "office": { "name": "Offices", "size": [12, 10], "floor": "concrete" },
-  "lobby": { "name": "Tower Lobby", "size": [14, 10], "floor": "tiles" },
-  "flats": { "name": "Flats", "size": [12, 8], "floor": "wood_floor" },
-  "pods": { "name": "Sleep Pods", "size": [14, 10], "floor": "concrete" }
+  "diner": {
+   "name": "Diner",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "tiles"
+  },
+  "bar": {
+   "name": "Bar",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "wood_floor"
+  },
+  "shop": {
+   "name": "Shop",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "tiles"
+  },
+  "office": {
+   "name": "Offices",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "concrete"
+  },
+  "lobby": {
+   "name": "Tower Lobby",
+   "size": [
+    14,
+    10
+   ],
+   "floor": "tiles"
+  },
+  "flats": {
+   "name": "Flats",
+   "size": [
+    12,
+    8
+   ],
+   "floor": "wood_floor"
+  },
+  "pods": {
+   "name": "Sleep Pods",
+   "size": [
+    14,
+    10
+   ],
+   "floor": "concrete"
+  },
+  "showroom": {
+   "name": "Bike Showroom",
+   "size": [
+    14,
+    10
+   ],
+   "floor": "tiles"
+  }
  },
  "mix": {
-  "slips": { "shop": 3, "bar": 1, "flats": 3, "pods": 2 },
-  "canal": { "shop": 3, "bar": 2, "flats": 3, "pods": 1 },
-  "warehouse": { "shop": 1, "office": 2, "flats": 2, "pods": 1 },
-  "highstreet": { "shop": 4, "bar": 1, "office": 1 },
-  "market": { "shop": 1 },
-  "mall": { "shop": 1 },
-  "arcade": { "shop": 3, "bar": 1 },
-  "loop": { "shop": 2, "office": 2 },
-  "plaza": { "shop": 1, "office": 2 },
-  "park": { "office": 1 },
-  "towers": { "lobby": 1 }
+  "slips": {
+   "shop": 3,
+   "bar": 1,
+   "flats": 3,
+   "pods": 2
+  },
+  "canal": {
+   "shop": 3,
+   "bar": 2,
+   "flats": 3,
+   "pods": 1
+  },
+  "warehouse": {
+   "shop": 1,
+   "office": 2,
+   "flats": 2,
+   "pods": 1
+  },
+  "highstreet": {
+   "shop": 4,
+   "bar": 1,
+   "office": 1
+  },
+  "market": {
+   "shop": 1
+  },
+  "mall": {
+   "shop": 1
+  },
+  "arcade": {
+   "shop": 3,
+   "bar": 1
+  },
+  "loop": {
+   "shop": 2,
+   "office": 2
+  },
+  "plaza": {
+   "shop": 1,
+   "office": 2
+  },
+  "park": {
+   "office": 1
+  },
+  "towers": {
+   "lobby": 1
+  }
+ },
+ "fixed": {
+  "in~the-trough-1~nw": "bar",
+  "in~the-concourse-1~ne": "showroom"
  }
 }
