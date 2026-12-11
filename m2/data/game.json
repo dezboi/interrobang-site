@@ -131,6 +131,7 @@
   }
  },
  "bag": {
+  "bike_colours": [{ "name": "Red", "hex": "#b03a2e" }, { "name": "Blue", "hex": "#2f5fb3" }, { "name": "Black", "hex": "#24262b" }, { "name": "Silver", "hex": "#a7adb5" }, { "name": "Yellow", "hex": "#d9a72b" }, { "name": "Green", "hex": "#2e8b57" }],
   "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",
   "slots": 12,
   "haggle": {
