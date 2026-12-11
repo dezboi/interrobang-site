@@ -1,5 +1,5 @@
 {
- "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street).",
+ "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street). hours: [open, close] in whole hours (past 24 runs into the next morning); a place without hours never closes. PLACEHOLDER hours (Mark, 2026-12-11).",
  "diner_blocks": 8,
  "diner_patterns": [
   "slips",
@@ -12,7 +12,11 @@
     12,
     10
    ],
-   "floor": "tiles"
+   "floor": "tiles",
+   "hours": [
+    6,
+    22
+   ]
   },
   "bar": {
    "name": "Bar",
@@ -20,7 +24,11 @@
     12,
     10
    ],
-   "floor": "wood_floor"
+   "floor": "wood_floor",
+   "hours": [
+    16,
+    26
+   ]
   },
   "shop": {
    "name": "Shop",
@@ -28,7 +36,11 @@
     10,
     8
    ],
-   "floor": "tiles"
+   "floor": "tiles",
+   "hours": [
+    8,
+    20
+   ]
   },
   "office": {
    "name": "Offices",
@@ -36,7 +48,11 @@
     12,
     10
    ],
-   "floor": "concrete"
+   "floor": "concrete",
+   "hours": [
+    8,
+    18
+   ]
   },
   "lobby": {
    "name": "Tower Lobby",
@@ -68,7 +84,11 @@
     14,
     10
    ],
-   "floor": "tiles"
+   "floor": "tiles",
+   "hours": [
+    9,
+    18
+   ]
   }
  },
  "mix": {
