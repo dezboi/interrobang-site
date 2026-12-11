@@ -1,5 +1,5 @@
 {
- "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom).",
+ "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street).",
  "diner_blocks": 8,
  "diner_patterns": [
   "slips",
@@ -123,5 +123,10 @@
  "fixed": {
   "in~the-trough-1~nw": "bar",
   "in~the-concourse-1~ne": "showroom"
+ },
+ "streets": {
+  "the-slips": "Slip",
+  "the-bluffs": "Bluff",
+  "blue-collar": "Warehouse"
  }
 }
