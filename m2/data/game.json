@@ -151,7 +151,25 @@
     "water": true,
     "trunk": 6,
     "fuel": { "type": "charge", "hours": 4, "fill": 30 }
+   },
+   "truck": {
+    "name": "truck",
+    "car": true,
+    "truck": true,
+    "speed": 2,
+    "seconds_to_full_speed": 4,
+    "turn": 2.2,
+    "colour": "#d9a72b",
+    "trunk": 20,
+    "fuel": { "type": "fuel", "hours": 6, "fill": 80 }
    }
+  },
+  "trailers": {
+   "about": "M17 stage 4 (decision 150): slots added to the vehicle's hold; small: a car can tow it (a truck too); big: carries big items; loose: carries loose loads like ore. length in metres. PLACEHOLDER numbers.",
+   "small trailer": { "slots": 4, "small": true, "length": 1.8 },
+   "box trailer": { "slots": 20, "length": 4 },
+   "flatbed": { "slots": 20, "big": true, "look": "flat", "length": 4 },
+   "ore hopper": { "slots": 20, "loose": true, "look": "hopper", "length": 4 }
   },
   "upgrades": {
    "motorbike": "motor",
@@ -161,7 +179,9 @@
    "car": "car",
    "used car": "car",
    "hover car": "hover_car",
-   "used hover car": "hover_car"
+   "used hover car": "hover_car",
+   "truck": "truck",
+   "used truck": "truck"
   }
  },
  "fuel": {
