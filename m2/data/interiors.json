@@ -89,6 +89,18 @@
     9,
     18
    ]
+  },
+  "car_showroom": {
+   "name": "Car Showroom",
+   "size": [
+    14,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    9,
+    18
+   ]
   }
  },
  "mix": {
@@ -142,7 +154,8 @@
  },
  "fixed": {
   "in~the-trough-1~nw": "bar",
-  "in~the-concourse-1~ne": "showroom"
+  "in~the-concourse-1~ne": "showroom",
+  "in~marina-heights-1~ne": "car_showroom"
  },
  "streets": {
   "the-slips": "Slip",

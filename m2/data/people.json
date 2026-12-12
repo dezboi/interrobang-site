@@ -301,6 +301,65 @@
      "face": 0
     }
    ]
+  },
+  {
+   "id": "car_dealer",
+   "name": "Used car dealer",
+   "look": "male",
+   "tint": [
+    0.45,
+    0.3,
+    0.2
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "car_dealer",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "canal-street-2",
+     "at": [
+      -7.3,
+      -5
+     ],
+     "face": 0
+    }
+   ],
+   "sign": "Used Cars"
+  },
+  {
+   "id": "car_clerk",
+   "name": "Car showroom clerk",
+   "look": "male",
+   "tint": [
+    0.2,
+    0.22,
+    0.3
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "car_clerk",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 9,
+     "to": 19,
+     "layout": "in~marina-heights-1~ne",
+     "at": [
+      0,
+      -2.65
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {
