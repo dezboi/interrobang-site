@@ -405,6 +405,272 @@
    ],
    "buys": [],
    "buy_rate": 0.5
+  },
+  "stand_noodles": {
+   "name": "Noodles stand",
+   "sells": [
+    {
+     "item": "noodle bowl",
+     "price": 5
+    },
+    {
+     "item": "spicy noodles",
+     "price": 6
+    },
+    {
+     "item": "broth",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_dumplings": {
+   "name": "Dumplings stand",
+   "sells": [
+    {
+     "item": "steamed dumplings",
+     "price": 5
+    },
+    {
+     "item": "fried dumplings",
+     "price": 5
+    },
+    {
+     "item": "bao bun",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_skewers": {
+   "name": "Skewers stand",
+   "sells": [
+    {
+     "item": "chicken skewers",
+     "price": 6
+    },
+    {
+     "item": "beef skewers",
+     "price": 7
+    },
+    {
+     "item": "veggie skewers",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_fish_fries": {
+   "name": "Fish and Fries stand",
+   "sells": [
+    {
+     "item": "fish and fries",
+     "price": 8
+    },
+    {
+     "item": "fried squid",
+     "price": 7
+    },
+    {
+     "item": "fries",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_tacos": {
+   "name": "Tacos stand",
+   "sells": [
+    {
+     "item": "fish tacos",
+     "price": 6
+    },
+    {
+     "item": "beef tacos",
+     "price": 6
+    },
+    {
+     "item": "nachos",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_curry": {
+   "name": "Curry stand",
+   "sells": [
+    {
+     "item": "chicken curry",
+     "price": 8
+    },
+    {
+     "item": "veg curry",
+     "price": 7
+    },
+    {
+     "item": "flatbread",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_coffee_buns": {
+   "name": "Coffee and Buns stand",
+   "sells": [
+    {
+     "item": "coffee",
+     "price": 3
+    },
+    {
+     "item": "sweet bun",
+     "price": 3
+    },
+    {
+     "item": "breakfast bun",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "tapas": {
+   "name": "Tapas Bar",
+   "sells": [
+    {
+     "item": "tapas plate",
+     "price": 14
+    },
+    {
+     "item": "patatas bravas",
+     "price": 9
+    },
+    {
+     "item": "olives",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "pizza": {
+   "name": "Pizza",
+   "sells": [
+    {
+     "item": "pizza slice",
+     "price": 5
+    },
+    {
+     "item": "whole pizza",
+     "price": 16
+    },
+    {
+     "item": "garlic bread",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "burgers": {
+   "name": "Burgers",
+   "sells": [
+    {
+     "item": "burger",
+     "price": 10
+    },
+    {
+     "item": "cheeseburger",
+     "price": 11
+    },
+    {
+     "item": "milkshake",
+     "price": 6
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "sushi": {
+   "name": "Sushi",
+   "sells": [
+    {
+     "item": "sushi set",
+     "price": 18
+    },
+    {
+     "item": "sashimi",
+     "price": 16
+    },
+    {
+     "item": "miso soup",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "steakhouse": {
+   "name": "Steakhouse",
+   "sells": [
+    {
+     "item": "steak",
+     "price": 30
+    },
+    {
+     "item": "ribs",
+     "price": 24
+    },
+    {
+     "item": "side salad",
+     "price": 7
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "seafood": {
+   "name": "Seafood",
+   "sells": [
+    {
+     "item": "grilled fish",
+     "price": 20
+    },
+    {
+     "item": "shrimp platter",
+     "price": 22
+    },
+    {
+     "item": "chowder",
+     "price": 9
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "vegetarian": {
+   "name": "Vegetarian",
+   "sells": [
+    {
+     "item": "veggie bowl",
+     "price": 12
+    },
+    {
+     "item": "lentil stew",
+     "price": 10
+    },
+    {
+     "item": "fresh juice",
+     "price": 6
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
   }
  }
 }

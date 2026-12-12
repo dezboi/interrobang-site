@@ -1,5 +1,5 @@
 {
- "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street). hours: [open, close] in whole hours (past 24 runs into the next morning); a place without hours never closes. PLACEHOLDER hours (Mark, 2026-12-11). M13 (decisions 157-160): the plain shop is split into six kinds (retail: true): bookstore, weapons, clothing, market, supplies, clinic, each with its own room, staff, stock (shops.json) and hours. PLACEHOLDERS: their hours, sizes and the mix by district (rough side leans weapons, supplies and markets; richer districts clothing, books and clinics).",
+ "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street). hours: [open, close] in whole hours (past 24 runs into the next morning); a place without hours never closes. PLACEHOLDER hours (Mark, 2026-12-11). M13 (decisions 157-160): the plain shop is split into six kinds (retail: true): bookstore, weapons, clothing, market, supplies, clinic, each with its own room, staff, stock (shops.json) and hours. PLACEHOLDERS: their hours, sizes and the mix by district (rough side leans weapons, supplies and markets; richer districts clothing, books and clinics). M13 stage 3: restaurants (eat: true) are sit-down places with tables and a server; stands: see stands.",
  "diner_blocks": 8,
  "diner_patterns": [
   "slips",
@@ -191,6 +191,97 @@
     22
    ],
    "retail": true
+  },
+  "tapas": {
+   "name": "Tapas Bar",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    17,
+    25
+   ],
+   "eat": true
+  },
+  "pizza": {
+   "name": "Pizza",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    11,
+    23
+   ],
+   "eat": true
+  },
+  "burgers": {
+   "name": "Burgers",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    10,
+    23
+   ],
+   "eat": true
+  },
+  "sushi": {
+   "name": "Sushi",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    11,
+    22
+   ],
+   "eat": true
+  },
+  "steakhouse": {
+   "name": "Steakhouse",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    17,
+    23
+   ],
+   "eat": true
+  },
+  "seafood": {
+   "name": "Seafood",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    11,
+    22
+   ],
+   "eat": true
+  },
+  "vegetarian": {
+   "name": "Vegetarian",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    8,
+    21
+   ],
+   "eat": true
   }
  },
  "mix": {
@@ -209,7 +300,10 @@
    "clinic": 0.5,
    "bar": 2,
    "flats": 3,
-   "pods": 1
+   "pods": 1,
+   "pizza": 0.2,
+   "seafood": 0.2,
+   "tapas": 0.15
   },
   "warehouse": {
    "supplies": 1,
@@ -225,35 +319,56 @@
    "clinic": 0.5,
    "supplies": 0.5,
    "bar": 1,
-   "office": 1
+   "office": 1,
+   "pizza": 0.3,
+   "burgers": 0.3,
+   "seafood": 0.2,
+   "vegetarian": 0.2,
+   "steakhouse": 0.15,
+   "tapas": 0.15
   },
   "market": {
    "market": 1,
    "clothing": 0.3,
-   "bookstore": 0.3
+   "bookstore": 0.3,
+   "seafood": 0.2,
+   "vegetarian": 0.2
   },
   "mall": {
    "clothing": 1,
    "bookstore": 0.5,
-   "weapons": 0.3
+   "weapons": 0.3,
+   "pizza": 0.2,
+   "burgers": 0.2
   },
   "arcade": {
    "clothing": 1,
    "bookstore": 1,
    "market": 0.5,
    "weapons": 0.5,
-   "bar": 1
+   "bar": 1,
+   "burgers": 0.3,
+   "pizza": 0.3,
+   "sushi": 0.2,
+   "tapas": 0.2
   },
   "loop": {
    "clothing": 0.7,
    "bookstore": 0.7,
    "clinic": 0.6,
-   "office": 2
+   "office": 2,
+   "sushi": 0.3,
+   "steakhouse": 0.4,
+   "vegetarian": 0.2,
+   "tapas": 0.2
   },
   "plaza": {
    "clinic": 0.5,
    "bookstore": 0.5,
-   "office": 2
+   "office": 2,
+   "steakhouse": 0.4,
+   "tapas": 0.2,
+   "sushi": 0.2
   },
   "park": {
    "office": 1
@@ -272,5 +387,68 @@
   "the-slips": "Slip",
   "the-bluffs": "Bluff",
   "blue-collar": "Warehouse"
+ },
+ "stands": {
+  "about": "Food stands (M13, decision 161): a serving hatch in a building's front with a roll-up shutter, stools out front, its own hours and a featured cuisine (its menu is shops.json stand_<cuisine>). chance: how likely a block of that street pattern has one (some get two). Market Ward's freestanding stalls get a cuisine too. PLACEHOLDERS: hours, menus and chances.",
+  "chance": {
+   "slips": 0.55,
+   "canal": 0.45,
+   "highstreet": 0.5,
+   "arcade": 0.5,
+   "warehouse": 0.3,
+   "loop": 0.3,
+   "mall": 0.3
+  },
+  "cuisines": {
+   "noodles": {
+    "name": "Noodles",
+    "hours": [
+     11,
+     25
+    ]
+   },
+   "dumplings": {
+    "name": "Dumplings",
+    "hours": [
+     10,
+     22
+    ]
+   },
+   "skewers": {
+    "name": "Skewers",
+    "hours": [
+     17,
+     28
+    ]
+   },
+   "fish_fries": {
+    "name": "Fish and Fries",
+    "hours": [
+     11,
+     21
+    ]
+   },
+   "tacos": {
+    "name": "Tacos",
+    "hours": [
+     11,
+     24
+    ]
+   },
+   "curry": {
+    "name": "Curry",
+    "hours": [
+     11,
+     23
+    ]
+   },
+   "coffee_buns": {
+    "name": "Coffee and Buns",
+    "hours": [
+     6,
+     14
+    ]
+   }
+  }
  }
 }
