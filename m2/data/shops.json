@@ -170,6 +170,41 @@
     {
      "item": "used hover car",
      "price": 8000
+    },
+    {
+     "item": "used truck",
+     "price": 9600
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "truck_yard": {
+   "name": "Truck yard",
+   "sells": [
+    {
+     "item": "used truck",
+     "price": 12000
+    },
+    {
+     "item": "truck",
+     "price": 24000
+    },
+    {
+     "item": "small trailer",
+     "price": 800
+    },
+    {
+     "item": "box trailer",
+     "price": 3000
+    },
+    {
+     "item": "flatbed",
+     "price": 4000
+    },
+    {
+     "item": "ore hopper",
+     "price": 5000
     }
    ],
    "buys": [],

@@ -1,5 +1,5 @@
 {
- "about": "Odd jobs (M11 stage 5, decision 108, from Alpha decisions 190, 542-547). PLACEHOLDER NUMBERS until Mark confirms. neighbourhoods: the rough ones, each with its own standing. locals: regular faces (people.json) with the kinds of job they ask for; one new ask a day. pay: $ by kind; a local's job pays standing_bonus more per point of your standing there, up to standing_max_bonus. Moving jobs from locals need move_standing. board_jobs: how many jobs a notice board shows; board_kinds: which kinds. range_blocks: how far a job sends you. stall: watching the food stall (where you stand, how long, the chance a thief turns up and where). move: boxes per job.",
+ "about": "Odd jobs (M11 stage 5, decision 108, from Alpha decisions 190, 542-547). PLACEHOLDER NUMBERS until Mark confirms. neighbourhoods: the rough ones, each with its own standing. locals: regular faces (people.json) with the kinds of job they ask for; one new ask a day. pay: $ by kind; a local's job pays standing_bonus more per point of your standing there, up to standing_max_bonus. Moving jobs from locals need move_standing. board_jobs: how many jobs a notice board shows; board_kinds: which kinds. range_blocks: how far a job sends you. stall: watching the food stall (where you stand, how long, the chance a thief turns up and where). move: boxes per job. haul (M17): with a car, one board job is hauling bulky cargo between two doors up to range_blocks apart; with a truck, sometimes big cargo (haul_big). PLACEHOLDER pay.",
  "neighbourhoods": {
   "the-slips": "The Slips",
   "the-trough": "The Trough",
@@ -42,7 +42,9 @@
   "errand": 15,
   "pet": 25,
   "stall": 25,
-  "move": 40
+  "move": 40,
+  "haul": 120,
+  "haul_big": 300
  },
  "standing_bonus": 0.1,
  "standing_max_bonus": 0.5,
@@ -69,5 +71,16 @@
  },
  "move": {
   "loads": 3
+ },
+ "haul": {
+  "range_blocks": 6,
+  "bulky": [
+   "furniture",
+   "crate of goods",
+   "equipment"
+  ],
+  "big": [
+   "machinery"
+  ]
  }
 }

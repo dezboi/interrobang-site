@@ -111,6 +111,61 @@
   "hover car": {
    "noSlot": true,
    "noSell": true
+  },
+  "used truck": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "truck": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "small trailer": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "box trailer": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "flatbed": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "ore hopper": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "furniture": {
+   "bulky": true,
+   "cargo_slots": 3,
+   "noSell": true
+  },
+  "crate of goods": {
+   "bulky": true,
+   "cargo_slots": 2,
+   "noSell": true
+  },
+  "equipment": {
+   "bulky": true,
+   "cargo_slots": 3,
+   "noSell": true
+  },
+  "machinery": {
+   "bulky": true,
+   "big": true,
+   "cargo_slots": 8,
+   "noSell": true
+  },
+  "ore": {
+   "bulky": true,
+   "loose": true,
+   "cargo_slots": 10,
+   "noSell": true
   }
  }
 }

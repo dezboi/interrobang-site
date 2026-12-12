@@ -333,6 +333,36 @@
    "sign": "Used Cars"
   },
   {
+   "id": "truck_dealer",
+   "name": "Truck yard dealer",
+   "look": "male",
+   "tint": [
+    0.5,
+    0.42,
+    0.2
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "truck_dealer",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 7,
+     "to": 19,
+     "layout": "blue-collar-3",
+     "at": [
+      -7.3,
+      -5
+     ],
+     "face": 0
+    }
+   ],
+   "sign": "Truck Yard"
+  },
+  {
    "id": "car_clerk",
    "name": "Car showroom clerk",
    "look": "male",
