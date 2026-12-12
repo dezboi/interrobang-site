@@ -95,6 +95,22 @@
    "use": {
     "heal": 5
    }
+  },
+  "used car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "used hover car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "hover car": {
+   "noSlot": true,
+   "noSell": true
   }
  }
 }

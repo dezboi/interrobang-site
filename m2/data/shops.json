@@ -121,6 +121,59 @@
    ],
    "buys": "all",
    "buy_rate": 0.4
+  },
+  "cars_used": {
+   "name": "Used car lot",
+   "sells": [
+    {
+     "item": "used car",
+     "price": 4000
+    },
+    {
+     "item": "used hover car",
+     "price": 10000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "cars_new": {
+   "name": "Car showroom",
+   "sells": [
+    {
+     "item": "car",
+     "price": 8000
+    },
+    {
+     "item": "hover car",
+     "price": 20000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "private_sale": {
+   "name": "For sale by owner",
+   "sells": [
+    {
+     "item": "used motorbike",
+     "price": 320
+    },
+    {
+     "item": "used hover bike",
+     "price": 1200
+    },
+    {
+     "item": "used car",
+     "price": 3200
+    },
+    {
+     "item": "used hover car",
+     "price": 8000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
   }
  }
 }

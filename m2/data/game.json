@@ -98,6 +98,9 @@
   "crash_at_speed": 0.95,
   "glance_keeps_speed": 0.6,
   "theft_per_hour": 0.33,
+  "car_theft_per_hour": 0.08,
+  "car_break_in_per_hour": 0.15,
+  "rough_districts": ["the-slips", "under-span", "the-trough", "canal-street", "blue-collar"],
   "locks": {
    "basic lock": 0.5,
    "heavy lock": 0.25
@@ -126,13 +129,39 @@
     "lift": 0.35,
     "water": true,
     "fuel": { "type": "charge", "hours": 2, "fill": 12 }
+   },
+   "car": {
+    "name": "car",
+    "car": true,
+    "speed": 2.5,
+    "seconds_to_full_speed": 3,
+    "turn": 3.5,
+    "colour": "#2f5fb3",
+    "trunk": 6,
+    "fuel": { "type": "fuel", "hours": 5, "fill": 35 }
+   },
+   "hover_car": {
+    "name": "hover car",
+    "car": true,
+    "speed": 3,
+    "seconds_to_full_speed": 2.5,
+    "turn": 3.5,
+    "colour": "#a7adb5",
+    "lift": 0.3,
+    "water": true,
+    "trunk": 6,
+    "fuel": { "type": "charge", "hours": 4, "fill": 30 }
    }
   },
   "upgrades": {
    "motorbike": "motor",
    "used motorbike": "motor",
    "hover bike": "hover",
-   "used hover bike": "hover"
+   "used hover bike": "hover",
+   "car": "car",
+   "used car": "car",
+   "hover car": "hover_car",
+   "used hover car": "hover_car"
   }
  },
  "fuel": {
