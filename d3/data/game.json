@@ -197,6 +197,20 @@
   "low": 0.15,
   "pricier": { "highpoint": 1.3 }
  },
+ "known": {
+  "about": "M16 stage 5 (placeholder 5, confirmed in decision 179): standing in the Under-Span, 0-100; known from known_at. Locals (this background) start at local_start. Per game hour down there, per meal or drink (once an hour), per job for Under-Spaners. Unknown outsiders pay stranger_markup times the price at the cavern's sellers, and the black market and arms stall won't deal with them.",
+  "known_at": 40, "local_background": "courier", "local_start": 60, "per_hour": 1, "per_meal": 3, "per_job": 5, "trouble": 10, "stranger_markup": 1.25,
+  "cavern_shops": ["us_weapons", "black_market", "stand_noodles", "bar"]
+ },
+ "docks": {
+  "about": "M16 stage 6 (decision 176, placeholder 7): dock labour at the piers. Work given out from..to (hours), one task a day of this many crates; pay in cash, less fallen_cost a fallen crate. Stacks up to safe_height never topple from height; each crate above adds topple_per_level chance. carry_speed: how fast you walk carrying a crate.",
+  "from": 6, "to": 10, "crates": 8, "pay": 40, "fallen_cost": 5, "safe_height": 2, "topple_per_level": 0.35, "carry_speed": 0.75
+ },
+ "muggers": {
+  "about": "M16 stage 7 (decision 178, placeholders 8-9): chance of a mugging per game hour, by district (day / night) and in the Under-Span tunnels for strangers; carrying a weapon multiplies it by armed_factor; at most one an hour. Hand it over: lose all the cash you carry. Run: get escape_m metres from the mugger. Losing the fight: knocked out, all cash taken.",
+  "chance": { "the-slips": { "day": 0, "night": 0.12 }, "the-trough": { "day": 0.12, "night": 0.3 }, "under_span_stranger": 0.3 },
+  "armed_factor": 0.5, "escape_m": 15, "enemy": "thug"
+ },
  "bag": {
   "bike_colours": [{ "name": "Red", "hex": "#b03a2e" }, { "name": "Blue", "hex": "#2f5fb3" }, { "name": "Black", "hex": "#24262b" }, { "name": "Silver", "hex": "#a7adb5" }, { "name": "Yellow", "hex": "#d9a72b" }, { "name": "Green", "hex": "#2e8b57" }],
   "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",

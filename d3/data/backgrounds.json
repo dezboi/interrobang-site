@@ -15,12 +15,12 @@
    ],
    "origin": "Born in town",
    "start": {
-    "layout": "under-span-1",
+    "layout": "under-span-cavern",
     "at": [
-     -8.7,
-     -3.5
+     -21.7,
+     -10.8
     ],
-    "where": "the mouth of the Under-Span"
+    "where": "a rented spot in the hovels, down in the Under-Span"
    },
    "message": {
     "from": "An old friend from the Under-Span",
