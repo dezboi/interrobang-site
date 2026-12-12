@@ -1,0 +1,39 @@
+{
+ "about": "Food delivery (M11 stage 4, decision 108, from Alpha decisions 143-171). PLACEHOLDER NUMBERS until Mark confirms. app: the gig app on your device. Pay = fee (fee_base + fee_per_block x blocks from pickup to door) + tip (tip_base x the neighbourhood's tier_tip x how hot x how intact x (1 + social_tip x social level)). Food cools from hot to cold over cool_minutes; there's no hard deadline. A crash on the bike knocks crash_damage off the order's condition. Orders: pickup within pickup_blocks of you; the door within on_foot_blocks of the pickup without a bike, bike_blocks with one. Rating: each order rates 1-5 stars (hot and intact rate higher, social nudges it up, a cancelled order rates 1); your rating is the average of the last rating_window, starting at start_rating. White-tower customers only order from drivers rated tower_rating or more. runner: the food stall vendor pays cash for a run to a door nearby (no rating).",
+ "app": {
+  "fee_base": 4,
+  "fee_per_block": 1.5,
+  "tip_base": 3,
+  "tier_tip": {
+   "brown": 1,
+   "business": 1.6,
+   "white": 2.5
+  },
+  "social_tip": 0.05,
+  "cool_minutes": 40,
+  "crash_damage": 0.34,
+  "pickup_blocks": 2,
+  "on_foot_blocks": [
+   0,
+   1
+  ],
+  "bike_blocks": [
+   1,
+   5
+  ],
+  "offers": 3,
+  "start_rating": 4.0,
+  "rating_window": 20,
+  "tower_rating": 4.5
+ },
+ "runner": {
+  "who": "vendor",
+  "layout": "sleep-pods-street",
+  "fee": 5,
+  "fee_per_block": 1,
+  "blocks": [
+   0,
+   2
+  ]
+ }
+}

@@ -1,0 +1,676 @@
+{
+ "about": "Shops (M6, decisions 61-63). TEST CONTENT. Each shop belongs to a person, whose conversation has a reply that opens it (do: {shop: id}). sells: items and this shop's own prices. buys: \"all\", a list of items, or [] for none. buy_rate: the share of the price it pays when you sell (decision 61). M13: one shop per new kind of place (bookstore, weapons, clothing, market, supplies, clinic); PLACEHOLDER stock and prices.",
+ "shops": {
+  "vendor": {
+   "name": "Food stall",
+   "sells": [
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "dealer": {
+   "name": "Back-alley dealer",
+   "sells": [
+    {
+     "item": "healing kit",
+     "price": 10
+    },
+    {
+     "item": "basic lock",
+     "price": 20
+    },
+    {
+     "item": "heavy lock",
+     "price": 45
+    },
+    {
+     "item": "big bag",
+     "price": 30
+    }
+   ],
+   "buys": "all",
+   "buy_rate": 0.5
+  },
+  "bikes_used": {
+   "name": "Used bikes",
+   "sells": [
+    {
+     "item": "used motorbike",
+     "price": 400
+    },
+    {
+     "item": "used hover bike",
+     "price": 1500
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bikes_new": {
+   "name": "Bike showroom",
+   "sells": [
+    {
+     "item": "motorbike",
+     "price": 900
+    },
+    {
+     "item": "hover bike",
+     "price": 3000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "diner": {
+   "name": "Diner",
+   "sells": [
+    {
+     "item": "meal",
+     "price": 8
+    },
+    {
+     "item": "snack",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bar": {
+   "name": "Bar",
+   "sells": [
+    {
+     "item": "drink",
+     "price": 4
+    },
+    {
+     "item": "snack",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "general": {
+   "name": "Shop",
+   "sells": [
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    },
+    {
+     "item": "basic lock",
+     "price": 22
+    },
+    {
+     "item": "big bag",
+     "price": 32
+    }
+   ],
+   "buys": "all",
+   "buy_rate": 0.4
+  },
+  "cars_used": {
+   "name": "Used car lot",
+   "sells": [
+    {
+     "item": "used car",
+     "price": 4000
+    },
+    {
+     "item": "used hover car",
+     "price": 10000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "cars_new": {
+   "name": "Car showroom",
+   "sells": [
+    {
+     "item": "car",
+     "price": 8000
+    },
+    {
+     "item": "hover car",
+     "price": 20000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "private_sale": {
+   "name": "For sale by owner",
+   "sells": [
+    {
+     "item": "used motorbike",
+     "price": 320
+    },
+    {
+     "item": "used hover bike",
+     "price": 1200
+    },
+    {
+     "item": "used car",
+     "price": 3200
+    },
+    {
+     "item": "used hover car",
+     "price": 8000
+    },
+    {
+     "item": "used truck",
+     "price": 9600
+    },
+    {
+     "item": "used shuttle",
+     "price": 48000
+    },
+    {
+     "item": "used spaceship",
+     "price": 200000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "truck_yard": {
+   "name": "Truck yard",
+   "sells": [
+    {
+     "item": "used truck",
+     "price": 12000
+    },
+    {
+     "item": "truck",
+     "price": 24000
+    },
+    {
+     "item": "small trailer",
+     "price": 800
+    },
+    {
+     "item": "box trailer",
+     "price": 3000
+    },
+    {
+     "item": "flatbed",
+     "price": 4000
+    },
+    {
+     "item": "ore hopper",
+     "price": 5000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "craft_broker": {
+   "name": "Craft broker",
+   "sells": [
+    {
+     "item": "used shuttle",
+     "price": 60000
+    },
+    {
+     "item": "shuttle",
+     "price": 120000
+    },
+    {
+     "item": "used spaceship",
+     "price": 250000
+    },
+    {
+     "item": "spaceship",
+     "price": 500000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bookstore": {
+   "name": "Bookstore",
+   "sells": [
+    {
+     "item": "combat manual",
+     "price": 60
+    },
+    {
+     "item": "people skills guide",
+     "price": 60
+    },
+    {
+     "item": "riding handbook",
+     "price": 50
+    },
+    {
+     "item": "local paper",
+     "price": 3
+    },
+    {
+     "item": "ore digest",
+     "price": 5
+    }
+   ],
+   "buys": [
+    "combat manual",
+    "people skills guide",
+    "riding handbook",
+    "local paper",
+    "ore digest"
+   ],
+   "buy_rate": 0.4
+  },
+  "weapons": {
+   "name": "Weapons shop",
+   "sells": [
+    {
+     "item": "knife",
+     "price": 30
+    },
+    {
+     "item": "bat",
+     "price": 25
+    },
+    {
+     "item": "blaster",
+     "price": 300
+    },
+    {
+     "item": "laser rifle",
+     "price": 700
+    },
+    {
+     "item": "rail gun",
+     "price": 1500
+    }
+   ],
+   "buys": [
+    "knife",
+    "bat",
+    "blaster",
+    "laser rifle",
+    "rail gun"
+   ],
+   "buy_rate": 0.4
+  },
+  "clothing": {
+   "name": "Clothing store",
+   "sells": [
+    {
+     "item": "black jacket",
+     "price": 60
+    },
+    {
+     "item": "red jacket",
+     "price": 55
+    },
+    {
+     "item": "grey hoodie",
+     "price": 30
+    },
+    {
+     "item": "green top",
+     "price": 15
+    },
+    {
+     "item": "dark jeans",
+     "price": 30
+    },
+    {
+     "item": "khaki pants",
+     "price": 25
+    }
+   ],
+   "buys": [
+    "black jacket",
+    "red jacket",
+    "grey hoodie",
+    "green top",
+    "dark jeans",
+    "khaki pants"
+   ],
+   "buy_rate": 0.4
+  },
+  "market": {
+   "name": "Food market",
+   "sells": [
+    {
+     "item": "fruit",
+     "price": 2
+    },
+    {
+     "item": "bread",
+     "price": 3
+    },
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "drink",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "supplies": {
+   "name": "Supplies",
+   "sells": [
+    {
+     "item": "basic lock",
+     "price": 20
+    },
+    {
+     "item": "heavy lock",
+     "price": 45
+    },
+    {
+     "item": "big bag",
+     "price": 30
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    }
+   ],
+   "buys": [
+    "basic lock",
+    "heavy lock",
+    "big bag"
+   ],
+   "buy_rate": 0.5
+  },
+  "clinic": {
+   "name": "Clinic",
+   "sells": [
+    {
+     "item": "healing kit",
+     "price": 12
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_noodles": {
+   "name": "Noodles stand",
+   "sells": [
+    {
+     "item": "noodle bowl",
+     "price": 5
+    },
+    {
+     "item": "spicy noodles",
+     "price": 6
+    },
+    {
+     "item": "broth",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_dumplings": {
+   "name": "Dumplings stand",
+   "sells": [
+    {
+     "item": "steamed dumplings",
+     "price": 5
+    },
+    {
+     "item": "fried dumplings",
+     "price": 5
+    },
+    {
+     "item": "bao bun",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_skewers": {
+   "name": "Skewers stand",
+   "sells": [
+    {
+     "item": "chicken skewers",
+     "price": 6
+    },
+    {
+     "item": "beef skewers",
+     "price": 7
+    },
+    {
+     "item": "veggie skewers",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_fish_fries": {
+   "name": "Fish and Fries stand",
+   "sells": [
+    {
+     "item": "fish and fries",
+     "price": 8
+    },
+    {
+     "item": "fried squid",
+     "price": 7
+    },
+    {
+     "item": "fries",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_tacos": {
+   "name": "Tacos stand",
+   "sells": [
+    {
+     "item": "fish tacos",
+     "price": 6
+    },
+    {
+     "item": "beef tacos",
+     "price": 6
+    },
+    {
+     "item": "nachos",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_curry": {
+   "name": "Curry stand",
+   "sells": [
+    {
+     "item": "chicken curry",
+     "price": 8
+    },
+    {
+     "item": "veg curry",
+     "price": 7
+    },
+    {
+     "item": "flatbread",
+     "price": 3
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "stand_coffee_buns": {
+   "name": "Coffee and Buns stand",
+   "sells": [
+    {
+     "item": "coffee",
+     "price": 3
+    },
+    {
+     "item": "sweet bun",
+     "price": 3
+    },
+    {
+     "item": "breakfast bun",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "tapas": {
+   "name": "Tapas Bar",
+   "sells": [
+    {
+     "item": "tapas plate",
+     "price": 14
+    },
+    {
+     "item": "patatas bravas",
+     "price": 9
+    },
+    {
+     "item": "olives",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "pizza": {
+   "name": "Pizza",
+   "sells": [
+    {
+     "item": "pizza slice",
+     "price": 5
+    },
+    {
+     "item": "whole pizza",
+     "price": 16
+    },
+    {
+     "item": "garlic bread",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "burgers": {
+   "name": "Burgers",
+   "sells": [
+    {
+     "item": "burger",
+     "price": 10
+    },
+    {
+     "item": "cheeseburger",
+     "price": 11
+    },
+    {
+     "item": "milkshake",
+     "price": 6
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "sushi": {
+   "name": "Sushi",
+   "sells": [
+    {
+     "item": "sushi set",
+     "price": 18
+    },
+    {
+     "item": "sashimi",
+     "price": 16
+    },
+    {
+     "item": "miso soup",
+     "price": 5
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "steakhouse": {
+   "name": "Steakhouse",
+   "sells": [
+    {
+     "item": "steak",
+     "price": 30
+    },
+    {
+     "item": "ribs",
+     "price": 24
+    },
+    {
+     "item": "side salad",
+     "price": 7
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "seafood": {
+   "name": "Seafood",
+   "sells": [
+    {
+     "item": "grilled fish",
+     "price": 20
+    },
+    {
+     "item": "shrimp platter",
+     "price": 22
+    },
+    {
+     "item": "chowder",
+     "price": 9
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "vegetarian": {
+   "name": "Vegetarian",
+   "sells": [
+    {
+     "item": "veggie bowl",
+     "price": 12
+    },
+    {
+     "item": "lentil stew",
+     "price": 10
+    },
+    {
+     "item": "fresh juice",
+     "price": 6
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  }
+ }
+}

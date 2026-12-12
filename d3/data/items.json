@@ -1,0 +1,671 @@
+{
+ "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items). M13: use.read (books): skill = a skill gains levels the first time you read it; text = what the page says. use.wear (clothes, cosmetic for now, armor later): the outfit or pants colour you wear; clothes aren't used up. use.weapon: buying it adds that weapon to the weapon menu (weapons.json). PLACEHOLDERS: the M13 items, their colours and values.",
+ "items": {
+  "healing kit": {
+   "stack": 5,
+   "value": 15,
+   "use": {
+    "heal": 50
+   }
+  },
+  "snack": {
+   "stack": 5,
+   "value": 3,
+   "use": {
+    "heal": 10
+   }
+  },
+  "basic lock": {
+   "stack": 1,
+   "value": 20
+  },
+  "heavy lock": {
+   "stack": 1,
+   "value": 45
+  },
+  "big bag": {
+   "stack": 1,
+   "value": 30,
+   "use": {
+    "slots": 6
+   }
+  },
+  "parcel": {
+   "stack": 1,
+   "noSell": true
+  },
+  "bike": {
+   "noSlot": true,
+   "unique": true
+  },
+  "food order": {
+   "stack": 1,
+   "noSell": true
+  },
+  "shopping": {
+   "stack": 1,
+   "noSell": true
+  },
+  "lost pet": {
+   "stack": 1,
+   "noSell": true
+  },
+  "box": {
+   "stack": 1,
+   "noSell": true
+  },
+  "sealed package": {
+   "stack": 1,
+   "noSell": true
+  },
+  "envelope": {
+   "stack": 1,
+   "noSell": true
+  },
+  "hot goods": {
+   "stack": 1,
+   "noSell": true
+  },
+  "used motorbike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "motorbike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "used hover bike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "hover bike": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "meal": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 30
+   }
+  },
+  "drink": {
+   "stack": 5,
+   "value": 4,
+   "use": {
+    "heal": 5
+   }
+  },
+  "used car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "used hover car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "hover car": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "used truck": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "truck": {
+   "noSlot": true,
+   "noSell": true
+  },
+  "small trailer": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "box trailer": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "flatbed": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "ore hopper": {
+   "noSlot": true,
+   "noSell": true,
+   "trailer": true
+  },
+  "furniture": {
+   "bulky": true,
+   "cargo_slots": 3,
+   "noSell": true
+  },
+  "crate of goods": {
+   "bulky": true,
+   "cargo_slots": 2,
+   "noSell": true
+  },
+  "equipment": {
+   "bulky": true,
+   "cargo_slots": 3,
+   "noSell": true
+  },
+  "machinery": {
+   "bulky": true,
+   "big": true,
+   "cargo_slots": 8,
+   "noSell": true
+  },
+  "ore": {
+   "bulky": true,
+   "loose": true,
+   "cargo_slots": 10,
+   "noSell": true
+  },
+  "used shuttle": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "shuttle"
+  },
+  "shuttle": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "shuttle"
+  },
+  "used spaceship": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "spaceship"
+  },
+  "spaceship": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "spaceship"
+  },
+  "combat manual": {
+   "stack": 1,
+   "value": 60,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "combat",
+     "levels": 1
+    }
+   }
+  },
+  "people skills guide": {
+   "stack": 1,
+   "value": 60,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "social",
+     "levels": 1
+    }
+   }
+  },
+  "riding handbook": {
+   "stack": 1,
+   "value": 50,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "riding",
+     "levels": 1
+    }
+   }
+  },
+  "local paper": {
+   "stack": 1,
+   "value": 3,
+   "book": true,
+   "use": {
+    "read": {
+     "text": "The back pages run another piece on the Ghosts, the old race that built things all over the stars and then vanished. Not a bone left behind, the writer says."
+    }
+   }
+  },
+  "ore digest": {
+   "stack": 1,
+   "value": 5,
+   "book": true,
+   "use": {
+    "read": {
+     "text": "A trade sheet. Half of it is about Aethelgard Holdings and the ore they call ATV. Nobody says what it's for, but Aethelgard buys every gram."
+    }
+   }
+  },
+  "black jacket": {
+   "stack": 1,
+   "value": 60,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.1,
+      0.1,
+      0.12
+     ]
+    }
+   }
+  },
+  "red jacket": {
+   "stack": 1,
+   "value": 55,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.6,
+      0.12,
+      0.12
+     ]
+    }
+   }
+  },
+  "grey hoodie": {
+   "stack": 1,
+   "value": 30,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.45,
+      0.45,
+      0.48
+     ]
+    }
+   }
+  },
+  "green top": {
+   "stack": 1,
+   "value": 15,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.2,
+      0.45,
+      0.3
+     ]
+    }
+   }
+  },
+  "dark jeans": {
+   "stack": 1,
+   "value": 30,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "pants": [
+      0.12,
+      0.14,
+      0.22
+     ]
+    }
+   }
+  },
+  "khaki pants": {
+   "stack": 1,
+   "value": 25,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "pants": [
+      0.55,
+      0.5,
+      0.35
+     ]
+    }
+   }
+  },
+  "knife": {
+   "stack": 1,
+   "value": 30,
+   "use": {
+    "weapon": "knife"
+   }
+  },
+  "bat": {
+   "stack": 1,
+   "value": 25,
+   "use": {
+    "weapon": "bat"
+   }
+  },
+  "blaster": {
+   "stack": 1,
+   "value": 300,
+   "use": {
+    "weapon": "blaster"
+   }
+  },
+  "laser rifle": {
+   "stack": 1,
+   "value": 700,
+   "use": {
+    "weapon": "laser_rifle"
+   }
+  },
+  "rail gun": {
+   "stack": 1,
+   "value": 1500,
+   "use": {
+    "weapon": "rail_gun"
+   }
+  },
+  "fruit": {
+   "stack": 5,
+   "value": 2,
+   "use": {
+    "heal": 8
+   }
+  },
+  "bread": {
+   "stack": 5,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "noodle bowl": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "spicy noodles": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "broth": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "steamed dumplings": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "fried dumplings": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "bao bun": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "chicken skewers": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "beef skewers": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "veggie skewers": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "fish and fries": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 32
+   }
+  },
+  "fried squid": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "fries": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "fish tacos": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "beef tacos": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "nachos": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "chicken curry": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 32
+   }
+  },
+  "veg curry": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "flatbread": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "coffee": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "sweet bun": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "breakfast bun": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "tapas plate": {
+   "stack": 3,
+   "value": 14,
+   "use": {
+    "heal": 42
+   }
+  },
+  "patatas bravas": {
+   "stack": 3,
+   "value": 9,
+   "use": {
+    "heal": 27
+   }
+  },
+  "olives": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "pizza slice": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "whole pizza": {
+   "stack": 3,
+   "value": 16,
+   "use": {
+    "heal": 48
+   }
+  },
+  "garlic bread": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "burger": {
+   "stack": 3,
+   "value": 10,
+   "use": {
+    "heal": 30
+   }
+  },
+  "cheeseburger": {
+   "stack": 3,
+   "value": 11,
+   "use": {
+    "heal": 33
+   }
+  },
+  "milkshake": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 18
+   }
+  },
+  "sushi set": {
+   "stack": 3,
+   "value": 18,
+   "use": {
+    "heal": 54
+   }
+  },
+  "sashimi": {
+   "stack": 3,
+   "value": 16,
+   "use": {
+    "heal": 48
+   }
+  },
+  "miso soup": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "steak": {
+   "stack": 3,
+   "value": 30,
+   "use": {
+    "heal": 60
+   }
+  },
+  "ribs": {
+   "stack": 3,
+   "value": 24,
+   "use": {
+    "heal": 60
+   }
+  },
+  "side salad": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 21
+   }
+  },
+  "grilled fish": {
+   "stack": 3,
+   "value": 20,
+   "use": {
+    "heal": 60
+   }
+  },
+  "shrimp platter": {
+   "stack": 3,
+   "value": 22,
+   "use": {
+    "heal": 60
+   }
+  },
+  "chowder": {
+   "stack": 3,
+   "value": 9,
+   "use": {
+    "heal": 27
+   }
+  },
+  "veggie bowl": {
+   "stack": 3,
+   "value": 12,
+   "use": {
+    "heal": 36
+   }
+  },
+  "lentil stew": {
+   "stack": 3,
+   "value": 10,
+   "use": {
+    "heal": 30
+   }
+  },
+  "fresh juice": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 18
+   }
+  }
+ }
+}

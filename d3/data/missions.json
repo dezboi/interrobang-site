@@ -1,0 +1,39 @@
+{
+ "about": "Missions and arcs (see src/missions.js for the format). Tidewater's trial run and courier jobs are made while you play (src/tidewater.js, data/tidewater.json). The M2-M3 test arc (t1-t5) was retired in M11 stage 3: the Sparring Room covers fight tests.",
+ "arcs": [],
+ "missions": [
+  {
+   "id": "bike_theft",
+   "title": "Stolen bike",
+   "text": "Someone stole your bike. Track down the thief.",
+   "trigger": {
+    "type": "flag",
+    "flag": "bike_stolen"
+   },
+   "accept": false,
+   "repeatable": true,
+   "steps": [
+    {
+     "do": "fight",
+     "layout": "sleep-pods-street",
+     "fight": {
+      "enemies": [
+       {
+        "k": "thug",
+        "at": [
+         -8.4,
+         3
+        ]
+       }
+      ],
+      "lose": "knockout"
+     },
+     "text": "The thief was seen on Courier Delivery Lane. Get your bike back."
+    }
+   ],
+   "flags": [
+    "bike_recovered"
+   ]
+  }
+ ]
+}

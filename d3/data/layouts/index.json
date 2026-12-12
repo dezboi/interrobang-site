@@ -1,0 +1,10 @@
+{
+ "about": "Layouts the game can show. The first is the default.",
+ "layouts": [
+  "sleep-pods-street",
+  "courier-depot",
+  "street-starter",
+  "depot-starter",
+  "sparring-room"
+ ]
+}
