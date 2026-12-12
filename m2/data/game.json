@@ -92,6 +92,7 @@
   "seat_motor": [0.03, -0.12],
   "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
   "speed_vs_run": 2,
+  "city_top_speed": 1.5,
   "crash_damage": 15,
   "seconds_to_full_speed": 2.5,
   "crash_at_speed": 0.95,
