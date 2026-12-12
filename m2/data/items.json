@@ -372,6 +372,300 @@
    "use": {
     "heal": 12
    }
+  },
+  "noodle bowl": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "spicy noodles": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "broth": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "steamed dumplings": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "fried dumplings": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "bao bun": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "chicken skewers": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "beef skewers": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "veggie skewers": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "fish and fries": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 32
+   }
+  },
+  "fried squid": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "fries": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "fish tacos": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "beef tacos": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 24
+   }
+  },
+  "nachos": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 20
+   }
+  },
+  "chicken curry": {
+   "stack": 3,
+   "value": 8,
+   "use": {
+    "heal": 32
+   }
+  },
+  "veg curry": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 28
+   }
+  },
+  "flatbread": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "coffee": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "sweet bun": {
+   "stack": 3,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
+  },
+  "breakfast bun": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "heal": 16
+   }
+  },
+  "tapas plate": {
+   "stack": 3,
+   "value": 14,
+   "use": {
+    "heal": 42
+   }
+  },
+  "patatas bravas": {
+   "stack": 3,
+   "value": 9,
+   "use": {
+    "heal": 27
+   }
+  },
+  "olives": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "pizza slice": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "whole pizza": {
+   "stack": 3,
+   "value": 16,
+   "use": {
+    "heal": 48
+   }
+  },
+  "garlic bread": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "burger": {
+   "stack": 3,
+   "value": 10,
+   "use": {
+    "heal": 30
+   }
+  },
+  "cheeseburger": {
+   "stack": 3,
+   "value": 11,
+   "use": {
+    "heal": 33
+   }
+  },
+  "milkshake": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 18
+   }
+  },
+  "sushi set": {
+   "stack": 3,
+   "value": 18,
+   "use": {
+    "heal": 54
+   }
+  },
+  "sashimi": {
+   "stack": 3,
+   "value": 16,
+   "use": {
+    "heal": 48
+   }
+  },
+  "miso soup": {
+   "stack": 3,
+   "value": 5,
+   "use": {
+    "heal": 15
+   }
+  },
+  "steak": {
+   "stack": 3,
+   "value": 30,
+   "use": {
+    "heal": 60
+   }
+  },
+  "ribs": {
+   "stack": 3,
+   "value": 24,
+   "use": {
+    "heal": 60
+   }
+  },
+  "side salad": {
+   "stack": 3,
+   "value": 7,
+   "use": {
+    "heal": 21
+   }
+  },
+  "grilled fish": {
+   "stack": 3,
+   "value": 20,
+   "use": {
+    "heal": 60
+   }
+  },
+  "shrimp platter": {
+   "stack": 3,
+   "value": 22,
+   "use": {
+    "heal": 60
+   }
+  },
+  "chowder": {
+   "stack": 3,
+   "value": 9,
+   "use": {
+    "heal": 27
+   }
+  },
+  "veggie bowl": {
+   "stack": 3,
+   "value": 12,
+   "use": {
+    "heal": 36
+   }
+  },
+  "lentil stew": {
+   "stack": 3,
+   "value": 10,
+   "use": {
+    "heal": 30
+   }
+  },
+  "fresh juice": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "heal": 18
+   }
   }
  }
 }

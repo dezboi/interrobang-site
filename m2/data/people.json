@@ -675,6 +675,118 @@
    ],
    "talk": "staff_clinic",
    "reach": 2.4
+  },
+  "tapas": {
+   "name": "Server",
+   "look": "female",
+   "tint": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "staff_tapas",
+   "reach": 2.4
+  },
+  "pizza": {
+   "name": "Server",
+   "look": "male",
+   "tint": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "staff_pizza",
+   "reach": 2.4
+  },
+  "burgers": {
+   "name": "Server",
+   "look": "female",
+   "tint": [
+    0.2,
+    0.3,
+    0.5
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "staff_burgers",
+   "reach": 2.4
+  },
+  "sushi": {
+   "name": "Server",
+   "look": "male",
+   "tint": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "staff_sushi",
+   "reach": 2.4
+  },
+  "steakhouse": {
+   "name": "Server",
+   "look": "female",
+   "tint": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "staff_steakhouse",
+   "reach": 2.4
+  },
+  "seafood": {
+   "name": "Server",
+   "look": "male",
+   "tint": [
+    0.2,
+    0.3,
+    0.5
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "staff_seafood",
+   "reach": 2.4
+  },
+  "vegetarian": {
+   "name": "Server",
+   "look": "female",
+   "tint": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "staff_vegetarian",
+   "reach": 2.4
   }
  }
 }
