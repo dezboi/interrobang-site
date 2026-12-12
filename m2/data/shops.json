@@ -671,6 +671,56 @@
    ],
    "buys": [],
    "buy_rate": 0.5
+  },
+  "us_weapons": {
+   "name": "Arms stall",
+   "sells": [
+    {
+     "item": "knife",
+     "price": 24
+    },
+    {
+     "item": "bat",
+     "price": 20
+    },
+    {
+     "item": "blaster",
+     "price": 240
+    },
+    {
+     "item": "laser rifle",
+     "price": 560
+    },
+    {
+     "item": "rail gun",
+     "price": 1200
+    }
+   ],
+   "buys": [
+    "knife",
+    "bat",
+    "blaster",
+    "laser rifle",
+    "rail gun"
+   ],
+   "buy_rate": 0.45,
+   "cash_only": true
+  },
+  "black_market": {
+   "name": "Black market",
+   "sells": [
+    {
+     "item": "heavy lock",
+     "price": 22
+    },
+    {
+     "item": "healing kit",
+     "price": 12
+    }
+   ],
+   "buys": "all",
+   "buy_rate": 0.55,
+   "cash_only": true
   }
  }
 }

@@ -14,13 +14,13 @@
   {
    "id": "middleman",
    "name": "the middleman",
-   "layout": "under-span-1",
+   "layout": "under-span-cavern",
    "pay": [
     60,
     120
    ],
    "from_name": 3,
-   "intro": "The fixer says someone at the Under-Span wants to meet you: a middleman, by the mouth of the old ship cavern. Bigger jobs, better money."
+   "intro": "The fixer says someone at the Under-Span wants to meet you: a middleman, in the open bar down in the old ship cavern. Bigger jobs, better money."
   },
   {
    "id": "boss",
@@ -55,10 +55,10 @@
  "short_share": 0.6,
  "watch_minutes": 40,
  "chop_shop": {
-  "layout": "under-span-1",
+  "layout": "under-span-cavern",
   "at": [
-   -11.3,
-   -3.5
+   20.5,
+   10.5
   ]
  },
  "police": {
@@ -72,5 +72,14 @@
  "down_on_luck": {
   "money": 5,
   "text": "Someone at the bar says you look like you need money. There's a fixer in The Slips with work for people who don't ask questions: The Slips 14, from mid-afternoon to the small hours."
+ },
+ "buyback": {
+  "about": "M16 placeholder 6: the chop shop sells a stolen vehicle back for 30% of a new one, cash.",
+  "pedal": 30,
+  "motor": 270,
+  "hover": 900,
+  "car": 2400,
+  "hover_car": 6000,
+  "truck": 3600
  }
 }

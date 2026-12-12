@@ -195,14 +195,14 @@
   "under-span": {
    "name": "Under-Span",
    "tier": "brown",
-   "note": "ship-cavern entrance",
+   "note": "the old dry dock: the way down into the ship cavern",
    "map": [
     325,
     1590,
     168,
     60
    ],
-   "pattern": "cavern",
+   "pattern": "drydock",
    "style": "slips-street"
   },
   "the-trough": {
@@ -2635,8 +2635,8 @@
    ]
   },
   {
-   "id": "the-slips-32",
-   "district": "the-slips",
+   "id": "under-span-3",
+   "district": "under-span",
    "at": [
     0,
     25
@@ -2731,24 +2731,24 @@
    ]
   },
   {
-   "id": "the-slips-34",
-   "district": "the-slips",
+   "id": "under-span-4",
+   "district": "under-span",
    "at": [
     0,
     26
    ]
   },
   {
-   "id": "the-slips-35",
-   "district": "the-slips",
+   "id": "under-span-5",
+   "district": "under-span",
    "at": [
     1,
     26
    ]
   },
   {
-   "id": "the-slips-36",
-   "district": "the-slips",
+   "id": "under-span-6",
+   "district": "under-span",
    "at": [
     2,
     26
@@ -3213,7 +3213,13 @@
  ],
  "beyond": "Unbuilt blocks next to the slice are drawn (not playable) in the pattern of the nearest built block, so the street beyond is never empty (decision 93).",
  "interiors": {
-  "courier-depot": "sleep-pods-street"
+  "courier-depot": "sleep-pods-street",
+  "under-span-cavern": "under-span-2",
+  "us-tunnel-slips": "under-span-2",
+  "us-tunnel-warehouses": "under-span-2",
+  "us-tunnel-canals": "under-span-2",
+  "us-tunnel-midtown": "under-span-2",
+  "us-tunnel-marina": "under-span-2"
  },
  "grid": {
   "cols": 12,
@@ -3293,11 +3299,80 @@
    "h": 0.35
   }
  },
- "fuel_stations": { "the-slips": "the-slips-5", "midtown-loop": "midtown-loop-5", "blue-collar": "blue-collar-5", "highpoint": "highpoint-3", "canal-street": "canal-street-3" },
+ "fuel_stations": {
+  "the-slips": "the-slips-5",
+  "midtown-loop": "midtown-loop-5",
+  "blue-collar": "blue-collar-5",
+  "highpoint": "highpoint-3",
+  "canal-street": "canal-street-3"
+ },
  "notice_boards": {
   "the-slips": "the-slips-9",
   "the-trough": "the-trough-1",
   "blue-collar": "blue-collar-12",
-  "under-span": "under-span-1"
+  "under-span": "under-span-cavern"
+ },
+ "dry_dock": {
+  "at": [
+   0,
+   25
+  ],
+  "size": [
+   3,
+   2
+  ],
+  "about": "M16 (decisions 170-172, 175): the old dry dock, 3 x 2 blocks, its mouth on the coast"
+ },
+ "under_span_exits": {
+  "about": "M16 stage 4 (Alpha 302, 303, 309, 310 via decision 169): each exit has its own tunnel to the cavern. side/along: where the tunnel opens in the cavern wall; wide: bikes can ride through (never cars).",
+  "slips": {
+   "name": "The Slips",
+   "block": "the-slips-21",
+   "kind": "us_grate",
+   "side": "n",
+   "along": -2,
+   "wide": true
+  },
+  "warehouses": {
+   "name": "the warehouses",
+   "block": "blue-collar-30",
+   "kind": "us_grate",
+   "side": "e",
+   "along": 4,
+   "wide": true
+  },
+  "canals": {
+   "name": "the canals",
+   "block": "the-trough-19",
+   "kind": "us_grate",
+   "side": "s",
+   "along": 16,
+   "wide": true
+  },
+  "midtown": {
+   "name": "Midtown Exchange",
+   "block": "midtown-exchange-21",
+   "kind": "us_hatch",
+   "side": "n",
+   "along": 11,
+   "wide": false
+  },
+  "marina": {
+   "name": "Marina Heights",
+   "block": "marina-heights-11",
+   "kind": "us_service_door",
+   "side": "n",
+   "along": 21,
+   "wide": false
+  }
+ },
+ "piers": {
+  "about": "M16 stage 6 (decision 177, placeholder 7): three blocks of The Slips coast north of the dry dock become piers: the street runs out as a pier, a cargo ship moored on its north side, a crane, and a crate yard to the south. Dock labour happens at the work block.",
+  "blocks": [
+   "the-slips-14",
+   "the-slips-20",
+   "the-slips-26"
+  ],
+  "work": "the-slips-20"
  }
 }
