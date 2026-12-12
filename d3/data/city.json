@@ -3363,7 +3363,10 @@
    "kind": "us_service_door",
    "side": "n",
    "along": 21,
-   "wide": false
+   "wide": false,
+   "at": [-5.8, -9.2],
+   "r": 1,
+   "out": [-5.0, -8.0]
   }
  },
  "piers": {
