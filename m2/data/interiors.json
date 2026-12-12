@@ -1,5 +1,5 @@
 {
- "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street). hours: [open, close] in whole hours (past 24 runs into the next morning); a place without hours never closes. PLACEHOLDER hours (Mark, 2026-12-11).",
+ "about": "Interiors (M12, decisions 123-128). Every building on a generated street block has a place inside, of a kind picked by its district's street pattern (mix: weights). Diners are rare: one in 'diner_blocks' of the rough-side blocks has one. PLACEHOLDERS: the kinds, names, sizes and the mix. fixed: places whose kind is set by hand (the bar owner's bar, the bike showroom). streets: the word a district's street names use, where its own name doesn't read well (Slip 26 Street). hours: [open, close] in whole hours (past 24 runs into the next morning); a place without hours never closes. PLACEHOLDER hours (Mark, 2026-12-11). M13 (decisions 157-160): the plain shop is split into six kinds (retail: true): bookstore, weapons, clothing, market, supplies, clinic, each with its own room, staff, stock (shops.json) and hours. PLACEHOLDERS: their hours, sizes and the mix by district (rough side leans weapons, supplies and markets; richer districts clothing, books and clinics).",
  "diner_blocks": 8,
  "diner_patterns": [
   "slips",
@@ -113,48 +113,146 @@
     9,
     18
    ]
+  },
+  "bookstore": {
+   "name": "Bookstore",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    10,
+    20
+   ],
+   "retail": true
+  },
+  "weapons": {
+   "name": "Weapons Shop",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "concrete",
+   "hours": [
+    10,
+    22
+   ],
+   "retail": true
+  },
+  "clothing": {
+   "name": "Clothing Store",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    10,
+    20
+   ],
+   "retail": true
+  },
+  "market": {
+   "name": "Food Market",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    6,
+    20
+   ],
+   "retail": true
+  },
+  "supplies": {
+   "name": "Supplies",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "concrete",
+   "hours": [
+    8,
+    20
+   ],
+   "retail": true
+  },
+  "clinic": {
+   "name": "Clinic",
+   "size": [
+    12,
+    8
+   ],
+   "floor": "tiles",
+   "hours": [
+    8,
+    22
+   ],
+   "retail": true
   }
  },
  "mix": {
   "slips": {
-   "shop": 3,
+   "supplies": 1,
+   "market": 1,
+   "weapons": 1,
    "bar": 1,
    "flats": 3,
    "pods": 2
   },
   "canal": {
-   "shop": 3,
+   "market": 1,
+   "supplies": 1,
+   "weapons": 0.5,
+   "clinic": 0.5,
    "bar": 2,
    "flats": 3,
    "pods": 1
   },
   "warehouse": {
-   "shop": 1,
+   "supplies": 1,
+   "weapons": 0.5,
    "office": 2,
    "flats": 2,
    "pods": 1
   },
   "highstreet": {
-   "shop": 4,
+   "clothing": 1,
+   "bookstore": 1,
+   "market": 1,
+   "clinic": 0.5,
+   "supplies": 0.5,
    "bar": 1,
    "office": 1
   },
   "market": {
-   "shop": 1
+   "market": 1,
+   "clothing": 0.3,
+   "bookstore": 0.3
   },
   "mall": {
-   "shop": 1
+   "clothing": 1,
+   "bookstore": 0.5,
+   "weapons": 0.3
   },
   "arcade": {
-   "shop": 3,
+   "clothing": 1,
+   "bookstore": 1,
+   "market": 0.5,
+   "weapons": 0.5,
    "bar": 1
   },
   "loop": {
-   "shop": 2,
+   "clothing": 0.7,
+   "bookstore": 0.7,
+   "clinic": 0.6,
    "office": 2
   },
   "plaza": {
-   "shop": 1,
+   "clinic": 0.5,
+   "bookstore": 0.5,
    "office": 2
   },
   "park": {

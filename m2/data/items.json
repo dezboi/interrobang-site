@@ -1,5 +1,5 @@
 {
- "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items).",
+ "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items). M13: use.read (books): skill = a skill gains levels the first time you read it; text = what the page says. use.wear (clothes, cosmetic for now, armor later): the outfit or pants colour you wear; clothes aren't used up. use.weapon: buying it adds that weapon to the weapon menu (weapons.json). PLACEHOLDERS: the M13 items, their colours and values.",
  "items": {
   "healing kit": {
    "stack": 5,
@@ -186,6 +186,192 @@
    "noSlot": true,
    "noSell": true,
    "craft": "spaceship"
+  },
+  "combat manual": {
+   "stack": 1,
+   "value": 60,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "combat",
+     "levels": 1
+    }
+   }
+  },
+  "people skills guide": {
+   "stack": 1,
+   "value": 60,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "social",
+     "levels": 1
+    }
+   }
+  },
+  "riding handbook": {
+   "stack": 1,
+   "value": 50,
+   "book": true,
+   "use": {
+    "read": {
+     "skill": "riding",
+     "levels": 1
+    }
+   }
+  },
+  "local paper": {
+   "stack": 1,
+   "value": 3,
+   "book": true,
+   "use": {
+    "read": {
+     "text": "The back pages run another piece on the Ghosts, the old race that built things all over the stars and then vanished. Not a bone left behind, the writer says."
+    }
+   }
+  },
+  "ore digest": {
+   "stack": 1,
+   "value": 5,
+   "book": true,
+   "use": {
+    "read": {
+     "text": "A trade sheet. Half of it is about Aethelgard Holdings and the ore they call ATV. Nobody says what it's for, but Aethelgard buys every gram."
+    }
+   }
+  },
+  "black jacket": {
+   "stack": 1,
+   "value": 60,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.1,
+      0.1,
+      0.12
+     ]
+    }
+   }
+  },
+  "red jacket": {
+   "stack": 1,
+   "value": 55,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.6,
+      0.12,
+      0.12
+     ]
+    }
+   }
+  },
+  "grey hoodie": {
+   "stack": 1,
+   "value": 30,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.45,
+      0.45,
+      0.48
+     ]
+    }
+   }
+  },
+  "green top": {
+   "stack": 1,
+   "value": 15,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "outfit": [
+      0.2,
+      0.45,
+      0.3
+     ]
+    }
+   }
+  },
+  "dark jeans": {
+   "stack": 1,
+   "value": 30,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "pants": [
+      0.12,
+      0.14,
+      0.22
+     ]
+    }
+   }
+  },
+  "khaki pants": {
+   "stack": 1,
+   "value": 25,
+   "clothes": true,
+   "use": {
+    "wear": {
+     "pants": [
+      0.55,
+      0.5,
+      0.35
+     ]
+    }
+   }
+  },
+  "knife": {
+   "stack": 1,
+   "value": 30,
+   "use": {
+    "weapon": "knife"
+   }
+  },
+  "bat": {
+   "stack": 1,
+   "value": 25,
+   "use": {
+    "weapon": "bat"
+   }
+  },
+  "blaster": {
+   "stack": 1,
+   "value": 300,
+   "use": {
+    "weapon": "blaster"
+   }
+  },
+  "laser rifle": {
+   "stack": 1,
+   "value": 700,
+   "use": {
+    "weapon": "laser_rifle"
+   }
+  },
+  "rail gun": {
+   "stack": 1,
+   "value": 1500,
+   "use": {
+    "weapon": "rail_gun"
+   }
+  },
+  "fruit": {
+   "stack": 5,
+   "value": 2,
+   "use": {
+    "heal": 8
+   }
+  },
+  "bread": {
+   "stack": 5,
+   "value": 3,
+   "use": {
+    "heal": 12
+   }
   }
  }
 }
