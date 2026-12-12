@@ -390,6 +390,35 @@
      "face": 0
     }
    ]
+  },
+  {
+   "id": "craft_broker",
+   "name": "Craft broker",
+   "look": "female",
+   "tint": [
+    0.3,
+    0.35,
+    0.5
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "craft_broker",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 9,
+     "to": 18,
+     "layout": "in~midtown-exchange-3~ne",
+     "at": [
+      0,
+      -2.65
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {
