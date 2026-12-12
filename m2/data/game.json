@@ -87,6 +87,13 @@
   "knockout_hp": 0.25,
   "knockout_minutes": 60
  },
+ "travel": {
+  "about": "M17 stage 5 (decisions 151-153): the travel map. A shuttle flies between cities on this planet; only a spaceship leaves it. As in Alpha, Stella Beach has no spaceport: Stella Bay has it, and opens with the towns milestone. Until then the broker holds craft you buy. PLACEHOLDER layout and wording.",
+  "places": [
+   { "name": "Stella Beach", "here": true, "x": 0.32, "y": 0.62 },
+   { "name": "Stella Bay", "soon": true, "x": 0.7, "y": 0.34, "note": "the spaceport and shuttle port: coming soon" }
+  ]
+ },
  "bike": {
   "seat_pedal": [0.02, -0.17],
   "seat_motor": [0.03, -0.12],

@@ -166,6 +166,26 @@
    "loose": true,
    "cargo_slots": 10,
    "noSell": true
+  },
+  "used shuttle": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "shuttle"
+  },
+  "shuttle": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "shuttle"
+  },
+  "used spaceship": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "spaceship"
+  },
+  "spaceship": {
+   "noSlot": true,
+   "noSell": true,
+   "craft": "spaceship"
   }
  }
 }

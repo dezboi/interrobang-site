@@ -101,6 +101,18 @@
     9,
     18
    ]
+  },
+  "craft_broker": {
+   "name": "Craft Broker",
+   "size": [
+    14,
+    10
+   ],
+   "floor": "tiles",
+   "hours": [
+    9,
+    18
+   ]
   }
  },
  "mix": {
@@ -155,7 +167,8 @@
  "fixed": {
   "in~the-trough-1~nw": "bar",
   "in~the-concourse-1~ne": "showroom",
-  "in~marina-heights-1~ne": "car_showroom"
+  "in~marina-heights-1~ne": "car_showroom",
+  "in~midtown-exchange-3~ne": "craft_broker"
  },
  "streets": {
   "the-slips": "Slip",
