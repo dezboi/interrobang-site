@@ -1,0 +1,55 @@
+{
+ "about": "Tidewater Express (M11 stage 3, decisions 106-107). PLACEHOLDER NUMBERS until Mark confirms. depot: the depot's layout. pay: salary every every_days days at hour, plus each delivery's pay. delivery: pay = base + per_block x blocks from the depot (x rush_factor for a rush job, which has rush_minutes_per_block x blocks + rush_minutes_extra minutes; other jobs are due by the end of the day). review: after this many on-time deliveries, with at least this share on time, the review passes: the job board opens, the bike becomes yours, and Tidewater gives you the gift. clinic: time off after a knockout while employed (that time's share of pay is docked). trial/assigned/board: how far away jobs are, in blocks; how often a job is a rush job; how many jobs the board shows. door_pieces: what counts as a door to deliver to. skip_districts: no deliveries there.",
+ "depot": "courier-depot",
+ "pay": {
+  "salary": 45,
+  "every_days": 3,
+  "hour": 8
+ },
+ "delivery": {
+  "base": 8,
+  "per_block": 2,
+  "rush_factor": 1.5,
+  "rush_minutes_per_block": 12,
+  "rush_minutes_extra": 20
+ },
+ "review": {
+  "deliveries": 5,
+  "on_time": 0.8,
+  "gift": "heavy lock"
+ },
+ "clinic": {
+  "minutes": 480
+ },
+ "trial": {
+  "blocks": [
+   2,
+   3
+  ]
+ },
+ "assigned": {
+  "blocks": [
+   2,
+   5
+  ],
+  "rush_chance": 0.15
+ },
+ "board": {
+  "blocks": [
+   2,
+   10
+  ],
+  "rush_chance": 0.35,
+  "size": 3
+ },
+ "door_pieces": [
+  "wall_door",
+  "wall_shopfront",
+  "wall_glass"
+ ],
+ "skip_districts": [
+  "aethelgard",
+  "beach",
+  "under-span"
+ ]
+}

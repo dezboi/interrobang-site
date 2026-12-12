@@ -1,0 +1,209 @@
+{
+ "about": "Game-wide settings: camera and character size. splash: false skips the logo sequence and opens straight on the title menu (temporarily off, Mark's request 2026-12-10).",
+ "splash": false,
+ "camera": {
+  "pitch": -35.264,
+  "yaw": -45.0,
+  "ortho_size": 30.0,
+  "min": 8.0,
+  "max": 50.0,
+  "distance": 60.0
+ },
+ "character_height": 1.75,
+ "looks": {
+  "about": "New game looks (M7, decision 74; placeholder choices): two bodies, outfit colours for the top, and skin tones.",
+  "bodies": [
+   "male",
+   "female"
+  ],
+  "outfits": [
+   [
+    0.08,
+    0.08,
+    0.09
+   ],
+   [
+    0.45,
+    0.08,
+    0.12
+   ],
+   [
+    0.1,
+    0.22,
+    0.45
+   ],
+   [
+    0.12,
+    0.35,
+    0.22
+   ],
+   [
+    0.55,
+    0.4,
+    0.12
+   ],
+   [
+    0.75,
+    0.75,
+    0.78
+   ]
+  ],
+  "skins": [
+   [
+    0.96,
+    0.8,
+    0.66
+   ],
+   [
+    0.86,
+    0.64,
+    0.46
+   ],
+   [
+    0.62,
+    0.42,
+    0.28
+   ],
+   [
+    0.36,
+    0.24,
+    0.16
+   ]
+  ]
+ },
+ "start": {
+  "about": "New game: the clock starts at 08:00 on day 1 (minutes), with pocket change (placeholder amount, decision 15). Your background (backgrounds.json) adds skills, money, an item and flags on top.",
+  "clock": 480,
+  "money": 15,
+  "skills": {},
+  "items": []
+ },
+ "player": {
+  "about": "Player health (M3, decision 27): regenerates on its own up to regen_cap of max; beyond that needs rest, medicine or a clinic. Placeholder numbers.",
+  "hp": 100,
+  "regen_cap": 0.6,
+  "regen_per_sec": 1.5,
+  "healing_kit": 50,
+  "knockout_hp": 0.25,
+  "knockout_minutes": 60
+ },
+ "travel": {
+  "about": "M17 stage 5 (decisions 151-153): the travel map. A shuttle flies between cities on this planet; only a spaceship leaves it. As in Alpha, Stella Beach has no spaceport: Stella Bay has it, and opens with the towns milestone. Until then the broker holds craft you buy. PLACEHOLDER layout and wording.",
+  "places": [
+   { "name": "Stella Beach", "here": true, "x": 0.32, "y": 0.62 },
+   { "name": "Stella Bay", "soon": true, "x": 0.7, "y": 0.34, "note": "the spaceport and shuttle port: coming soon" }
+  ]
+ },
+ "bike": {
+  "seat_pedal": [0.02, -0.17],
+  "seat_motor": [0.03, -0.12],
+  "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
+  "speed_vs_run": 2,
+  "city_top_speed": 1.5,
+  "crash_damage": 15,
+  "seconds_to_full_speed": 2.5,
+  "crash_at_speed": 0.95,
+  "glance_keeps_speed": 0.6,
+  "theft_per_hour": 0.33,
+  "car_theft_per_hour": 0.08,
+  "car_break_in_per_hour": 0.15,
+  "rough_districts": ["the-slips", "under-span", "the-trough", "canal-street", "blue-collar"],
+  "locks": {
+   "basic lock": 0.5,
+   "heavy lock": 0.25
+  },
+  "rough_layouts": [
+   "sleep-pods-street"
+  ],
+  "kinds": {
+   "about": "M11 stage 7 (decision 117, Alpha decisions 257-262): speed is times the pedal bike's; lift: a hover bike floats this high, with no wheels; water: it can cross the canals.",
+   "pedal": {
+    "name": "pedal bike",
+    "speed": 1
+   },
+   "motor": {
+    "name": "motorized bike",
+    "speed": 1.5,
+    "seconds_to_full_speed": 1.5,
+    "colour": "#b03a2e",
+    "fuel": { "type": "fuel", "hours": 3, "fill": 15 }
+   },
+   "hover": {
+    "name": "hover bike",
+    "speed": 2,
+    "seconds_to_full_speed": 1.2,
+    "colour": "#6c7a89",
+    "lift": 0.35,
+    "water": true,
+    "fuel": { "type": "charge", "hours": 2, "fill": 12 }
+   },
+   "car": {
+    "name": "car",
+    "car": true,
+    "speed": 2.5,
+    "seconds_to_full_speed": 3,
+    "turn": 3.5,
+    "colour": "#2f5fb3",
+    "trunk": 6,
+    "fuel": { "type": "fuel", "hours": 5, "fill": 35 }
+   },
+   "hover_car": {
+    "name": "hover car",
+    "car": true,
+    "speed": 3,
+    "seconds_to_full_speed": 2.5,
+    "turn": 3.5,
+    "colour": "#a7adb5",
+    "lift": 0.3,
+    "water": true,
+    "trunk": 6,
+    "fuel": { "type": "charge", "hours": 4, "fill": 30 }
+   },
+   "truck": {
+    "name": "truck",
+    "car": true,
+    "truck": true,
+    "speed": 2,
+    "seconds_to_full_speed": 4,
+    "turn": 2.2,
+    "colour": "#d9a72b",
+    "trunk": 20,
+    "fuel": { "type": "fuel", "hours": 6, "fill": 80 }
+   }
+  },
+  "trailers": {
+   "about": "M17 stage 4 (decision 150): slots added to the vehicle's hold; small: a car can tow it (a truck too); big: carries big items; loose: carries loose loads like ore. length in metres. PLACEHOLDER numbers.",
+   "small trailer": { "slots": 4, "small": true, "length": 1.8 },
+   "box trailer": { "slots": 20, "length": 4 },
+   "flatbed": { "slots": 20, "big": true, "look": "flat", "length": 4 },
+   "ore hopper": { "slots": 20, "loose": true, "look": "hopper", "length": 4 }
+  },
+  "upgrades": {
+   "motorbike": "motor",
+   "used motorbike": "motor",
+   "hover bike": "hover",
+   "used hover bike": "hover",
+   "car": "car",
+   "used car": "car",
+   "hover car": "hover_car",
+   "used hover car": "hover_car",
+   "truck": "truck",
+   "used truck": "truck"
+  }
+ },
+ "fuel": {
+  "about": "M17 stage 2 (decision 147): motorized vehicles burn fuel, hover ones use charge (kinds' fuel: hours of full-speed riding on a full tank, fill: dollars for a full tank). STAND-IN numbers until Mark sets fuel range and cost (decision 154). Empty, a bike only crawls (empty_speed of normal), pushed. Stations (city.json fuel_stations) sell both; 'pricier' stations charge more. low: the warning level.",
+  "empty_speed": 0.3,
+  "low": 0.15,
+  "pricier": { "highpoint": 1.3 }
+ },
+ "bag": {
+  "bike_colours": [{ "name": "Red", "hex": "#b03a2e" }, { "name": "Blue", "hex": "#2f5fb3" }, { "name": "Black", "hex": "#24262b" }, { "name": "Silver", "hex": "#a7adb5" }, { "name": "Yellow", "hex": "#d9a72b" }, { "name": "Green", "hex": "#2e8b57" }],
+  "about": "The bag and shops (M6, decisions 60-62). Placeholder numbers: slots carried at the start; haggling needs this social skill level and makes prices this much better (0.1 = 10%) for that visit.",
+  "slots": 12,
+  "haggle": {
+   "skill": 1,
+   "better": 0.1
+  }
+ }
+}

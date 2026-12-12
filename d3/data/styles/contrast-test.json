@@ -1,0 +1,1045 @@
+{
+ "about": "TEST ONLY: the same corner dressed a second way, to show style sheets working. Not a design choice.",
+ "name": "Contrast test",
+ "materials": {
+  "road": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "tex": "asphalt",
+   "tile": 4.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": true
+  },
+  "paint": {
+   "color": [
+    0.95,
+    0.93,
+    0.85
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.7,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "walk": {
+   "color": [
+    0.85,
+    0.85,
+    0.9
+   ],
+   "tex": "paving",
+   "tile": 2.5,
+   "rough": 0.85,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": true
+  },
+  "curb": {
+   "color": [
+    0.75,
+    0.74,
+    0.72
+   ],
+   "tex": "plaster",
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "paving": {
+   "color": [
+    0.8,
+    0.8,
+    0.84
+   ],
+   "tex": "paving",
+   "tile": 2.0,
+   "rough": 0.85,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": true
+  },
+  "grass": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "tex": "grass",
+   "tile": 2.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "soil": {
+   "color": [
+    0.6,
+    0.6,
+    0.65
+   ],
+   "tex": "soil",
+   "tile": 3.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "table": {
+   "color": [
+    0.45,
+    0.5,
+    0.6
+   ],
+   "tex": "tabletop",
+   "tile": 6.0,
+   "rough": 0.6,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "brick": {
+   "color": [
+    0.62,
+    0.66,
+    0.72
+   ],
+   "tex": "plaster",
+   "tile": 3.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "plaster": {
+   "color": [
+    0.78,
+    0.86,
+    0.82
+   ],
+   "tex": "plaster",
+   "tile": 3.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "plaster_warm": {
+   "color": [
+    0.55,
+    0.62,
+    0.7
+   ],
+   "tex": "plaster",
+   "tile": 3.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "roof": {
+   "color": [
+    0.42,
+    0.44,
+    0.5
+   ],
+   "tex": "roof",
+   "tile": 2.0,
+   "rough": 0.85,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "trim": {
+   "color": [
+    0.92,
+    0.9,
+    0.86
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.7,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "door": {
+   "color": [
+    0.75,
+    0.6,
+    0.5
+   ],
+   "tex": "wood",
+   "tile": 1.5,
+   "rough": 0.7,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "window": {
+   "color": [
+    0.32,
+    0.45,
+    0.55
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.15,
+   "metal": 0.3,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "window_lit": {
+   "color": [
+    0.75,
+    0.9,
+    1.0
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.3,
+   "metal": 0.0,
+   "glow": [
+    0.3,
+    2.2
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "glass": {
+   "color": [
+    0.7,
+    0.88,
+    0.95
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.1,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 0.35,
+   "wet": false
+  },
+  "awning_a": {
+   "color": [
+    0.15,
+    0.55,
+    0.55
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "awning_w": {
+   "color": [
+    0.25,
+    0.28,
+    0.32
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "awning_b": {
+   "color": [
+    0.95,
+    0.75,
+    0.2
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sign_bg": {
+   "color": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.6,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sign_a": {
+   "color": [
+    0.3,
+    1.0,
+    0.45
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    1.0,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sign_b": {
+   "color": [
+    1.0,
+    0.55,
+    0.15
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    1.0,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "metal": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "tex": "metal",
+   "tile": 1.0,
+   "rough": 0.4,
+   "metal": 0.5,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "metal_dark": {
+   "color": [
+    0.3,
+    0.31,
+    0.33
+   ],
+   "tex": "metal",
+   "tile": 1.0,
+   "rough": 0.5,
+   "metal": 0.4,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "lamp": {
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.3,
+   "metal": 0.0,
+   "glow": [
+    0.0,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "wood": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "tex": "wood",
+   "tile": 1.0,
+   "rough": 0.75,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "crate": {
+   "color": [
+    1.05,
+    0.95,
+    0.8
+   ],
+   "tex": "wood",
+   "tile": 0.55,
+   "rough": 0.85,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "planter": {
+   "color": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "tex": "plaster",
+   "tile": 1.5,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "trunk": {
+   "color": [
+    0.55,
+    0.42,
+    0.32
+   ],
+   "tex": "wood",
+   "tile": 0.6,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "leaf": {
+   "color": [
+    0.55,
+    0.45,
+    0.25
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "vend": {
+   "color": [
+    0.85,
+    0.2,
+    0.22
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.4,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "car": {
+   "color": [
+    0.85,
+    0.8,
+    0.7
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.25,
+   "metal": 0.4,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "car_glass": {
+   "color": [
+    0.18,
+    0.22,
+    0.28
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.1,
+   "metal": 0.3,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "tire": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.9,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "hydrant": {
+   "color": [
+    0.9,
+    0.72,
+    0.15
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "trousers": {
+   "color": [
+    0.2,
+    0.22,
+    0.3
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "cloth_a": {
+   "color": [
+    0.92,
+    0.48,
+    0.2
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "cloth_b": {
+   "color": [
+    0.35,
+    0.55,
+    0.45
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "cloth_c": {
+   "color": [
+    0.62,
+    0.4,
+    0.7
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "skin": {
+   "color": [
+    0.82,
+    0.64,
+    0.52
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.6,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "hair": {
+   "color": [
+    0.15,
+    0.1,
+    0.08
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "pod": {
+   "color": [
+    0.86,
+    0.86,
+    0.82
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.4,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "pod_dark": {
+   "color": [
+    0.08,
+    0.08,
+    0.1
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.6,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "panel": {
+   "color": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.4,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "panel_light": {
+   "color": [
+    0.3,
+    1.0,
+    0.8
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.4,
+   "metal": 0,
+   "glow": [
+    0.8,
+    3.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sign_c": {
+   "color": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.8,
+   "metal": 0,
+   "glow": [
+    1.0,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "sand": {
+   "color": [
+    0.93,
+    0.86,
+    0.68
+   ],
+   "tex": null,
+   "tile": 6.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "water": {
+   "color": [
+    0.08,
+    0.25,
+    0.33
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.05,
+   "metal": 0.3,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "rock": {
+   "color": [
+    0.42,
+    0.4,
+    0.38
+   ],
+   "tex": "soil",
+   "tile": 3.0,
+   "rough": 1.0,
+   "metal": 0.0,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "black": {
+   "color": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.35,
+   "metal": 0.2,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "violet": {
+   "color": [
+    0.55,
+    0.2,
+    1.0
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.0,
+   "glow": [
+    1.2,
+    4.0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  }
+ },
+ "times": {
+  "day": {
+   "sun": {
+    "pitch": -28,
+    "yaw": 60,
+    "color": [
+     1.0,
+     0.72,
+     0.5
+    ],
+    "energy": 1.1,
+    "soft": 3.0
+   },
+   "ambient": {
+    "color": [
+     0.7,
+     0.75,
+     0.95
+    ],
+    "energy": 0.4
+   },
+   "bg": [
+    0.12,
+    0.13,
+    0.17
+   ],
+   "fog": {
+    "color": [
+     0,
+     0,
+     0
+    ],
+    "density": 0.0
+   },
+   "lamps": false,
+   "glow": 0.3
+  },
+  "night": {
+   "sun": {
+    "pitch": -60,
+    "yaw": 40,
+    "color": [
+     0.45,
+     0.55,
+     0.9
+    ],
+    "energy": 0.15,
+    "soft": 1.0
+   },
+   "ambient": {
+    "color": [
+     0.2,
+     0.4,
+     0.42
+    ],
+    "energy": 0.5
+   },
+   "bg": [
+    0.01,
+    0.04,
+    0.05
+   ],
+   "fog": {
+    "color": [
+     0.05,
+     0.16,
+     0.17
+    ],
+    "density": 0.02
+   },
+   "lamps": true,
+   "glow": 1.0
+  }
+ },
+ "tilt_shift": {
+  "band": 0.1,
+  "strength": 10.0,
+  "saturation": 0.95,
+  "vignette": 0.5
+ },
+ "wet_night": {
+  "roughness": 0.15,
+  "darken": 0.6
+ },
+ "bloom": {
+  "day": 0.15,
+  "night": 0.7
+ },
+ "ao": 0.8,
+ "lights": {
+  "street": {
+   "color": [
+    0.75,
+    0.9,
+    1.0
+   ],
+   "energy": 3.5
+  },
+  "sign_a": {
+   "color": [
+    0.3,
+    1.0,
+    0.45
+   ],
+   "energy": 2.5
+  },
+  "sign_b": {
+   "color": [
+    1.0,
+    0.55,
+    0.15
+   ],
+   "energy": 2.5
+  },
+  "shop": {
+   "color": [
+    0.7,
+    0.9,
+    1.0
+   ],
+   "energy": 2.5
+  },
+  "pendant": {
+   "color": [
+    1.0,
+    0.72,
+    0.4
+   ],
+   "energy": 2.0
+  },
+  "lantern": {
+   "color": [
+    1.0,
+    0.7,
+    0.35
+   ],
+   "energy": 2.0
+  },
+  "sign_c": {
+   "color": [
+    1.0,
+    0.2,
+    0.2
+   ],
+   "energy": 2.5
+  },
+  "violet": {
+   "color": [
+    0.6,
+    0.25,
+    1.0
+   ],
+   "energy": 2.5
+  }
+ }
+}
