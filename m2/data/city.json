@@ -3293,6 +3293,7 @@
    "h": 0.35
   }
  },
+ "fuel_stations": { "the-slips": "the-slips-5", "midtown-loop": "midtown-loop-5", "blue-collar": "blue-collar-5", "highpoint": "highpoint-3", "canal-street": "canal-street-3" },
  "notice_boards": {
   "the-slips": "the-slips-9",
   "the-trough": "the-trough-1",
