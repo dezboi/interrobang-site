@@ -579,6 +579,102 @@
    ],
    "talk": "staff_lobby",
    "reach": 2.4
+  },
+  "bookstore": {
+   "name": "Bookseller",
+   "look": "female",
+   "tint": [
+    0.45,
+    0.3,
+    0.25
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "staff_bookstore",
+   "reach": 2.4
+  },
+  "weapons": {
+   "name": "Weapons dealer",
+   "look": "male",
+   "tint": [
+    0.18,
+    0.2,
+    0.18
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "staff_weapons",
+   "reach": 2.4
+  },
+  "clothing": {
+   "name": "Clothier",
+   "look": "female",
+   "tint": [
+    0.6,
+    0.2,
+    0.35
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "staff_clothing",
+   "reach": 2.4
+  },
+  "market": {
+   "name": "Grocer",
+   "look": "male",
+   "tint": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "staff_market",
+   "reach": 2.4
+  },
+  "supplies": {
+   "name": "Supplies clerk",
+   "look": "male",
+   "tint": [
+    0.5,
+    0.4,
+    0.2
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "staff_supplies",
+   "reach": 2.4
+  },
+  "clinic": {
+   "name": "Nurse",
+   "look": "female",
+   "tint": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "staff_clinic",
+   "reach": 2.4
   }
  }
 }

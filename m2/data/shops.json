@@ -1,5 +1,5 @@
 {
- "about": "Shops (M6, decisions 61-63). TEST CONTENT. Each shop belongs to a person, whose conversation has a reply that opens it (do: {shop: id}). sells: items and this shop's own prices. buys: \"all\", a list of items, or [] for none. buy_rate: the share of the price it pays when you sell (decision 61).",
+ "about": "Shops (M6, decisions 61-63). TEST CONTENT. Each shop belongs to a person, whose conversation has a reply that opens it (do: {shop: id}). sells: items and this shop's own prices. buys: \"all\", a list of items, or [] for none. buy_rate: the share of the price it pays when you sell (decision 61). M13: one shop per new kind of place (bookstore, weapons, clothing, market, supplies, clinic); PLACEHOLDER stock and prices.",
  "shops": {
   "vendor": {
    "name": "Food stall",
@@ -236,6 +236,171 @@
     {
      "item": "spaceship",
      "price": 500000
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "bookstore": {
+   "name": "Bookstore",
+   "sells": [
+    {
+     "item": "combat manual",
+     "price": 60
+    },
+    {
+     "item": "people skills guide",
+     "price": 60
+    },
+    {
+     "item": "riding handbook",
+     "price": 50
+    },
+    {
+     "item": "local paper",
+     "price": 3
+    },
+    {
+     "item": "ore digest",
+     "price": 5
+    }
+   ],
+   "buys": [
+    "combat manual",
+    "people skills guide",
+    "riding handbook",
+    "local paper",
+    "ore digest"
+   ],
+   "buy_rate": 0.4
+  },
+  "weapons": {
+   "name": "Weapons shop",
+   "sells": [
+    {
+     "item": "knife",
+     "price": 30
+    },
+    {
+     "item": "bat",
+     "price": 25
+    },
+    {
+     "item": "blaster",
+     "price": 300
+    },
+    {
+     "item": "laser rifle",
+     "price": 700
+    },
+    {
+     "item": "rail gun",
+     "price": 1500
+    }
+   ],
+   "buys": [
+    "knife",
+    "bat",
+    "blaster",
+    "laser rifle",
+    "rail gun"
+   ],
+   "buy_rate": 0.4
+  },
+  "clothing": {
+   "name": "Clothing store",
+   "sells": [
+    {
+     "item": "black jacket",
+     "price": 60
+    },
+    {
+     "item": "red jacket",
+     "price": 55
+    },
+    {
+     "item": "grey hoodie",
+     "price": 30
+    },
+    {
+     "item": "green top",
+     "price": 15
+    },
+    {
+     "item": "dark jeans",
+     "price": 30
+    },
+    {
+     "item": "khaki pants",
+     "price": 25
+    }
+   ],
+   "buys": [
+    "black jacket",
+    "red jacket",
+    "grey hoodie",
+    "green top",
+    "dark jeans",
+    "khaki pants"
+   ],
+   "buy_rate": 0.4
+  },
+  "market": {
+   "name": "Food market",
+   "sells": [
+    {
+     "item": "fruit",
+     "price": 2
+    },
+    {
+     "item": "bread",
+     "price": 3
+    },
+    {
+     "item": "snack",
+     "price": 3
+    },
+    {
+     "item": "drink",
+     "price": 4
+    }
+   ],
+   "buys": [],
+   "buy_rate": 0.5
+  },
+  "supplies": {
+   "name": "Supplies",
+   "sells": [
+    {
+     "item": "basic lock",
+     "price": 20
+    },
+    {
+     "item": "heavy lock",
+     "price": 45
+    },
+    {
+     "item": "big bag",
+     "price": 30
+    },
+    {
+     "item": "healing kit",
+     "price": 15
+    }
+   ],
+   "buys": [
+    "basic lock",
+    "heavy lock",
+    "big bag"
+   ],
+   "buy_rate": 0.5
+  },
+  "clinic": {
+   "name": "Clinic",
+   "sells": [
+    {
+     "item": "healing kit",
+     "price": 12
     }
    ],
    "buys": [],
