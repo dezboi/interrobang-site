@@ -1,5 +1,5 @@
 {
- "about": "Tidewater Express (M11 stage 3, decisions 106-107). PLACEHOLDER NUMBERS until Mark confirms. depot: the depot's layout. pay: salary every every_days days at hour, plus each delivery's pay. delivery: pay = base + per_block x blocks from the depot (x rush_factor for a rush job, which has rush_minutes_per_block x blocks + rush_minutes_extra minutes; other jobs are due by the end of the day). review: after this many on-time deliveries, with at least this share on time, the review passes: the job board opens, the bike becomes yours, and Tidewater gives you the gift. clinic: time off after a knockout while employed (that time's share of pay is docked). trial/assigned/board: how far away jobs are, in blocks; how often a job is a rush job; how many jobs the board shows. door_pieces: what counts as a door to deliver to. skip_districts: no deliveries there.",
+ "about": "Tidewater Express (M11 stage 3, decisions 106-107). PLACEHOLDER NUMBERS until Mark confirms. depot: the depot's layout. pay: salary every every_days days at hour, plus each delivery's pay. delivery: pay = base + per_block x blocks from the depot (x rush_factor for a rush job, which has rush_minutes_per_block x blocks + rush_minutes_extra minutes; other jobs are due by the end of the day). review: after this many on-time deliveries, with at least this share on time, the review passes: the job board opens, the bike becomes yours, and Tidewater gives you the gift. clinic: time off after a knockout while employed (that time's share of pay is docked). trial/assigned/board: how far away jobs are, in blocks; how often a job is a rush job; how many jobs the board shows. tower: chance that a job (not the trial) goes up to a tower in the northern tower districts, whatever the job's usual range, picked from the nearest tower blocks to the depot; paid by distance like any job (issue #142). door_pieces: what counts as a door to deliver to. skip_districts: no deliveries there.",
  "depot": "courier-depot",
  "pay": {
   "salary": 45,
@@ -41,6 +41,10 @@
   ],
   "rush_chance": 0.35,
   "size": 3
+ },
+ "tower": {
+  "chance": 0.25,
+  "nearest": 12
  },
  "door_pieces": [
   "wall_door",
