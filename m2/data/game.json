@@ -100,6 +100,7 @@
   "about": "The bike (M4, decisions 37-43). Placeholder numbers. Theft: chance per game hour away from a bike parked outside a rack in a rough location, times the lock's factor.",
   "speed_vs_run": 2,
   "city_top_speed": 1.5,
+  "raised_top_speed": 3,
   "crash_damage": 15,
   "seconds_to_full_speed": 2.5,
   "crash_at_speed": 0.95,
@@ -219,5 +220,9 @@
    "skill": 1,
    "better": 0.1
   }
+ },
+ "traffic": {
+  "about": "M18 stage 2 (decision 192): everyday traffic. day / night = cars and vans per block (7 AM-8 PM busy, 10 PM-5 AM quiet, half between); raised = extra cars per raised-road block; speed and raised_speed in m/s; green and amber = traffic light seconds (game time). Placeholders 4 and 5.",
+  "day": 4, "night": 1, "raised": 2, "speed": 7, "raised_speed": 11, "green": 15, "amber": 3
  }
 }

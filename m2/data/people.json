@@ -962,6 +962,22 @@
    ],
    "talk": "staff_vegetarian",
    "reach": 2.4
+  },
+  "station": {
+   "name": "Ticket clerk",
+   "look": "male",
+   "tint": [
+    0.25,
+    0.35,
+    0.55
+   ],
+   "skin": [
+    0.55,
+    0.38,
+    0.26
+   ],
+   "talk": "staff_station",
+   "reach": 2.4
   }
  }
 }
