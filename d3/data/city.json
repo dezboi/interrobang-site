@@ -3215,6 +3215,7 @@
  "interiors": {
   "courier-depot": "sleep-pods-street",
   "under-span-cavern": "under-span-2",
+  "under-span-hovel": "under-span-2",
   "us-tunnel-slips": "under-span-2",
   "us-tunnel-warehouses": "under-span-2",
   "us-tunnel-canals": "under-span-2",
