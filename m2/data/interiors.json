@@ -282,6 +282,14 @@
     21
    ],
    "eat": true
+  },
+  "station": {
+   "name": "Concourse Station",
+   "size": [
+    18,
+    12
+   ],
+   "floor": "tiles"
   }
  },
  "mix": {
@@ -381,7 +389,8 @@
   "in~the-trough-1~nw": "bar",
   "in~the-concourse-1~ne": "showroom",
   "in~marina-heights-1~ne": "car_showroom",
-  "in~midtown-exchange-3~ne": "craft_broker"
+  "in~midtown-exchange-3~ne": "craft_broker",
+  "in~the-concourse-2~nw": "station"
  },
  "streets": {
   "the-slips": "Slip",
