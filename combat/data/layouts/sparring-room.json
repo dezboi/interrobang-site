@@ -1,0 +1,444 @@
+{
+"v": 1,
+"about": "Sparring Room (testing only, Mark's request 2026-12-10): one bare room with a robot to fight, opened with ?sparring. Not part of the city. The door leads out to the sleep pods street.",
+"name": "Sparring Room",
+"style": "slips-interior",
+"size": [
+14,
+12
+],
+"player": [
+-2,
+1.5
+],
+"pieces": [
+{
+"k": "concrete",
+"x": -6,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -6,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -6,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -6,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -6,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -6,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -4,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": -2,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 0,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 2,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 4,
+"z": 5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": -5,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": -3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": -1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": 1,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": 3,
+"r": 0
+},
+{
+"k": "concrete",
+"x": 6,
+"z": 5,
+"r": 0
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": -5,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": 6.9,
+"z": -5,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": -3,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": 6.9,
+"z": -3,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": -1,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": 6.9,
+"z": -1,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": 1,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": 3,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": 6.9,
+"z": 3,
+"r": 3
+},
+{
+"k": "wall_brick",
+"x": -6.9,
+"z": 5,
+"r": 1
+},
+{
+"k": "wall_brick",
+"x": 6.9,
+"z": 5,
+"r": 3
+},
+{
+"k": "wall_plaster",
+"x": -6,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": -4,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": -2,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 0,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 2,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 4,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_plaster",
+"x": 6,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_panel",
+"x": -2,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "wall_panel",
+"x": 2,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "pipes",
+"x": 0,
+"z": -5.9,
+"r": 0
+},
+{
+"k": "crate_stack",
+"x": -5.5,
+"z": -4.5,
+"r": 0
+},
+{
+"k": "crate",
+"x": 5.5,
+"z": -4.5,
+"r": 0
+},
+{
+"k": "shelf",
+"x": -6.5,
+"z": 2,
+"r": 1
+},
+{
+"k": "pendant_lamp",
+"x": -2,
+"z": -1,
+"r": 0
+},
+{
+"k": "pendant_lamp",
+"x": 2,
+"z": -1,
+"r": 0
+},
+{
+"k": "pendant_lamp",
+"x": 0,
+"z": 3,
+"r": 0
+},
+{
+"k": "wall_door",
+"x": 6.9,
+"z": 1,
+"r": 3,
+"link": {
+"to": "sleep-pods-street",
+"spawn": [
+9,
+-5
+]
+}
+}
+],
+"indoor": true
+}
