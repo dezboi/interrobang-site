@@ -401,6 +401,14 @@
     {
      "item": "healing kit",
      "price": 12
+    },
+    {
+     "item": "painkillers",
+     "price": 10
+    },
+    {
+     "item": "energy tablet",
+     "price": 15
     }
    ],
    "buys": [],
