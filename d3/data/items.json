@@ -1,5 +1,5 @@
 {
- "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items). M13: use.read (books): skill = a skill gains levels the first time you read it; text = what the page says. use.wear (clothes, cosmetic for now, armor later): the outfit or pants colour you wear; clothes aren't used up. use.weapon: buying it adds that weapon to the weapon menu (weapons.json). PLACEHOLDERS: the M13 items, their colours and values.",
+ "about": "Items (M6). TEST CONTENT. stack: how many share one bag slot. value: what a shop that doesn't sell it pays from (times its buy_rate). use: what Use does (heal: health back; slots: bag slots added, and the item is used up). noSlot: not carried in the bag (vehicles). noSell: shops won't buy it (mission items). M13: use.read (books): skill = a skill gains levels the first time you read it; text = what the page says. use.wear (clothes, cosmetic for now, armor later): the outfit or pants colour you wear; clothes aren't used up. use.weapon: buying it adds that weapon to the weapon menu (weapons.json). PLACEHOLDERS: the M13 items, their colours and values. M14: use.fx starts a timed effect (wellness.json): steady, buzz, stim; relief clears Hurt.",
  "items": {
   "healing kit": {
    "stack": 5,
@@ -503,7 +503,8 @@
    "stack": 3,
    "value": 3,
    "use": {
-    "heal": 12
+    "heal": 12,
+    "fx": "buzz"
    }
   },
   "sweet bun": {
@@ -587,14 +588,16 @@
    "stack": 3,
    "value": 18,
    "use": {
-    "heal": 54
+    "heal": 54,
+    "fx": "steady"
    }
   },
   "sashimi": {
    "stack": 3,
    "value": 16,
    "use": {
-    "heal": 48
+    "heal": 48,
+    "fx": "steady"
    }
   },
   "miso soup": {
@@ -608,14 +611,16 @@
    "stack": 3,
    "value": 30,
    "use": {
-    "heal": 60
+    "heal": 60,
+    "fx": "steady"
    }
   },
   "ribs": {
    "stack": 3,
    "value": 24,
    "use": {
-    "heal": 60
+    "heal": 60,
+    "fx": "steady"
    }
   },
   "side salad": {
@@ -629,14 +634,16 @@
    "stack": 3,
    "value": 20,
    "use": {
-    "heal": 60
+    "heal": 60,
+    "fx": "steady"
    }
   },
   "shrimp platter": {
    "stack": 3,
    "value": 22,
    "use": {
-    "heal": 60
+    "heal": 60,
+    "fx": "steady"
    }
   },
   "chowder": {
@@ -665,6 +672,20 @@
    "value": 6,
    "use": {
     "heal": 18
+   }
+  },
+  "painkillers": {
+   "stack": 3,
+   "value": 4,
+   "use": {
+    "fx": "relief"
+   }
+  },
+  "energy tablet": {
+   "stack": 3,
+   "value": 6,
+   "use": {
+    "fx": "stim"
    }
   }
  }

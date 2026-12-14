@@ -1,0 +1,14 @@
+{
+ "about": "Health and wellness (M14, decisions 200-203). PLACEHOLDER NUMBERS until Mark confirms. effects: timed effects on you, in game hours. speed multiplies how fast you move and attack, damage multiplies the damage you take, then starts another effect when this one runs out. Foods and medicines start an effect through their item's use.fx in items.json (steady, buzz, stim, relief clears Hurt). care: the clinic's levels of care. public: free, wait minutes, health back up to this share of full, then Hurt. private: price, minutes, full health. Tidewater's care keeps its own numbers in tidewater.json.",
+ "effects": {
+  "steady": { "label": "Steady", "hours": 3, "damage": 0.75, "text": "Steady: you take less damage for a while" },
+  "buzz": { "label": "Buzz", "hours": 1, "speed": 1.05, "text": "Buzz: a little faster for a while" },
+  "stim": { "label": "Wired", "hours": 3, "speed": 1.2, "then": "crash", "text": "Wired: much faster for a while, then a crash" },
+  "crash": { "label": "Crash", "hours": 1, "speed": 0.9, "text": "Crash: slower for a while" },
+  "hurt": { "label": "Hurt", "hours": 6, "speed": 0.85, "text": "Hurt: slower for a while" }
+ },
+ "care": {
+  "public": { "minutes": 480, "to": 0.7, "then": "hurt" },
+  "private": { "price": 30, "minutes": 60 }
+ }
+}
