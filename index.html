@@ -325,6 +325,54 @@
       .overclock { animation: none; }
     }
 
+    /* ---- SWELL: a bubble swelling behind the name, then popping ---- */
+    .swell {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #eef2ff;
+      padding: .45em .7em .45em 1em;
+      background: rgba(10,8,30,.65);
+      border-radius: 1.2em;
+      border: 1px solid rgba(190,170,255,.55);
+      text-shadow: 0 0 8px rgba(180,140,255,.85);
+      isolation: isolate;
+    }
+    .swell::before {
+      content: "";
+      position: absolute;
+      left: 78%; top: 50%;
+      width: 2.2em; height: 2.2em;
+      margin: -1.1em 0 0 -1.1em;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.7) 0 10%, rgba(160,230,255,.12) 35%, rgba(200,140,255,.25) 75%, rgba(255,150,220,.75) 100%);
+      transform: scale(0);
+      animation: swell-blow 3.4s infinite ease-out;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .swell:hover, .swell:focus-visible {
+      outline: none;
+      color: #fff;
+      background: rgba(30,20,60,.85);
+    }
+    .swell:hover::before, .swell:focus-visible::before { animation-duration: 1.2s; }
+    @keyframes swell-blow {
+      0% { transform: scale(0); opacity: 1; }
+      80% { transform: scale(1); opacity: 1; }
+      84% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .swell::before { animation: none; display: none; }
+    }
+
     /* ---- LOWPASS: a ridge of particles drifting past under the name ---- */
     .lowpass {
       position: relative;
@@ -452,6 +500,7 @@
       <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
       <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
       <a class="overclock" href="overclock/" aria-label="Play OVERCLOCK, an arcade game">‽ OVERCLOCK</a>
+      <a class="swell" href="swell/" aria-label="Play SWELL, an arcade game">‽ SWELL</a>
       <a class="lowpass" href="lowpass/" aria-label="Fly LOWPASS, a particle-mountain flight">‽ LOWPASS</a>
     </nav>
     <div class="title">
