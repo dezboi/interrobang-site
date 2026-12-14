@@ -440,8 +440,8 @@ function clearance(x, z) {
   for (const b of bubbles) d = Math.min(d, Math.hypot(b.x - x, b.z - z) - b.r);
   return d;
 }
-// nudge a circle out of everything it overlaps
-function pushOut(c, r) {
+// nudge a circle out of everything it overlaps (leaving out `skip`; `extra` are more circles in the way)
+function pushOut(c, r, skip = null, extra = null) {
   for (let it = 0; it < 10; it++) {
     let moved = false;
     for (const w of walls) {
@@ -453,7 +453,8 @@ function pushOut(c, r) {
         moved = true;
       } else if (d < r) { c.x += dx / d * (r - d); c.z += dz / d * (r - d); moved = true; }
     }
-    for (const b of bubbles) {
+    for (const list of extra ? [bubbles, extra] : [bubbles]) for (const b of list) {
+      if (b === skip) continue;
       const dx = c.x - b.x, dz = c.z - b.z, d = Math.hypot(dx, dz) || 1e-6;
       if (d < r + b.r) { c.x += dx / d * (r + b.r - d); c.z += dz / d * (r + b.r - d); moved = true; }
     }
@@ -462,6 +463,41 @@ function pushOut(c, r) {
     if (!moved) break;
   }
 }
+// Set bubbles float up the screen (towards -z), speeding up gently. Anything in the way
+// stops them: walls, the top edge, other bubbles, the one being blown and the spike balls.
+// A round obstacle or a wall's corner tips them aside, so they slide round it and carry on.
+const RISE_ACC = 2.2, RISE_MAX = 2.2;
+let trapT = 0;
+function floatBubbles(dt) {
+  if (!bubbles.length) return;
+  const extra = balls.filter(b => !b.fizz).map(b => ({ x: b.x, z: b.z, r: BALL_R }));
+  if (held) extra.push(held);
+  let moving = false;
+  // the highest first, so the ones below stack up under them
+  for (const b of [...bubbles].sort((a, c) => a.z - c.z)) {
+    b.rise = Math.min(RISE_MAX, (b.rise || 0) + RISE_ACC * dt);
+    const c = { x: b.x + b.drift * b.rise * dt, z: b.z - b.rise * dt };   // a slight lean, so one perched on another slips off
+    pushOut(c, b.r, b, extra);
+    // never pushed further than it meant to go (a spike ball can't shove it about)
+    const mx = c.x - b.x, mz = c.z - b.z, m = Math.hypot(mx, mz), lim = b.rise * dt;
+    if (m > lim && m > 0) { c.x = b.x + mx / m * lim; c.z = b.z + mz / m * lim; }
+    if (clearanceFor(c.x, c.z, b, extra) < b.r - 0.02) { b.rise = 0; continue; }
+    // blocked: it slows to what it actually managed
+    const went = Math.hypot(c.x - b.x, c.z - b.z);
+    b.rise = Math.min(b.rise, went / Math.max(dt, 1e-4) + 0.4);
+    if (went > 0.002) { moving = true; b.x = c.x; b.z = c.z; placeBubble(b); }
+  }
+  // as bubbles drift, look again for boxed-in spike balls now and then
+  trapT -= dt;
+  if (moving && trapT <= 0) { trapT = 0.3; checkTrapped(); }
+}
+function clearanceFor(x, z, skip, extra) {
+  let d = Math.min(x + FW / 2, FW / 2 - x, z + FH / 2, FH / 2 - z);
+  for (const w of walls) d = Math.min(d, rectSD(w, x, z));
+  for (const list of [bubbles, extra]) for (const b of list) if (b !== skip) d = Math.min(d, Math.hypot(b.x - x, b.z - z) - b.r);
+  return d;
+}
+
 // where a bubble of radius r goes for a finger at (fx, fz), and whether it fits there
 function fitAt(fx, fz, r) {
   const c = { x: fx, z: fz };
@@ -714,7 +750,7 @@ function release() {
   const b = held; held = null;
   stopBlow();
   b.mesh.material.uniforms.uHeld.value = 0;
-  b.flash = 1; b.jig = 0.06;
+  b.flash = 1; b.jig = 0.06; b.rise = 0; b.drift = rand(-0.12, 0.12);
   bubbles.push(b);
   const pts = Math.round(Math.PI * b.r * b.r * PTS);
   G.score += pts; G.levelPts += pts;
@@ -975,6 +1011,7 @@ function update(dt) {
     setBlow(held.r);
   }
   moveBalls(dt);
+  floatBubbles(dt);
 
   // the balls roll, squash on a bounce, and fizzle away when boxed in
   for (const b of [...balls]) {

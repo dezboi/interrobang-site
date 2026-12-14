@@ -18,6 +18,7 @@ Built with [three.js](https://threejs.org) (r171, MIT licence, in `lib/`) and We
 - **Walls don't stop it:** a bubble that reaches a wall, the edge of the field or a set bubble keeps swelling and slides away from it. It only stops growing when it's wedged in and can't swell any more while staying under your finger, or when it's as big as a bubble can get.
 - **Moving it:** drag and the bubble follows your finger, even into a wall or a corner. If there's less room there it shrinks to fit, and swells again once there's room.
 - **Setting it:** let go and the bubble sets. Spike balls bounce off set bubbles (they wobble when hit).
+- **Floating up:** a set bubble floats up the screen, gently gathering speed, until something stops it: a wall, the top edge, another bubble, the bubble you're blowing, or a spike ball in its way (it waits for the ball to move off). A rounded obstacle or a wall's corner tips it aside, so it slides round and carries on up; bubbles pile up under each other near the top. As they drift, they can box spike balls in.
 - **You can't start one** on a wall, inside a set bubble or right on top of a spike ball (a low buzz says so).
 
 ## Spike balls
