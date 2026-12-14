@@ -30,39 +30,86 @@ const KEEP = 0.85;                   // a bubble always stays under the finger: 
 const PER_LEVEL = 10;                // bubbles each level
 const FIZZLE_AREA = 2.4;             // a spike ball whose room to roam (for its centre) is smaller than this fizzles
 const PTS = 10;                      // points per unit of bubble area
+const WALL_GAP = 2.6;                // the least room between one wall and the next: wide enough for a bubble of a fair size to float through
 const BONUS = 100;                   // points for each bubble left over when a level is cleared
 
-// rectangles on the floor: { x0, x1, z0, z1 }
+// rectangles on the floor: { x0, x1, z0, z1 }. A wall may be turned about its centre by an
+// angle a (radians): x0..z1 are then its size before turning. prepWall works out its centre,
+// half-sizes and the sine and cosine of its turn once, ready for the maths below.
 const rectGap = (a, b) => Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.z0 - b.z1, b.z0 - a.z1));
-function rectSD(r, x, z) {          // signed distance: negative inside
-  const dx = Math.max(r.x0 - x, x - r.x1), dz = Math.max(r.z0 - z, z - r.z1);
-  if (dx <= 0 && dz <= 0) return Math.max(dx, dz);
-  return Math.hypot(Math.max(dx, 0), Math.max(dz, 0));
+function prepWall(w) {
+  w.a = w.a || 0;
+  w.cx = (w.x0 + w.x1) / 2; w.cz = (w.z0 + w.z1) / 2; w.hw = (w.x1 - w.x0) / 2; w.hh = (w.z1 - w.z0) / 2;
+  w.c = Math.cos(w.a); w.s = Math.sin(w.a);
+  w.ex = w.hw * Math.abs(w.c) + w.hh * Math.abs(w.s);      // how far it reaches left and right
+  return w;
 }
-const tpRect = r => ({ x0: r.z0, x1: r.z1, z0: r.x0, z1: r.x1 });
+function rectSD(r, x, z) {          // signed distance to a prepared wall: negative inside
+  const dx = x - r.cx, dz = z - r.cz;
+  const ex = Math.abs(dx * r.c + dz * r.s) - r.hw, ez = Math.abs(-dx * r.s + dz * r.c) - r.hh;
+  if (ex <= 0 && ez <= 0) return Math.max(ex, ez);
+  return Math.hypot(Math.max(ex, 0), Math.max(ez, 0));
+}
+// Does a circle touch a prepared wall? If so: which way to push it out (nx, nz) and how far (pen).
+const ct = { nx: 0, nz: 0, pen: 0 };
+function wallContact(w, x, z, rad) {
+  const dx = x - w.cx, dz = z - w.cz;
+  const lx = dx * w.c + dz * w.s, lz = -dx * w.s + dz * w.c;
+  const ox = lx - clamp(lx, -w.hw, w.hw), oz = lz - clamp(lz, -w.hh, w.hh), d = Math.hypot(ox, oz);
+  let nlx, nlz, pen;
+  if (d > 0) {
+    if (d >= rad) return null;
+    nlx = ox / d; nlz = oz / d; pen = rad - d;
+  } else {         // centre inside the wall: out by the nearest side
+    const e = [w.hw + lx, w.hw - lx, w.hh + lz, w.hh - lz];
+    let k = 0; for (let i = 1; i < 4; i++) if (e[i] < e[k]) k = i;
+    nlx = [-1, 1, 0, 0][k]; nlz = [0, 0, -1, 1][k]; pen = e[k] + rad;
+  }
+  ct.nx = nlx * w.c - nlz * w.s; ct.nz = nlx * w.s + nlz * w.c; ct.pen = pen;
+  return ct;
+}
+// the same wall with the x and z axes swapped (the screen turned): its centre and half-sizes swap, and its tilt reverses
+const tpRect = r => {
+  const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, hw = (r.x1 - r.x0) / 2, hh = (r.z1 - r.z0) / 2;
+  return { x0: cz - hh, x1: cz + hh, z0: cx - hw, z1: cx + hw, a: -(r.a || 0) };
+};
 
 // ---------------------------------------------------------------- levels
-// Obstacle walls: bars and blocks, kept well apart so a spike ball can always get
-// between them. Then the spike balls, spread out and clear of the walls.
-function genLevel(n) {
-  const hw = SHORT / 2, hh = LONG / 2;
+// Obstacle walls: bars and blocks, kept well apart so a spike ball (and a bubble of fair size) can always get
+// between them. The bars that run across the field are set at a slant, so a bubble
+// floating up under one slides off its end instead of sticking. Then the spike balls,
+// spread out and clear of the walls. A level is made for the way the screen is turned.
+function genLevel(n, sideways = land) {
+  const W = sideways ? LONG : SHORT, H = sideways ? SHORT : LONG, hw = W / 2, hh = H / 2;
   for (let attempt = 0; attempt < 300; attempt++) {
-    const walls = [], want = Math.min(1 + n, 7);
+    const walls = [], boxes = [], want = Math.min(1 + n, 7);
     for (let guard = 0; guard < 400 && walls.length < want; guard++) {
-      let w, h;
+      let w, h, a = 0;
       const k = Math.random();
       if (k < 0.25) { w = h = rand(1.0, 1.8); }
-      else if (k < 0.62) { w = rand(2, 4.5); h = 0.5; }
+      else if (k < 0.62) { w = rand(2, 4.5); h = 0.5; a = (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 0.6); }   // a slanted bar
       else { w = 0.5; h = rand(2, 5); }
-      let x0 = rand(-hw, hw - w), z0 = rand(-hh, hh - h);
-      if (x0 < -hw + 1.4) x0 = -hw;
-      if (x0 + w > hw - 1.4) x0 = hw - w;
-      if (z0 < -hh + 1.4) z0 = -hh;
-      if (z0 + h > hh - 1.4) z0 = hh - h;
-      const r = { x0, x1: x0 + w, z0, z1: z0 + h };
-      if (r.x1 - r.x0 > SHORT - 1.6) continue;        // never wall the field in two
-      if (walls.some(o => rectGap(o, r) < 1.4)) continue;
-      walls.push(r);
+      // how far the wall reaches once slanted
+      const ex = (w / 2) * Math.abs(Math.cos(a)) + (h / 2) * Math.abs(Math.sin(a));
+      const ez = (w / 2) * Math.abs(Math.sin(a)) + (h / 2) * Math.abs(Math.cos(a));
+      let cx, cz;
+      if (a) {                 // slanted: always clear of the edges
+        const mx = hw - 1.4 - ex, mz = hh - 1.4 - ez;
+        if (mx <= 0 || mz <= 0) continue;
+        cx = rand(-mx, mx); cz = rand(-mz, mz);
+      } else {                 // square on: may sit flush against an edge
+        let x0 = rand(-hw, hw - w), z0 = rand(-hh, hh - h);
+        if (x0 < -hw + 1.4) x0 = -hw;
+        if (x0 + w > hw - 1.4) x0 = hw - w;
+        if (z0 < -hh + 1.4) z0 = -hh;
+        if (z0 + h > hh - 1.4) z0 = hh - h;
+        cx = x0 + w / 2; cz = z0 + h / 2;
+      }
+      const box = { x0: cx - ex, x1: cx + ex, z0: cz - ez, z1: cz + ez };
+      if (2 * ex > W - 1.6 || 2 * ez > H - 1.6) continue;        // never wall the field in two
+      if (boxes.some(o => rectGap(o, box) < WALL_GAP)) continue;
+      boxes.push(box);
+      walls.push(prepWall({ x0: cx - w / 2, x1: cx + w / 2, z0: cz - h / 2, z1: cz + h / 2, a }));
     }
     if (walls.length < want) continue;
     const nb = Math.min(1 + n, 8), speed = Math.min(3 + 0.3 * (n - 1), 5.6);
@@ -279,9 +326,10 @@ function block(r, h, mat) {
   s.moveTo(b, b); s.lineTo(w - b, b); s.lineTo(w - b, d - b); s.lineTo(b, d - b); s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 1 });
   // shape (x, y) becomes floor (x, z); the extrusion becomes height
-  geo.rotateX(Math.PI / 2); geo.translate(0, h - b, 0);
+  geo.rotateX(Math.PI / 2); geo.translate(-w / 2, h - b, -d / 2);
   const m = new THREE.Mesh(geo, mat);
-  m.position.set(r.x0, 0, r.z0);
+  m.position.set((r.x0 + r.x1) / 2, 0, (r.z0 + r.z1) / 2);
+  m.rotation.y = -(r.a || 0);      // a wall turned by a in the floor plane
   return m;
 }
 const fieldGroup = new THREE.Group(); scene.add(fieldGroup);
@@ -299,12 +347,12 @@ function buildField() {
     fieldGroup.add(block(w, WALL_H, wallMat));
     // a glowing strip along the top
     const s = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(0.05, w.x1 - w.x0 - 0.26), Math.max(0.05, w.z1 - w.z0 - 0.26)).rotateX(-Math.PI / 2), stripMat);
-    s.position.set((w.x0 + w.x1) / 2, WALL_H + 0.005, (w.z0 + w.z1) / 2);
+    s.position.set(w.cx, WALL_H + 0.005, w.cz); s.rotation.y = -w.a;
     fieldGroup.add(s);
     // a soft shadow on the floor beside it
     const sh = new THREE.Mesh(flatGeo, blobMat);
     sh.scale.set(w.x1 - w.x0 + 0.9, 1, w.z1 - w.z0 + 0.9);
-    sh.position.set((w.x0 + w.x1) / 2 + SHX * 0.35, 0.012, (w.z0 + w.z1) / 2 + SHZ * 0.35);
+    sh.position.set(w.cx + SHX * 0.35, 0.012, w.cz + SHZ * 0.35); sh.rotation.y = -w.a;
     sh.renderOrder = 1;
     fieldGroup.add(sh);
   }
@@ -413,7 +461,7 @@ function makeBubble(x, z, r) {
   const mesh = new THREE.Mesh(bubbleGeo, mat);
   mesh.renderOrder = 2;
   scene.add(mesh);
-  const b = { x, z, r, mesh, shadow: flat(ringMat, 1), caustic: flat(causticMat, 1), jig: 0, flash: 0, age: 0 };
+  const b = { x, z, r, vx: 0, vz: 0, vr: 0, drift: Math.random() < 0.5 ? -1 : 1, mesh, shadow: flat(ringMat, 1), caustic: flat(causticMat, 1), jig: 0, flash: 0, age: 0 };
   placeBubble(b);
   return b;
 }
@@ -433,93 +481,157 @@ function removeBubble(b) {
 
 // ---------------------------------------------------------------- room to move
 let walls = [];
-// how far a point is from the nearest edge, wall or set bubble (negative inside one)
-function clearance(x, z) {
+// how far a point is from the nearest edge or wall (negative inside one)
+function wallClearance(x, z) {
   let d = Math.min(x + FW / 2, FW / 2 - x, z + FH / 2, FH / 2 - z);
   for (const w of walls) d = Math.min(d, rectSD(w, x, z));
+  return d;
+}
+// the same, counting the set bubbles too
+function clearance(x, z) {
+  let d = wallClearance(x, z);
   for (const b of bubbles) d = Math.min(d, Math.hypot(b.x - x, b.z - z) - b.r);
   return d;
 }
-// nudge a circle out of everything it overlaps (leaving out `skip`; `extra` are more circles in the way)
-function pushOut(c, r, skip = null, extra = null) {
+// nudge a circle out of the walls and the edges (set bubbles don't count: they get pushed aside instead)
+function pushOut(c, r) {
   for (let it = 0; it < 10; it++) {
     let moved = false;
     for (const w of walls) {
-      const qx = clamp(c.x, w.x0, w.x1), qz = clamp(c.z, w.z0, w.z1);
-      let dx = c.x - qx, dz = c.z - qz, d = Math.hypot(dx, dz);
-      if (d === 0) {           // centre inside the wall: out the nearest side
-        const ex = [c.x - w.x0, w.x1 - c.x, c.z - w.z0, w.z1 - c.z], k = ex.indexOf(Math.min(...ex));
-        if (k === 0) c.x = w.x0 - r; else if (k === 1) c.x = w.x1 + r; else if (k === 2) c.z = w.z0 - r; else c.z = w.z1 + r;
-        moved = true;
-      } else if (d < r) { c.x += dx / d * (r - d); c.z += dz / d * (r - d); moved = true; }
-    }
-    for (const list of extra ? [bubbles, extra] : [bubbles]) for (const b of list) {
-      if (b === skip) continue;
-      const dx = c.x - b.x, dz = c.z - b.z, d = Math.hypot(dx, dz) || 1e-6;
-      if (d < r + b.r) { c.x += dx / d * (r + b.r - d); c.z += dz / d * (r + b.r - d); moved = true; }
+      const t = wallContact(w, c.x, c.z, r);
+      if (t) { c.x += t.nx * t.pen; c.z += t.nz * t.pen; moved = true; }
     }
     const nx = FW / 2 > r ? clamp(c.x, -FW / 2 + r, FW / 2 - r) : 0, nz = FH / 2 > r ? clamp(c.z, -FH / 2 + r, FH / 2 - r) : 0;
     if (nx !== c.x || nz !== c.z) { c.x = nx; c.z = nz; moved = true; }
     if (!moved) break;
   }
 }
-// Set bubbles float up the screen (towards -z), speeding up gently. Anything in the way
-// stops them: walls, the top edge, other bubbles, the one being blown and the spike balls.
-// A round obstacle or a wall's corner tips them aside, so they slide round it and carry on.
-const RISE_ACC = 2.2, RISE_MAX = 2.2;
-let trapT = 0;
-function floatBubbles(dt) {
-  if (!bubbles.length) return;
-  const extra = balls.filter(b => !b.fizz).map(b => ({ x: b.x, z: b.z, r: BALL_R }));
-  if (held) extra.push(held);
-  let moving = false;
-  // the highest first, so the ones below stack up under them
-  for (const b of [...bubbles].sort((a, c) => a.z - c.z)) {
-    b.rise = Math.min(RISE_MAX, (b.rise || 0) + RISE_ACC * dt);
-    const c = { x: b.x + b.drift * b.rise * dt, z: b.z - b.rise * dt };   // a slight lean, so one perched on another slips off
-    pushOut(c, b.r, b, extra);
-    // never pushed further than it meant to go (a spike ball can't shove it about)
-    const mx = c.x - b.x, mz = c.z - b.z, m = Math.hypot(mx, mz), lim = b.rise * dt;
-    if (m > lim && m > 0) { c.x = b.x + mx / m * lim; c.z = b.z + mz / m * lim; }
-    if (clearanceFor(c.x, c.z, b, extra) < b.r - 0.02) { b.rise = 0; continue; }
-    // blocked: it slows to what it actually managed
-    const went = Math.hypot(c.x - b.x, c.z - b.z);
-    b.rise = Math.min(b.rise, went / Math.max(dt, 1e-4) + 0.4);
-    if (went > 0.002) { moving = true; b.x = c.x; b.z = c.z; placeBubble(b); }
-  }
-  // as bubbles drift, look again for boxed-in spike balls now and then
-  trapT -= dt;
-  if (moving && trapT <= 0) { trapT = 0.3; checkTrapped(); }
-}
-function clearanceFor(x, z, skip, extra) {
-  let d = Math.min(x + FW / 2, FW / 2 - x, z + FH / 2, FH / 2 - z);
-  for (const w of walls) d = Math.min(d, rectSD(w, x, z));
-  for (const list of [bubbles, extra]) for (const b of list) if (b !== skip) d = Math.min(d, Math.hypot(b.x - x, b.z - z) - b.r);
-  return d;
-}
-
 // where a bubble of radius r goes for a finger at (fx, fz), and whether it fits there
 function fitAt(fx, fz, r) {
   const c = { x: fx, z: fz };
   pushOut(c, r);
-  c.ok = Math.hypot(c.x - fx, c.z - fz) <= r * KEEP + 1e-3 && clearance(c.x, c.z) >= r - 0.01;
+  c.ok = Math.hypot(c.x - fx, c.z - fz) <= r * KEEP + 1e-3 && wallClearance(c.x, c.z) >= r - 0.01;
   return c;
 }
 
 // The bubble swells towards the walls and slides away from them as it grows, as long
 // as it stays under the finger. Squeezed (into a corner, or dragged against a wall),
 // it shrinks to whatever fits. If it can't go where the finger is at all, it stays put.
-function solveHeld(dt) {
+// (Set bubbles are no obstacle here: the bubble being blown pushes them out of its way.)
+function solveHeldPos(dt) {
   const h = held, want = Math.min(R_MAX, h.r + GROW * dt);
   let c = fitAt(finger.x, finger.z, want);
   if (c.ok) { h.x = c.x; h.z = c.z; h.r = want; return; }
   let lo = R_MIN, hi = want, best = fitAt(finger.x, finger.z, lo);
-  if (!best.ok) { h.r = clamp(clearance(h.x, h.z), R_MIN, h.r); return; }
+  if (!best.ok) { h.r = clamp(wallClearance(h.x, h.z), R_MIN, h.r); return; }
   for (let i = 0; i < 12; i++) {
     const mid = (lo + hi) / 2, m = fitAt(finger.x, finger.z, mid);
     if (m.ok) { lo = mid; best = m; } else hi = mid;
   }
   h.x = best.x; h.z = best.z; h.r = lo;
+}
+// and note how fast it is moving and swelling, so that it can shove the bubbles it meets
+function solveHeld(dt) {
+  const x = held.x, z = held.z, r = held.r;
+  solveHeldPos(dt);
+  const k = 1 / Math.max(dt, 1e-3);
+  held.vx = clamp((held.x - x) * k, -6, 6); held.vz = clamp((held.z - z) * k, -6, 6); held.vr = (held.r - r) * k;
+}
+
+// ---------------------------------------------------------------- set bubbles move
+// A set bubble is a light thing with a velocity of its own. It floats up the screen (towards -z),
+// easing up to speed, and it is shoved about: by the bubble being blown as that swells or is
+// dragged into it, by spike balls that hit it, and by other bubbles. It stops at the walls and the
+// edges. The slanted walls turn its upward push into a slide, so it goes round them. A bubble that
+// finds a flat wall or an end square on above it leans to one side, so it slips off.
+const RISE_MAX = 2.2, RISE_EASE = 1.1, SIDE_DRAG = 1.0, V_MAX = 8, BOUNCY = 0.35;
+const LEAN = 3.0;              // how hard a bubble under a flat wall leans sideways (each frame this is applied 9 times in small steps)
+const BALL_M = 0.6;            // how heavy a spike ball is (a bubble weighs 0.35 and its area)
+let trapT = 0;
+function bubbleHit(b, strength) { b.jig = Math.max(b.jig, Math.min(0.09, 0.03 + strength * 0.012)); }
+// a spike ball b against a set bubble o: the ball is pushed clear, and they swap momentum
+function ballBubble(b, o) {
+  const R = BALL_R, dx = b.x - o.x, dz = b.z - o.z, d = Math.hypot(dx, dz) || 1e-6;
+  if (d >= o.r + R) return false;
+  const nx = dx / d, nz = dz / d, pen = o.r + R - d;
+  b.x += nx * pen; b.z += nz * pen;
+  const u1 = b.vx * nx + b.vz * nz, u2 = o.vx * nx + o.vz * nz;
+  if (u1 - u2 < 0) {
+    const m1 = BALL_M, m2 = 0.35 + o.r * o.r, t = m1 + m2;
+    const v1 = (u1 * (m1 - m2) + 2 * m2 * u2) / t, v2 = (u2 * (m2 - m1) + 2 * m1 * u1) / t;
+    b.vx += (v1 - u1) * nx; b.vz += (v1 - u1) * nz;
+    o.vx += (v2 - u2) * nx; o.vz += (v2 - u2) * nz;
+    b.squash = 1; bubbleHit(o, u2 - u1); sfx.boing();
+  }
+  return true;
+}
+// keep one bubble inside the edges and out of the walls
+function bubbleVsStatic(b, dt) {
+  const hw = FW / 2 - b.r, hh = FH / 2 - b.r;
+  if (b.x < -hw) { b.x = -hw; if (b.vx < 0) b.vx *= -BOUNCY; }
+  if (b.x > hw) { b.x = hw; if (b.vx > 0) b.vx *= -BOUNCY; }
+  if (b.z < -hh) { b.z = -hh; if (b.vz < 0) b.vz *= -BOUNCY; }
+  if (b.z > hh) { b.z = hh; if (b.vz > 0) b.vz *= -BOUNCY; }
+  for (const w of walls) {
+    const t = wallContact(w, b.x, b.z, b.r);
+    if (!t) continue;
+    b.x += t.nx * t.pen; b.z += t.nz * t.pen;
+    const vn = b.vx * t.nx + b.vz * t.nz;
+    if (vn < 0) { b.vx -= (1 + BOUNCY) * vn * t.nx; b.vz -= (1 + BOUNCY) * vn * t.nz; if (vn < -1.2) bubbleHit(b, -vn); }
+    // pressed square against the underside of a (nearly) flat wall: lean towards the side with more room, so it slips off
+    // (a slanted wall needs no help: the bubble just slides along it)
+    if (t.nz > 0.97) {
+      const room = (FW / 2 - (w.cx + w.ex)) - (w.cx - w.ex + FW / 2) + 0.6 * (b.x - w.cx);
+      b.vx += (Math.abs(room) > 0.05 ? Math.sign(room) : b.drift) * LEAN * dt;
+    }
+  }
+}
+// one round of sorting out overlaps: bubbles with each other, with the bubble being blown, with the spike balls
+function relaxBubbles(dt) {
+  for (let i = 0; i < bubbles.length; i++) for (let j = i + 1; j < bubbles.length; j++) {
+    const a = bubbles[i], b = bubbles[j];
+    const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1e-6, min = a.r + b.r;
+    if (d >= min) continue;
+    const nx = dx / d, nz = dz / d, pen = min - d, ma = a.r * a.r, mb = b.r * b.r, tot = ma + mb;
+    a.x -= nx * pen * mb / tot; a.z -= nz * pen * mb / tot; b.x += nx * pen * ma / tot; b.z += nz * pen * ma / tot;
+    const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
+    if (rv < 0) {
+      const k = -(1 + BOUNCY) * rv / (1 / ma + 1 / mb);
+      a.vx -= k / ma * nx; a.vz -= k / ma * nz; b.vx += k / mb * nx; b.vz += k / mb * nz;
+      if (rv < -0.8) { bubbleHit(a, -rv); bubbleHit(b, -rv); sfx.boing(); }
+    }
+  }
+  if (held) for (const b of bubbles) {
+    // the bubble being blown can't be shoved itself: whatever it touches gets pushed out of its way,
+    // at least as fast as its skin is moving
+    const dx = b.x - held.x, dz = b.z - held.z, d = Math.hypot(dx, dz), min = held.r + b.r;
+    if (d >= min) continue;
+    const nx = d > 1e-4 ? dx / d : 0, nz = d > 1e-4 ? dz / d : -1, pen = min - d;
+    b.x += nx * pen; b.z += nz * pen;
+    const out = held.vx * nx + held.vz * nz + held.vr + 0.4, vn = b.vx * nx + b.vz * nz;
+    if (vn < out) { b.vx += nx * (out - vn); b.vz += nz * (out - vn); if (out - vn > 1) bubbleHit(b, out - vn); }
+  }
+  for (const o of balls) if (!o.fizz) for (const b of bubbles) ballBubble(o, b);
+  for (const b of bubbles) bubbleVsStatic(b, dt);
+}
+function stepBubbles(dt) {
+  if (!bubbles.length) return false;
+  for (const b of bubbles) {
+    b.vz += (-RISE_MAX - b.vz) * Math.min(1, RISE_EASE * dt);     // ease up to the rising speed (and back to it after a knock)
+    b.vx *= Math.max(0, 1 - SIDE_DRAG * dt);
+  }
+  const S = 3, h = dt / S;
+  for (let s = 0; s < S; s++) {
+    for (const b of bubbles) {
+      const sp = Math.hypot(b.vx, b.vz);
+      if (sp > V_MAX) { b.vx *= V_MAX / sp; b.vz *= V_MAX / sp; }
+      b.x += b.vx * h; b.z += b.vz * h;
+    }
+    for (let it = 0; it < 3; it++) relaxBubbles(h);
+  }
+  let moving = false;
+  for (const b of bubbles) { placeBubble(b); if (Math.hypot(b.vx, b.vz) > 0.15) moving = true; }
+  return moving;
 }
 
 // Which spike balls are boxed in: map the floor in small squares, mark where a ball's
@@ -573,9 +685,9 @@ function freeArea() {
 function turnField() {
   land = !land;
   [FW, FH] = [FH, FW];
-  walls = walls.map(tpRect);
+  walls = walls.map(w => prepWall(tpRect(w)));
   for (const b of balls) { [b.x, b.z] = [b.z, b.x]; [b.vx, b.vz] = [b.vz, b.vx]; }
-  for (const b of bubbles) { [b.x, b.z] = [b.z, b.x]; placeBubble(b); }
+  for (const b of bubbles) { [b.x, b.z] = [b.z, b.x]; [b.vx, b.vz] = [b.vz, b.vx]; placeBubble(b); }
   if (held) { [held.x, held.z] = [held.z, held.x]; [finger.x, finger.z] = [finger.z, finger.x]; placeBubble(held); }
   [cursor.x, cursor.z] = [cursor.z, cursor.x];
   if (G.def) G.def = { ...G.def, walls: G.def.walls.map(tpRect), balls: G.def.balls.map(o => ({ x: o.z, z: o.x, vx: o.vz, vz: o.vx })) };
@@ -676,7 +788,7 @@ function clearField() {
 function startLevel(def) {
   clearField();
   G.def = def;
-  walls = def.walls.map(r => ({ ...r }));
+  walls = def.walls.map(r => prepWall({ ...r }));
   buildField();
   for (const o of def.balls) addBall(o);
   G.left = PER_LEVEL; G.levelPts = 0;
@@ -684,12 +796,8 @@ function startLevel(def) {
   G.stateT = 0;
   drawBubbles(); drawTarget();
 }
-// a level is made upright; turn it if the screen is sideways
-function newLevel(n) {
-  const d = genLevel(n);
-  if (!land) return d;
-  return { ...d, walls: d.walls.map(tpRect), balls: d.balls.map(o => ({ x: o.z, z: o.x, vx: o.vz, vz: o.vx })) };
-}
+// a level is made for the way the screen is turned
+const newLevel = n => genLevel(n, land);
 function startGame() {
   G.score = 0; G.level = 1; G.startScore = 0; G.tries = 3;
   // the title screen already shows level 1
@@ -738,7 +846,7 @@ function tryBlow(x, z) {
   if (G.state !== 'play' || held) return;
   if (G.left <= 0) { sfx.refuse(); return; }
   x = clamp(x, -FW / 2, FW / 2); z = clamp(z, -FH / 2, FH / 2);
-  if (clearance(x, z) < R_START) { sfx.refuse(); return; }
+  if (wallClearance(x, z) < R_START || bubbles.some(b => Math.hypot(b.x - x, b.z - z) < b.r)) { sfx.refuse(); return; }
   if (balls.some(b => !b.fizz && Math.hypot(b.x - x, b.z - z) < R_START + BALL_R + 0.05)) { sfx.refuse(); return; }
   finger.x = x; finger.z = z;
   held = makeBubble(x, z, R_START);
@@ -750,7 +858,7 @@ function release() {
   const b = held; held = null;
   stopBlow();
   b.mesh.material.uniforms.uHeld.value = 0;
-  b.flash = 1; b.jig = 0.06; b.rise = 0; b.drift = rand(-0.12, 0.12);
+  b.flash = 1; b.jig = 0.06; b.vx = b.vz = b.vr = 0;
   bubbles.push(b);
   const pts = Math.round(Math.PI * b.r * b.r * PTS);
   G.score += pts; G.levelPts += pts;
@@ -947,18 +1055,11 @@ function moveBalls(dt) {
       if (b.z < -FH / 2 + R) hitWall = bounce(b, 0, 1, -FH / 2 + R - b.z) || hitWall;
       if (b.z > FH / 2 - R) hitWall = bounce(b, 0, -1, b.z - (FH / 2 - R)) || hitWall;
       for (const w of walls) {
-        const qx = clamp(b.x, w.x0, w.x1), qz = clamp(b.z, w.z0, w.z1);
-        const dx = b.x - qx, dz = b.z - qz, d = Math.hypot(dx, dz);
-        if (d === 0) {
-          const ex = [b.x - w.x0, w.x1 - b.x, b.z - w.z0, w.z1 - b.z], k = ex.indexOf(Math.min(...ex));
-          hitWall = bounce(b, [-1, 1, 0, 0][k], [0, 0, -1, 1][k], ex[k] + R) || hitWall;
-        } else if (d < R) hitWall = bounce(b, dx / d, dz / d, R - d) || hitWall;
+        const t = wallContact(w, b.x, b.z, R);
+        if (t) hitWall = bounce(b, t.nx, t.nz, t.pen) || hitWall;
       }
       if (hitWall) sfx.tick();
-      for (const o of bubbles) {
-        const dx = b.x - o.x, dz = b.z - o.z, d = Math.hypot(dx, dz) || 1e-6;
-        if (d < o.r + R && bounce(b, dx / d, dz / d, o.r + R - d)) { o.jig = Math.max(o.jig, 0.05); sfx.boing(); }
-      }
+      for (const o of bubbles) ballBubble(b, o);      // a hit shoves the bubble too
       // touching a bubble that's still being blown pops it (the spikes reach in a little)
       if (held && Math.hypot(b.x - held.x, b.z - held.z) < held.r + R * 0.85) pop(held);
       keepSlanted(b);
@@ -1004,14 +1105,21 @@ function update(dt) {
   reticle.position.x = cursor.x; reticle.position.z = cursor.z;
   reticle.material.opacity = 0.55 + 0.3 * Math.sin(G.t * 6);
 
-  // the bubble being blown
+  // the bubble being blown, then the spike balls, then the set bubbles (which it and the balls push about)
+  if (held) solveHeld(dt);
+  moveBalls(dt);
+  const drifting = stepBubbles(dt);
   if (held) {
-    solveHeld(dt);
+    // a set bubble wedged against a wall can't be pushed out of the way: the swelling bubble stops there
+    let worst = 0;
+    for (const o of bubbles) worst = Math.max(worst, held.r + o.r - Math.hypot(o.x - held.x, o.z - held.z));
+    if (worst > 0.02) held.r = Math.max(R_MIN, held.r - worst);
     placeBubble(held);
     setBlow(held.r);
   }
-  moveBalls(dt);
-  floatBubbles(dt);
+  // bubbles on the move (or being blown into) can box a spike ball in: look again now and then
+  trapT -= dt;
+  if (trapT <= 0 && (drifting || held)) { trapT = 0.4; checkTrapped(); }
 
   // the balls roll, squash on a bounce, and fizzle away when boxed in
   for (const b of [...balls]) {
@@ -1104,4 +1212,4 @@ resize();
 showTitle();
 setMuted(muted);
 requestAnimationFrame(frame);
-window.__swell = { G, balls: () => balls, bubbles: () => bubbles, held: () => held, walls: () => walls, tryBlow, release, finger, camera, floorAt, checkTrapped, startLevel, genLevel, newLevel, clearance };
+window.__swell = { rectSD, update, field: () => [FW, FH], G, balls: () => balls, bubbles: () => bubbles, held: () => held, walls: () => walls, tryBlow, release, finger, camera, floorAt, checkTrapped, startLevel, genLevel, newLevel, clearance };
