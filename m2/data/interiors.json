@@ -290,6 +290,19 @@
     12
    ],
    "floor": "tiles"
+  },
+  "bank": {
+   "name": "Bank",
+   "size": [
+    12,
+    8
+   ],
+   "floor": "tiles",
+   "hours": [
+    9,
+    17
+   ],
+   "retail": true
   }
  },
  "mix": {
@@ -390,7 +403,15 @@
   "in~the-concourse-1~ne": "showroom",
   "in~marina-heights-1~ne": "car_showroom",
   "in~midtown-exchange-3~ne": "craft_broker",
-  "in~the-concourse-2~nw": "station"
+  "in~the-concourse-2~nw": "bank",
+  "in~the-bluffs-8~nw": "bank",
+  "in~highpoint-12~nw": "bank",
+  "in~beacon-hill-15~nw": "bank",
+  "in~marina-heights-8~nw": "bank",
+  "in~the-promenade-15~nw": "bank",
+  "in~midtown-loop-16~nw": "bank",
+  "in~midtown-exchange-2~nw": "bank",
+  "in~canal-street-11~nw": "bank"
  },
  "streets": {
   "the-slips": "Slip",

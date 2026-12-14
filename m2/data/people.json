@@ -978,6 +978,22 @@
    ],
    "talk": "staff_station",
    "reach": 2.4
+  },
+  "bank": {
+   "name": "Teller",
+   "look": "female",
+   "tint": [
+    0.2,
+    0.3,
+    0.45
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "staff_bank",
+   "reach": 2.4
   }
  }
 }

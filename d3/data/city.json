@@ -3669,5 +3669,16 @@
     }
    ]
   }
+ },
+ "atms": {
+  "about": "ATMs (cash and the bank, decisions 204-208). PLACEHOLDER spacing: on generated street blocks, one block in every upper_every in the business and white districts, one in every rough_every in the brown ones, picked by block column and row so none sit side by side. skip: districts with none.",
+  "upper_every": 3,
+  "rough_every": 4,
+  "skip": [
+   "beach",
+   "under-span",
+   "tech-industry",
+   "market-ward"
+  ]
  }
 }
