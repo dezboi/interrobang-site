@@ -48,6 +48,8 @@
  },
  "door_pieces": [
   "wall_door",
+  "wall_door_steel",
+  "wall_door_old",
   "wall_shopfront",
   "wall_glass"
  ],
