@@ -5,7 +5,8 @@
   "buzz": { "label": "Buzz", "hours": 1, "speed": 1.05, "text": "Buzz: a little faster for a while" },
   "stim": { "label": "Wired", "hours": 3, "speed": 1.2, "then": "crash", "text": "Wired: much faster for a while, then a crash" },
   "crash": { "label": "Crash", "hours": 1, "speed": 0.9, "text": "Crash: slower for a while" },
-  "hurt": { "label": "Hurt", "hours": 6, "speed": 0.85, "text": "Hurt: slower for a while" }
+  "hurt": { "label": "Hurt", "hours": 6, "speed": 0.85, "text": "Hurt: slower for a while" },
+  "stuffed": { "label": "Stuffed", "hours": 2, "speed": 0.9, "text": "Stuffed: you ate too much and you're slower for a while" }
  },
  "care": {
   "public": { "minutes": 480, "to": 0.7, "then": "hurt" },

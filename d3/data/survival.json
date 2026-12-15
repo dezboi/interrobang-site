@@ -1,0 +1,17 @@
+{
+ "about": "Survival needs (M21, decisions 212-219; placeholders confirmed in 218). Meters run 0-100. hunger: full stomach lasts full_hours of game time (Alpha 206); asleep drains at asleep_factor. rest: fully rested lasts full_hours (Alpha 207); busy_factor while pedalling or fighting; stimulants (buzz, stim) pause it. Sleep refills rest per_hour_slept (8 hours from empty to full, Alpha 209). Each food's fill is in items.json (use.fill); eating stuffed_over or more past full makes you Stuffed (wellness.json). warn: the bar and a pop-up show at or below this, red at or below red. collapse: when a meter hits 0 (decision 214): knockout rules from game.json (half your cash, wake at knockout_hp, knockout_minutes pass), and on a rough street mug_chance that a mugger takes all your cash instead; you come round with the meter at after. rent: prices (decision 216, 219; Alpha 312, 314, 316). A night lasts until noon after the coming night. Flats are monthly, by district tier; a missed day costs month/30. rough: sleeping rough outdoors in the brown districts, mug_per_night chance a mugger takes your cash while you sleep. start: meters on a new game (and an old save's first load).",
+ "hunger": { "full_hours": 16, "asleep_factor": 0.5 },
+ "rest": { "full_hours": 40, "busy_factor": 1.5, "per_hour_slept": 12.5, "paused_by": ["buzz", "stim"] },
+ "warn": 25,
+ "red": 10,
+ "stuffed_over": 10,
+ "start": { "hunger": 50, "rest": 100 },
+ "collapse": { "mug_chance": 0.33, "after": { "hunger": 10, "rest": 25 } },
+ "rent": {
+  "pods": { "name": "Sleep Pods", "night": 10, "week": 55, "month": 190 },
+  "hovel": { "name": "your hovel", "night": 10, "week": 55, "month": 190 },
+  "shared": { "name": "a shared room", "night": 14, "week": 75, "month": 260 },
+  "flat": { "brown": 550, "business": 1100, "white": 3000 }
+ },
+ "rough": { "mug_per_night": 0.33 }
+}
