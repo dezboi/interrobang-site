@@ -7459,6 +7459,374 @@
     2,
     0.3
    ]
+  },
+  "counter_stone": {
+   "group": "Props",
+   "about": "Stone-topped counter on a dark panelled base (banks, offices, lobbies)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "s": [
+      1.8,
+      1.05,
+      0.7
+     ],
+     "m": "panel"
+    },
+    {
+     "t": "box",
+     "p": [
+      -0.6,
+      0.55,
+      0.36
+     ],
+     "s": [
+      0.5,
+      0.8,
+      0.02
+     ],
+     "m": "counter_panel"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.55,
+      0.36
+     ],
+     "s": [
+      0.5,
+      0.8,
+      0.02
+     ],
+     "m": "counter_panel"
+    },
+    {
+     "t": "box",
+     "p": [
+      0.6,
+      0.55,
+      0.36
+     ],
+     "s": [
+      0.5,
+      0.8,
+      0.02
+     ],
+     "m": "counter_panel"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.1,
+      0
+     ],
+     "s": [
+      1.95,
+      0.07,
+      0.85
+     ],
+     "m": "counter_stone"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
+  },
+  "counter_steel": {
+   "group": "Props",
+   "about": "Brushed-steel counter with a glowing cyan underlight (tech, depot, supplies)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "s": [
+      1.8,
+      1.05,
+      0.7
+     ],
+     "m": "metal"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.12,
+      0.36
+     ],
+     "s": [
+      1.7,
+      0.05,
+      0.02
+     ],
+     "m": "sign_b"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "s": [
+      1.9,
+      0.06,
+      0.8
+     ],
+     "m": "metal_dark"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
+  },
+  "counter_diner": {
+   "group": "Props",
+   "about": "Painted counter with a butcher-block top (diners and restaurants, markets)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "s": [
+      1.8,
+      1.05,
+      0.7
+     ],
+     "m": "counter_teal"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.2,
+      0
+     ],
+     "s": [
+      1.8,
+      0.05,
+      0.72
+     ],
+     "m": "counter_teal_dark"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "s": [
+      1.95,
+      0.1,
+      0.85
+     ],
+     "m": "counter_block"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
+  },
+  "counter_glass": {
+   "group": "Props",
+   "about": "Glass display case with a lit shelf (shops, weapons, clothes, books)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.08,
+      0
+     ],
+     "s": [
+      1.8,
+      0.15,
+      0.7
+     ],
+     "m": "metal_dark"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.6,
+      0
+     ],
+     "s": [
+      1.8,
+      0.9,
+      0.7
+     ],
+     "m": "glass"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.5,
+      0
+     ],
+     "s": [
+      1.6,
+      0.04,
+      0.5
+     ],
+     "m": "lamp"
+    },
+    {
+     "t": "box",
+     "p": [
+      -0.4,
+      0.62,
+      0
+     ],
+     "s": [
+      0.3,
+      0.2,
+      0.25
+     ],
+     "m": "cloth_a"
+    },
+    {
+     "t": "box",
+     "p": [
+      0.3,
+      0.6,
+      0
+     ],
+     "s": [
+      0.25,
+      0.15,
+      0.25
+     ],
+     "m": "cloth_c"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "s": [
+      1.9,
+      0.06,
+      0.8
+     ],
+     "m": "metal_dark"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
+  },
+  "counter_tile": {
+   "group": "Props",
+   "about": "White tiled counter with a steel top (clinics, kitchenettes)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "s": [
+      1.8,
+      1.05,
+      0.7
+     ],
+     "m": "counter_tile"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "s": [
+      1.95,
+      0.06,
+      0.85
+     ],
+     "m": "metal"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
+  },
+  "counter_lacquer": {
+   "group": "Props",
+   "about": "Dark lacquer bar with a pink neon edge (bars, sleep pods)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      0.52,
+      0
+     ],
+     "s": [
+      1.8,
+      1.05,
+      0.7
+     ],
+     "m": "pod_dark"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.08,
+      0
+     ],
+     "s": [
+      1.95,
+      0.06,
+      0.85
+     ],
+     "m": "black"
+    },
+    {
+     "t": "box",
+     "p": [
+      0,
+      1.115,
+      0.42
+     ],
+     "s": [
+      1.95,
+      0.03,
+      0.03
+     ],
+     "m": "sign_a"
+    }
+   ],
+   "solid": [
+    1.9,
+    0.8
+   ]
   }
  }
 }
