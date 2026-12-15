@@ -12,7 +12,8 @@
    "stack": 5,
    "value": 3,
    "use": {
-    "heal": 10
+    "heal": 10,
+    "fill": 15
    }
   },
   "basic lock": {
@@ -86,14 +87,16 @@
    "stack": 3,
    "value": 8,
    "use": {
-    "heal": 30
+    "heal": 30,
+    "fill": 50
    }
   },
   "drink": {
    "stack": 5,
    "value": 4,
    "use": {
-    "heal": 5
+    "heal": 5,
+    "fill": 5
    }
   },
   "used car": {
@@ -363,140 +366,160 @@
    "stack": 5,
    "value": 2,
    "use": {
-    "heal": 8
+    "heal": 8,
+    "fill": 10
    }
   },
   "bread": {
    "stack": 5,
    "value": 3,
    "use": {
-    "heal": 12
+    "heal": 12,
+    "fill": 20
    }
   },
   "noodle bowl": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 20
+    "heal": 20,
+    "fill": 40
    }
   },
   "spicy noodles": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 24
+    "heal": 24,
+    "fill": 40
    }
   },
   "broth": {
    "stack": 3,
    "value": 4,
    "use": {
-    "heal": 16
+    "heal": 16,
+    "fill": 20
    }
   },
   "steamed dumplings": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 20
+    "heal": 20,
+    "fill": 40
    }
   },
   "fried dumplings": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 20
+    "heal": 20,
+    "fill": 40
    }
   },
   "bao bun": {
    "stack": 3,
    "value": 4,
    "use": {
-    "heal": 16
+    "heal": 16,
+    "fill": 20
    }
   },
   "chicken skewers": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 24
+    "heal": 24,
+    "fill": 40
    }
   },
   "beef skewers": {
    "stack": 3,
    "value": 7,
    "use": {
-    "heal": 28
+    "heal": 28,
+    "fill": 40
    }
   },
   "veggie skewers": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 20
+    "heal": 20,
+    "fill": 40
    }
   },
   "fish and fries": {
    "stack": 3,
    "value": 8,
    "use": {
-    "heal": 32
+    "heal": 32,
+    "fill": 40
    }
   },
   "fried squid": {
    "stack": 3,
    "value": 7,
    "use": {
-    "heal": 28
+    "heal": 28,
+    "fill": 40
    }
   },
   "fries": {
    "stack": 3,
    "value": 4,
    "use": {
-    "heal": 16
+    "heal": 16,
+    "fill": 20
    }
   },
   "fish tacos": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 24
+    "heal": 24,
+    "fill": 40
    }
   },
   "beef tacos": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 24
+    "heal": 24,
+    "fill": 40
    }
   },
   "nachos": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 20
+    "heal": 20,
+    "fill": 40
    }
   },
   "chicken curry": {
    "stack": 3,
    "value": 8,
    "use": {
-    "heal": 32
+    "heal": 32,
+    "fill": 40
    }
   },
   "veg curry": {
    "stack": 3,
    "value": 7,
    "use": {
-    "heal": 28
+    "heal": 28,
+    "fill": 40
    }
   },
   "flatbread": {
    "stack": 3,
    "value": 3,
    "use": {
-    "heal": 12
+    "heal": 12,
+    "fill": 20
    }
   },
   "coffee": {
@@ -504,84 +527,96 @@
    "value": 3,
    "use": {
     "heal": 12,
-    "fx": "buzz"
+    "fx": "buzz",
+    "fill": 5
    }
   },
   "sweet bun": {
    "stack": 3,
    "value": 3,
    "use": {
-    "heal": 12
+    "heal": 12,
+    "fill": 20
    }
   },
   "breakfast bun": {
    "stack": 3,
    "value": 4,
    "use": {
-    "heal": 16
+    "heal": 16,
+    "fill": 20
    }
   },
   "tapas plate": {
    "stack": 3,
    "value": 14,
    "use": {
-    "heal": 42
+    "heal": 42,
+    "fill": 60
    }
   },
   "patatas bravas": {
    "stack": 3,
    "value": 9,
    "use": {
-    "heal": 27
+    "heal": 27,
+    "fill": 20
    }
   },
   "olives": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 15
+    "heal": 15,
+    "fill": 10
    }
   },
   "pizza slice": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 15
+    "heal": 15,
+    "fill": 25
    }
   },
   "whole pizza": {
    "stack": 3,
    "value": 16,
    "use": {
-    "heal": 48
+    "heal": 48,
+    "fill": 70
    }
   },
   "garlic bread": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 15
+    "heal": 15,
+    "fill": 15
    }
   },
   "burger": {
    "stack": 3,
    "value": 10,
    "use": {
-    "heal": 30
+    "heal": 30,
+    "fill": 60
    }
   },
   "cheeseburger": {
    "stack": 3,
    "value": 11,
    "use": {
-    "heal": 33
+    "heal": 33,
+    "fill": 60
    }
   },
   "milkshake": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 18
+    "heal": 18,
+    "fill": 10
    }
   },
   "sushi set": {
@@ -589,7 +624,8 @@
    "value": 18,
    "use": {
     "heal": 54,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "sashimi": {
@@ -597,14 +633,16 @@
    "value": 16,
    "use": {
     "heal": 48,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "miso soup": {
    "stack": 3,
    "value": 5,
    "use": {
-    "heal": 15
+    "heal": 15,
+    "fill": 15
    }
   },
   "steak": {
@@ -612,7 +650,8 @@
    "value": 30,
    "use": {
     "heal": 60,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "ribs": {
@@ -620,14 +659,16 @@
    "value": 24,
    "use": {
     "heal": 60,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "side salad": {
    "stack": 3,
    "value": 7,
    "use": {
-    "heal": 21
+    "heal": 21,
+    "fill": 15
    }
   },
   "grilled fish": {
@@ -635,7 +676,8 @@
    "value": 20,
    "use": {
     "heal": 60,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "shrimp platter": {
@@ -643,35 +685,40 @@
    "value": 22,
    "use": {
     "heal": 60,
-    "fx": "steady"
+    "fx": "steady",
+    "fill": 80
    }
   },
   "chowder": {
    "stack": 3,
    "value": 9,
    "use": {
-    "heal": 27
+    "heal": 27,
+    "fill": 25
    }
   },
   "veggie bowl": {
    "stack": 3,
    "value": 12,
    "use": {
-    "heal": 36
+    "heal": 36,
+    "fill": 60
    }
   },
   "lentil stew": {
    "stack": 3,
    "value": 10,
    "use": {
-    "heal": 30
+    "heal": 30,
+    "fill": 60
    }
   },
   "fresh juice": {
    "stack": 3,
    "value": 6,
    "use": {
-    "heal": 18
+    "heal": 18,
+    "fill": 10
    }
   },
   "painkillers": {
