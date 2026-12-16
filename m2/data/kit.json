@@ -7801,7 +7801,7 @@
     },
     {
      "t": "text",
-     "text": "STELLA BAY  TRAIN  COMING SOON",
+     "text": "VESPERA BEACH  TRAIN · COACH",
      "p": [
       0,
       2.7,
@@ -7812,7 +7812,7 @@
     },
     {
      "t": "text",
-     "text": "STELLA BAY  COACH  COMING SOON",
+     "text": "STELLA BAY  TRAIN · COACH",
      "p": [
       0,
       2.3,
@@ -9509,6 +9509,79 @@
     1.9,
     0.8
    ]
+  },
+  "departures_board_town": {
+   "group": "Props",
+   "about": "M18 stage 5: the Concourse Station's departures board, on a wall (faces +z)",
+   "prims": [
+    {
+     "t": "box",
+     "p": [
+      0,
+      2.6,
+      0.12
+     ],
+     "s": [
+      5.2,
+      2.0,
+      0.12
+     ],
+     "m": "sign_bg"
+    },
+    {
+     "t": "text",
+     "text": "DEPARTURES",
+     "p": [
+      0,
+      3.3,
+      0.2
+     ],
+     "h": 0.32,
+     "m": "sign_b"
+    },
+    {
+     "t": "text",
+     "text": "STELLA BEACH  TRAIN · COACH",
+     "p": [
+      0,
+      2.7,
+      0.2
+     ],
+     "h": 0.2,
+     "m": "sign_a"
+    },
+    {
+     "t": "text",
+     "text": "TICKETS AT THE WINDOW",
+     "p": [
+      0,
+      2.3,
+      0.2
+     ],
+     "h": 0.2,
+     "m": "sign_a"
+    },
+    {
+     "t": "text",
+     "text": "THE CONCOURSE, STELLA BEACH",
+     "p": [
+      0,
+      1.9,
+      0.2
+     ],
+     "h": 0.18,
+     "m": "sign_c"
+    }
+   ],
+   "light": {
+    "kind": "sign_b",
+    "p": [
+     0,
+     2.6,
+     1.0
+    ],
+    "range": 6
+   }
   }
  }
 }
