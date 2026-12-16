@@ -3680,5 +3680,195 @@
    "tech-industry",
    "market-ward"
   ]
+ },
+ "towns": {
+  "about": "Neighboring towns (groundwork; decisions 229-231). Each town is a few street blocks far off on the same city grid, so everything that works on a street block works there too; you never walk between towns: the coach, the train and the highway take you, with a fade and a clock jump (like the bus and monorail, decision 191). districts: the town's districts, each with its own cells [column, row]; a block's id is the district id and its number in cells order. height: the town's ground height (m), flat. coast: the sea beyond this column to the west, or this row to the south (the bay). station: the station room (interiors.json fixed); station_spawn: where you step off inside it. road: the block and spot where the highway brings you in. routes from the Concourse: fare ($) and minutes each way (placeholders 3-5). The Concourse side: concourse_station and concourse_spawn; highway_ends: the Stella Beach block at each end of the highway, the town it leads to and which edge.",
+  "concourse_station": "in~the-concourse-2~nw",
+  "concourse_spawn": [
+   0,
+   1
+  ],
+  "hours": [
+   5,
+   25
+  ],
+  "highway_ends": [
+   {
+    "block": "highpoint-3",
+    "edge": "n",
+    "town": "vespera-beach"
+   },
+   {
+    "block": "the-trough-57",
+    "edge": "s",
+    "town": "stella-bay"
+   }
+  ],
+  "list": {
+   "vespera-beach": {
+    "name": "Vespera Beach",
+    "dir": "north-west",
+    "via": "the highway north, then along the coast",
+    "height": 1.2,
+    "coast": {
+     "west_of_column": 40,
+     "south_of_row": -38
+    },
+    "districts": {
+     "vespera-beach": {
+      "name": "Vespera Beach",
+      "tier": "business",
+      "note": "the town on the bay",
+      "pattern": "highstreet",
+      "style": "business-street",
+      "cells": [
+       [
+        40,
+        -40
+       ],
+       [
+        41,
+        -40
+       ],
+       [
+        42,
+        -40
+       ],
+       [
+        43,
+        -40
+       ],
+       [
+        40,
+        -39
+       ],
+       [
+        41,
+        -39
+       ],
+       [
+        42,
+        -39
+       ],
+       [
+        43,
+        -39
+       ]
+      ]
+     },
+     "vespera-port": {
+      "name": "Vespera Spaceport",
+      "tier": "business",
+      "note": "on the bay, through the town and to the south: opens with M19",
+      "pattern": "highstreet",
+      "style": "business-street",
+      "cells": [
+       [
+        41,
+        -38
+       ],
+       [
+        42,
+        -38
+       ]
+      ]
+     }
+    },
+    "station": "in~vespera-beach-2~nw",
+    "station_spawn": [
+     0,
+     1
+    ],
+    "road": {
+     "block": "vespera-beach-4",
+     "at": [
+      0,
+      0
+     ]
+    },
+    "routes": {
+     "coach": {
+      "fare": 12,
+      "minutes": 90
+     },
+     "train": {
+      "fare": 25,
+      "minutes": 40
+     },
+     "road": {
+      "minutes": 60
+     }
+    }
+   },
+   "stella-bay": {
+    "name": "Stella Bay",
+    "dir": "south",
+    "via": "the highway south",
+    "height": 0.8,
+    "coast": {
+     "west_of_column": 40
+    },
+    "districts": {
+     "stella-bay": {
+      "name": "Stella Bay",
+      "tier": "business",
+      "note": "the town to the south",
+      "pattern": "highstreet",
+      "style": "business-street",
+      "cells": [
+       [
+        40,
+        90
+       ],
+       [
+        41,
+        90
+       ],
+       [
+        42,
+        90
+       ],
+       [
+        40,
+        91
+       ],
+       [
+        41,
+        91
+       ],
+       [
+        42,
+        91
+       ]
+      ]
+     }
+    },
+    "station": "in~stella-bay-2~nw",
+    "station_spawn": [
+     0,
+     1
+    ],
+    "road": {
+     "block": "stella-bay-2",
+     "at": [
+      0,
+      0
+     ]
+    },
+    "routes": {
+     "coach": {
+      "fare": 10,
+      "minutes": 90
+     },
+     "train": {
+      "fare": 22,
+      "minutes": 40
+     },
+     "road": {
+      "minutes": 60
+     }
+    }
+   }
+  }
  }
 }

@@ -303,6 +303,27 @@
     17
    ],
    "retail": true
+  },
+  "town_station": {
+   "name": "Station",
+   "size": [
+    18,
+    12
+   ],
+   "floor": "tiles"
+  },
+  "spaceport": {
+   "name": "Spaceport",
+   "size": [
+    18,
+    12
+   ],
+   "floor": "tiles",
+   "hours": [
+    0,
+    0
+   ],
+   "hours_text": "when the spaceport opens (M19)"
   }
  },
  "mix": {
@@ -411,12 +432,17 @@
   "in~the-promenade-15~nw": "bank",
   "in~midtown-loop-16~nw": "bank",
   "in~midtown-exchange-2~nw": "bank",
-  "in~canal-street-11~nw": "bank"
+  "in~canal-street-11~nw": "bank",
+  "in~vespera-beach-2~nw": "town_station",
+  "in~stella-bay-2~nw": "town_station",
+  "in~vespera-port-1~nw": "spaceport",
+  "in~vespera-port-1~ne": "spaceport"
  },
  "streets": {
   "the-slips": "Slip",
   "the-bluffs": "Bluff",
-  "blue-collar": "Warehouse"
+  "blue-collar": "Warehouse",
+  "vespera-port": "Spaceport Road"
  },
  "stands": {
   "about": "Food stands (M13, decision 161): a serving hatch in a building's front with a roll-up shutter, stools out front, its own hours and a featured cuisine (its menu is shops.json stand_<cuisine>). chance: how likely a block of that street pattern has one (some get two). Market Ward's freestanding stalls get a cuisine too. PLACEHOLDERS: hours, menus and chances.",
