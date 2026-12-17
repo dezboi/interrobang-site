@@ -223,7 +223,7 @@
   }
  },
  "traffic": {
-  "about": "M18 stage 2 (decision 192): everyday traffic. day / night = cars and vans per block (7 AM-8 PM busy, 10 PM-5 AM quiet, half between); raised = extra cars per raised-road block; speed and raised_speed in m/s; green and amber = traffic light seconds (game time). Placeholders 4 and 5.",
-  "day": 4, "night": 1, "raised": 2, "speed": 7, "raised_speed": 11, "green": 15, "amber": 3
+  "about": "M18 stage 2 (decision 192): everyday traffic. day / night = cars and vans per block (7 AM-8 PM busy, 10 PM-5 AM quiet, half between); raised = extra cars per raised-road block; speed and raised_speed in m/s; green and amber = traffic light seconds (game time). Placeholders 4 and 5. Halved in ticket #182 (day 4 to 2, raised 2 to 1).",
+  "day": 2, "night": 1, "raised": 1, "speed": 7, "raised_speed": 11, "green": 15, "amber": 3
  }
 }
