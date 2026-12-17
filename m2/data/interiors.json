@@ -324,9 +324,43 @@
     0
    ],
    "hours_text": "when the spaceport opens (M19)"
+  },
+  "chandlery": {
+   "name": "Chandlery",
+   "size": [
+    10,
+    8
+   ],
+   "floor": "wood_floor",
+   "hours": [
+    7,
+    19
+   ],
+   "retail": true
+  },
+  "cargo_office": {
+   "name": "Cargo Office",
+   "size": [
+    12,
+    10
+   ],
+   "floor": "concrete",
+   "hours": [
+    6,
+    20
+   ]
   }
  },
  "mix": {
+  "harbor": {
+   "flats": 3,
+   "office": 1,
+   "market": 0.4,
+   "supplies": 0.3
+  },
+  "port": {
+   "office": 1
+  },
   "slips": {
    "supplies": 1,
    "market": 1,
@@ -435,14 +469,25 @@
   "in~canal-street-11~nw": "bank",
   "in~vespera-beach-2~nw": "town_station",
   "in~stella-bay-2~nw": "town_station",
-  "in~vespera-port-1~nw": "spaceport",
-  "in~vespera-port-1~ne": "spaceport"
+  "in~vespera-spaceport-1~nw": "spaceport",
+  "in~vespera-spaceport-1~ne": "spaceport",
+  "in~vespera-spaceport-1~sw": "cargo_office",
+  "in~vespera-docks-1~ne": "cargo_office",
+  "in~vespera-docks-1~se": "bar",
+  "in~vespera-docks-2~ne": "chandlery",
+  "in~vespera-docks-2~se": "pods",
+  "in~vespera-beach-3~nw": "diner",
+  "in~vespera-beach-3~ne": "pods",
+  "in~vespera-beach-6~sw": "pods"
  },
  "streets": {
   "the-slips": "Slip",
   "the-bluffs": "Bluff",
   "blue-collar": "Warehouse",
-  "vespera-port": "Spaceport Road"
+  "vespera-spaceport": "Spaceport Road",
+  "vespera-docks": "Dock Road",
+  "vespera-beach": "Harbor Street",
+  "vespera-causeway": "Causeway Road"
  },
  "stands": {
   "about": "Food stands (M13, decision 161): a serving hatch in a building's front with a roll-up shutter, stools out front, its own hours and a featured cuisine (its menu is shops.json stand_<cuisine>). chance: how likely a block of that street pattern has one (some get two). Market Ward's freestanding stalls get a cuisine too. PLACEHOLDERS: hours, menus and chances.",
