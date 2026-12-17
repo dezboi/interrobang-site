@@ -994,6 +994,38 @@
    ],
    "talk": "staff_bank",
    "reach": 2.4
+  },
+  "chandlery": {
+   "name": "Chandler",
+   "look": "male",
+   "tint": [
+    0.5,
+    0.4,
+    0.2
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "staff_chandlery",
+   "reach": 2.4
+  },
+  "cargo_office": {
+   "name": "Cargo clerk",
+   "look": "female",
+   "tint": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "staff_cargo_office",
+   "reach": 2.4
   }
  }
 }

@@ -3372,7 +3372,9 @@
   "blocks": [
    "the-slips-14",
    "the-slips-20",
-   "the-slips-26"
+   "the-slips-26",
+   "vespera-docks-1",
+   "vespera-docks-2"
   ],
   "work": "the-slips-20"
  },
@@ -3708,22 +3710,52 @@
    "vespera-beach": {
     "name": "Vespera Beach",
     "dir": "north-west",
-    "via": "the highway north, then along the coast",
+    "via": "the highway from Stella Beach curves west along the coast; a turn-off south at one junction leads into the town",
     "height": 1.2,
     "coast": {
      "west_of_column": 40,
-     "south_of_row": -38
+     "south_of_row": -37,
+     "sea_cells": [
+      [
+       40,
+       -38
+      ],
+      [
+       41,
+       -38
+      ],
+      [
+       43,
+       -38
+      ],
+      [
+       40,
+       -37
+      ],
+      [
+       41,
+       -37
+      ],
+      [
+       43,
+       -37
+      ]
+     ]
     },
     "districts": {
      "vespera-beach": {
       "name": "Vespera Beach",
       "tier": "business",
-      "note": "the town on the bay",
-      "pattern": "highstreet",
-      "style": "business-street",
+      "note": "the small harbour town, entered from the north",
+      "pattern": "harbor",
+      "style": "harbor",
       "cells": [
        [
-        40,
+        42,
+        -41
+       ],
+       [
+        42,
         -40
        ],
        [
@@ -3731,16 +3763,8 @@
         -40
        ],
        [
-        42,
-        -40
-       ],
-       [
         43,
         -40
-       ],
-       [
-        40,
-        -39
        ],
        [
         41,
@@ -3756,20 +3780,46 @@
        ]
       ]
      },
-     "vespera-port": {
-      "name": "Vespera Spaceport",
+     "vespera-docks": {
+      "name": "Vespera Docks",
       "tier": "business",
-      "note": "on the bay, through the town and to the south: opens with M19",
-      "pattern": "highstreet",
-      "style": "business-street",
+      "note": "the docks on the bay, west of the town",
+      "pattern": "harbor",
+      "style": "harbor",
       "cells": [
        [
-        41,
-        -38
+        40,
+        -40
        ],
+       [
+        40,
+        -39
+       ]
+      ]
+     },
+     "vespera-causeway": {
+      "name": "Vespera Causeway",
+      "tier": "business",
+      "note": "the wide causeway south over the water to the spaceport",
+      "pattern": "causeway",
+      "style": "harbor",
+      "cells": [
        [
         42,
         -38
+       ]
+      ]
+     },
+     "vespera-spaceport": {
+      "name": "Vespera Spaceport",
+      "tier": "business",
+      "note": "the spaceport, a facility on the water: opens with M19",
+      "pattern": "port",
+      "style": "harbor",
+      "cells": [
+       [
+        42,
+        -37
        ]
       ]
      }
@@ -3780,10 +3830,10 @@
      1
     ],
     "road": {
-     "block": "vespera-beach-4",
+     "block": "vespera-beach-1",
      "at": [
       0,
-      0
+      -8
      ]
     },
     "routes": {
@@ -3798,6 +3848,36 @@
      "road": {
       "minutes": 60
      }
+    },
+    "water_zones": {
+     "vespera-causeway-1": [
+      [
+       -14,
+       -6,
+       -11,
+       11
+      ],
+      [
+       6,
+       14,
+       -11,
+       11
+      ]
+     ],
+     "vespera-spaceport-1": [
+      [
+       -14,
+       -10,
+       -11,
+       11
+      ],
+      [
+       10,
+       14,
+       -11,
+       11
+      ]
+     ]
     }
    },
    "stella-bay": {
