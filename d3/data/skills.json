@@ -1,27 +1,142 @@
 {
- "about": "Skills (M8, decisions 81-85). Skills grow by doing them. PLACEHOLDER NUMBERS until Mark confirms. Each level from n to n+1 takes xp_base x (n+1) progress, up to max_level. earn = progress for each thing you do. per_level = what each level adds (0.05 = 5%). gain_text and unlocks are what the level-up pop-up says; the unlocks themselves are switched on where they live (combo finisher: weapons.json moves; haggle: game.json bag.skill).",
+ "about": "Skills (M8 decisions 81-86; M15 skills in depth). Skills grow by doing them, by paid lessons from trainers (people.json, conversations.json: do.train) and by mission or book rewards. PLACEHOLDER NUMBERS until Mark confirms. Each level from n to n+1 takes xp_base x (n+1) progress, up to max_level. earn = progress for each thing you do. per_level = what each level adds (0.05 = 5%). gain_text is what the level-up pop-up says. unlocks = the ladder shown on the Skills page: at that level the text pops up and, where it has a perk, the perk switches on (missions.perk(skill, name): finisher_any, finisher_x, dodge_time, haggle_better, prices_extra, crash_speed, crash_damage). always: shown on the Skills page from the start; the others appear once you first earn progress in them.",
  "xp_base": 20,
  "max_level": 10,
+ "lesson_xp": 15,
  "skills": {
   "combat": {
    "name": "Combat",
-   "earn": { "hit": 1, "fight_won": 5 },
-   "per_level": { "damage": 0.05, "attack_speed": 0.04 },
+   "always": true,
+   "earn": {
+    "hit": 1,
+    "fight_won": 5
+   },
+   "per_level": {
+    "damage": 0.05,
+    "attack_speed": 0.04
+   },
    "gain_text": "Damage +5%",
-   "unlocks": [ { "level": 2, "text": "Combo finisher with the pipe" } ]
+   "unlocks": [
+    {
+     "level": 2,
+     "text": "Combo finisher with the pipe"
+    },
+    {
+     "level": 4,
+     "text": "Dodges protect you a little longer",
+     "perk": {
+      "dodge_time": 0.15
+     }
+    },
+    {
+     "level": 7,
+     "text": "Combo finisher with any melee weapon",
+     "perk": {
+      "finisher_any": 1
+     }
+    },
+    {
+     "level": 10,
+     "text": "Combo finisher hits three times as hard",
+     "perk": {
+      "finisher_x": 3
+     }
+    }
+   ]
   },
   "social": {
    "name": "Social",
-   "earn": { "first_talk_today": 2, "trade": 1, "haggle": 3 },
-   "per_level": { "prices": 0.02 },
+   "always": true,
+   "earn": {
+    "first_talk_today": 2,
+    "trade": 1,
+    "haggle": 3
+   },
+   "per_level": {
+    "prices": 0.02
+   },
    "gain_text": "Prices 2% better",
-   "unlocks": [ { "level": 1, "text": "Haggle in shops" } ]
+   "unlocks": [
+    {
+     "level": 1,
+     "text": "Haggle in shops"
+    },
+    {
+     "level": 5,
+     "text": "Haggling gets a better deal",
+     "perk": {
+      "haggle_better": 0.05
+     }
+    },
+    {
+     "level": 10,
+     "text": "The best prices: shops are 5% better again",
+     "perk": {
+      "prices_extra": 0.05
+     }
+    }
+   ]
   },
   "riding": {
    "name": "Riding",
-   "earn": { "metres_per_point": 50 },
-   "per_level": { "top_speed": 0.03, "quicker_to_full_speed": 0.05 },
+   "always": true,
+   "earn": {
+    "metres_per_point": 50
+   },
+   "per_level": {
+    "top_speed": 0.03,
+    "quicker_to_full_speed": 0.05
+   },
    "gain_text": "Top speed +3%",
+   "unlocks": [
+    {
+     "level": 6,
+     "text": "A bike takes a harder hit before you crash",
+     "perk": {
+      "crash_speed": 0.03
+     }
+    },
+    {
+     "level": 10,
+     "text": "Crashes hurt half as much",
+     "perk": {
+      "crash_damage": 0.5
+     }
+    }
+   ]
+  },
+  "driving": {
+   "name": "Driving",
+   "earn": {
+    "metres_per_point": 50
+   },
+   "per_level": {
+    "top_speed": 0.03,
+    "quicker_to_full_speed": 0.05
+   },
+   "gain_text": "Top speed +3% in cars and trucks",
+   "unlocks": []
+  },
+  "stealth": {
+   "name": "Stealth",
+   "earn": {
+    "hour_on_rough_side": 1
+   },
+   "per_level": {
+    "mugger_chance": 0.05
+   },
+   "gain_text": "Muggers 5% less likely to pick you",
+   "unlocks": []
+  },
+  "first_aid": {
+   "name": "First aid",
+   "earn": {
+    "kit_used": 2
+   },
+   "per_level": {
+    "heal": 0.05
+   },
+   "gain_text": "Healing kits heal 5% more",
    "unlocks": []
   }
  }
