@@ -594,6 +594,180 @@
      "face": 270
     }
    ]
+  },
+  {
+   "id": "trainer_combat",
+   "name": "Combat trainer",
+   "look": "male",
+   "tint": [
+    0.7,
+    0.25,
+    0.2
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "trainer_combat",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      -10,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "trainer_social",
+   "name": "Social trainer",
+   "look": "female",
+   "tint": [
+    0.9,
+    0.7,
+    0.3
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "trainer_social",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      -7,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "trainer_riding",
+   "name": "Riding trainer",
+   "look": "male",
+   "tint": [
+    0.2,
+    0.5,
+    0.55
+   ],
+   "skin": [
+    0.62,
+    0.42,
+    0.28
+   ],
+   "talk": "trainer_riding",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      -4.5,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "trainer_driving",
+   "name": "Driving instructor",
+   "look": "female",
+   "tint": [
+    0.3,
+    0.4,
+    0.7
+   ],
+   "skin": [
+    0.36,
+    0.24,
+    0.16
+   ],
+   "talk": "trainer_driving",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      -1.2,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "trainer_stealth",
+   "name": "Stealth trainer",
+   "look": "male",
+   "tint": [
+    0.2,
+    0.2,
+    0.28
+   ],
+   "skin": [
+    0.96,
+    0.8,
+    0.66
+   ],
+   "talk": "trainer_stealth",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      2.5,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "id": "trainer_first_aid",
+   "name": "First aid trainer",
+   "look": "female",
+   "tint": [
+    0.85,
+    0.9,
+    0.9
+   ],
+   "skin": [
+    0.86,
+    0.64,
+    0.46
+   ],
+   "talk": "trainer_first_aid",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 8,
+     "to": 20,
+     "layout": "sleep-pods-street",
+     "at": [
+      6,
+      7.4
+     ],
+     "face": 0
+    }
+   ]
   }
  ],
  "passersby": {
