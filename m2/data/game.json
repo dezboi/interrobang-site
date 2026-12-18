@@ -88,11 +88,14 @@
   "knockout_minutes": 60
  },
  "travel": {
-  "about": "M17 stage 5 (decisions 151-153, 229): the travel map. A shuttle flies between cities on this planet; only a spaceship leaves it. The spaceport is in Vespera Beach, on the bay through the town and to the south (decision 229); it opens with M19. Until then the broker holds craft you buy. Stella Bay is a town you can visit by road or rail. PLACEHOLDER layout and wording.",
+  "about": "The travel map (M17 stage 5; M19a-b, decisions 151-153, 229, 245-246). Shuttles fly between towns on this planet from the Vespera Beach spaceport; only a spaceship leaves it (M19f). Places are drawn at x, y of the map; the hub is where the dashed lines start. PLACEHOLDER layout and wording.",
   "places": [
    { "name": "Stella Beach", "here": true, "x": 0.55, "y": 0.55 },
-   { "name": "Vespera Beach", "soon": true, "x": 0.25, "y": 0.18, "note": "the spaceport: flights from M19" },
-   { "name": "Stella Bay", "x": 0.6, "y": 0.9 }
+   { "name": "Vespera Beach", "hub": true, "x": 0.25, "y": 0.18 },
+   { "name": "Stella Bay", "x": 0.6, "y": 0.9 },
+   { "name": "Arisappo", "x": 0.62, "y": 0.1 },
+   { "name": "Calamasa", "x": 0.88, "y": 0.34 },
+   { "name": "Brestia", "x": 0.88, "y": 0.78 }
   ]
  },
  "bike": {
