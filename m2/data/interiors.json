@@ -320,10 +320,9 @@
    ],
    "floor": "tiles",
    "hours": [
-    0,
-    0
-   ],
-   "hours_text": "when the spaceport opens (M19)"
+    6,
+    24
+   ]
   },
   "chandlery": {
    "name": "Chandlery",
@@ -348,6 +347,18 @@
    "hours": [
     6,
     20
+   ]
+  },
+  "landing_lounge": {
+   "name": "Landing Lounge",
+   "size": [
+    18,
+    12
+   ],
+   "floor": "tiles",
+   "hours": [
+    6,
+    24
    ]
   }
  },
@@ -478,7 +489,11 @@
   "in~vespera-docks-2~se": "pods",
   "in~vespera-beach-3~nw": "diner",
   "in~vespera-beach-3~ne": "pods",
-  "in~vespera-beach-6~sw": "pods"
+  "in~vespera-beach-6~sw": "pods",
+  "in~stella-bay-3~nw": "landing_lounge",
+  "in~arisappo-1~nw": "landing_lounge",
+  "in~calamasa-1~nw": "landing_lounge",
+  "in~brestia-1~nw": "landing_lounge"
  },
  "streets": {
   "the-slips": "Slip",
