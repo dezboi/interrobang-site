@@ -3684,7 +3684,7 @@
   ]
  },
  "towns": {
-  "about": "Neighboring towns (groundwork; decisions 229-231). Each town is a few street blocks far off on the same city grid, so everything that works on a street block works there too; you never walk between towns: the coach, the train and the highway take you, with a fade and a clock jump (like the bus and monorail, decision 191). districts: the town's districts, each with its own cells [column, row]; a block's id is the district id and its number in cells order. height: the town's ground height (m), flat. coast: the sea beyond this column to the west, or this row to the south (the bay). station: the station room (interiors.json fixed); station_spawn: where you step off inside it. road: the block and spot where the highway brings you in. routes from the Concourse: fare ($) and minutes each way (placeholders 3-5). The Concourse side: concourse_station and concourse_spawn; highway_ends: the Stella Beach block at each end of the highway, the town it leads to and which edge. Shuttle (M19a-b, decision 246): shuttle.hub is the town whose spaceport shuttles leave from; each other town has flights {fare, minutes} to and from the hub and a lounge room where you land (lounge_spawn: where you step out). shuttle_only towns (Arisappo, Calamasa, Brestia) are a single placeholder block you reach only by shuttle, until they get built. PLACEHOLDER fares and times.",
+  "about": "Neighboring towns (groundwork; decisions 229-231). Each town is a few street blocks far off on the same city grid, so everything that works on a street block works there too; you never walk between towns: the coach, the train and the highway take you, with a fade and a clock jump (like the bus and monorail, decision 191). districts: the town's districts, each with its own cells [column, row]; a block's id is the district id and its number in cells order. height: the town's ground height (m), flat. coast: the sea beyond this column to the west, or this row to the south (the bay). station: the station room (interiors.json fixed); station_spawn: where you step off inside it. road: the block and spot where the highway brings you in. routes from the Concourse: fare ($) and minutes each way (placeholders 3-5). The Concourse side: concourse_station and concourse_spawn; highway_ends: the Stella Beach block at each end of the highway, the town it leads to and which edge. Shuttle (M19a-b, decision 246): shuttle.hub is the town whose spaceport shuttles leave from; each other town has flights {fare, minutes} to and from the hub and a lounge room where you land (lounge_spawn: where you step out). shuttle_only towns (Arisappo, Calamasa, Brestia) have a tz: hours ahead of Stella Beach time (M19b stage 2, decision 247); they are a single placeholder block you reach only by shuttle, until they get built. PLACEHOLDER fares and times.",
   "concourse_station": "in~the-concourse-2~nw",
   "concourse_spawn": [
    0,
@@ -3970,6 +3970,7 @@
     "height": 1,
     "coast": {},
     "shuttle_only": true,
+    "tz": 3,
     "about": "A stark, high-altitude city wedged between arid salt flats and snow-covered peaks, famous for its heated underground concourses and mineral assay offices",
     "districts": {
      "arisappo": {
@@ -4003,6 +4004,7 @@
     "height": 1,
     "coast": {},
     "shuttle_only": true,
+    "tz": 1,
     "about": "A high-plains rail and shuttle hub sitting on red-rock plateaus at the foot of a jagged mountain range, feeding the planet's interior mining camps",
     "districts": {
      "calamasa": {
@@ -4036,6 +4038,7 @@
     "height": 1,
     "coast": {},
     "shuttle_only": true,
+    "tz": -4,
     "about": "A humid, sprawling equatorial shipyard city built around massive atmospheric fuel refineries and all-night dockside markets",
     "districts": {
      "brestia": {
