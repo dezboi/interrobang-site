@@ -373,6 +373,53 @@
       .swell::before { animation: none; display: none; }
     }
 
+    /* ---- BLASTWAY: a flame running down a hallway behind the name ---- */
+    .blastway {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffe9c8;
+      padding: .45em .7em .45em 1em;
+      background: rgba(20,8,4,.65);
+      border: 1px solid rgba(255,150,60,.6);
+      text-shadow: 0 0 8px rgba(255,120,40,.85);
+      isolation: isolate;
+    }
+    .blastway::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      width: 100%; height: .5em;
+      margin-top: -.25em;
+      background: linear-gradient(90deg, rgba(255,220,140,0), #fff2c0 70%, rgba(255,120,40,0));
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: blastway-run 3s infinite ease-out;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .blastway:hover, .blastway:focus-visible {
+      outline: none;
+      color: #fff;
+      background: rgba(50,20,8,.85);
+    }
+    .blastway:hover::before, .blastway:focus-visible::before { animation-duration: 1.1s; }
+    @keyframes blastway-run {
+      0% { transform: scaleX(0); opacity: 1; }
+      30% { transform: scaleX(1); opacity: 1; }
+      60% { transform: scaleX(1); opacity: 0; }
+      100% { transform: scaleX(0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .blastway::before { animation: none; display: none; }
+    }
+
     /* ---- LOWPASS: a ridge of particles drifting past under the name ---- */
     .lowpass {
       position: relative;
@@ -501,6 +548,7 @@
       <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
       <a class="overclock" href="overclock/" aria-label="Play OVERCLOCK, an arcade game">‽ OVERCLOCK</a>
       <a class="swell" href="swell/" aria-label="Play SWELL, an arcade game">‽ SWELL</a>
+      <a class="blastway" href="blastway/" aria-label="Play BLASTWAY, an arcade game">‽ BLASTWAY</a>
       <a class="lowpass" href="lowpass/" aria-label="Fly LOWPASS, a particle-mountain flight">‽ LOWPASS</a>
     </nav>
     <div class="title">
