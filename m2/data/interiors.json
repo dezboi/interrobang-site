@@ -369,9 +369,6 @@
    "market": 0.4,
    "supplies": 0.3
   },
-  "port": {
-   "office": 1
-  },
   "slips": {
    "supplies": 1,
    "market": 1,
@@ -481,8 +478,7 @@
   "in~vespera-beach-2~nw": "town_station",
   "in~stella-bay-2~nw": "town_station",
   "in~vespera-spaceport-1~nw": "spaceport",
-  "in~vespera-spaceport-1~ne": "spaceport",
-  "in~vespera-spaceport-1~sw": "cargo_office",
+  "in~vespera-spaceport-2~sw": "cargo_office",
   "in~vespera-docks-1~ne": "cargo_office",
   "in~vespera-docks-1~se": "bar",
   "in~vespera-docks-2~ne": "chandlery",

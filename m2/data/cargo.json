@@ -2,7 +2,7 @@
  "about": "Cargo jobs (M22, Vespera Beach; Mark 2026-12-16): the clerk at a cargo office gives out freight runs between Vespera Beach (the spaceport and the docks) and Stella Beach. Freight is bulky: it rides in a car's trunk or a truck's cargo bed, so a truck takes the big loads. PLACEHOLDER NUMBERS until Mark confirms. offices: the clerk's room and the block whose doors the freight is loaded or left at. destinations: Stella Beach districts that take freight (the warehouses). in_chance: how often a job brings freight into Vespera Beach instead of out. jobs: how many the clerk offers at a time. loads: how many items a job has, with a truck / with only a car (a car's trunk holds 6 slots). items: what freight is, its pay each and its weight in slots (items.json cargo_slots); machinery needs a truck. per_block: extra pay per block from the highway, as a share of the base.",
  "offices": {
   "in~vespera-docks-1~ne": { "yard": "vespera-docks-1", "name": "the docks cargo office" },
-  "in~vespera-spaceport-1~sw": { "yard": "vespera-spaceport-1", "name": "the spaceport gate cargo office" }
+  "in~vespera-spaceport-2~sw": { "yard": "vespera-spaceport-2", "name": "the spaceport cargo office" }
  },
  "destinations": ["blue-collar", "the-slips"],
  "in_chance": 0.4,
