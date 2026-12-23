@@ -3677,6 +3677,7 @@
   "upper_every": 3,
   "rough_every": 4,
   "skip": [
+   "vespera-spaceport",
    "beach",
    "under-span",
    "tech-industry",
@@ -3715,7 +3716,7 @@
     "height": 1.2,
     "coast": {
      "west_of_column": 40,
-     "south_of_row": -37,
+     "south_of_row": -36,
      "sea_cells": [
       [
        40,
@@ -3730,16 +3731,36 @@
        -38
       ],
       [
+       44,
+       -38
+      ],
+      [
+       45,
+       -38
+      ],
+      [
        40,
        -37
       ],
       [
-       41,
+       44,
        -37
       ],
       [
-       43,
+       45,
        -37
+      ],
+      [
+       40,
+       -36
+      ],
+      [
+       44,
+       -36
+      ],
+      [
+       45,
+       -36
       ]
      ]
     },
@@ -3814,13 +3835,33 @@
      "vespera-spaceport": {
       "name": "Vespera Spaceport",
       "tier": "business",
-      "note": "the spaceport, a facility on the water: opens with M19",
+      "note": "the spaceport, a facility on the water",
       "pattern": "port",
       "style": "harbor",
       "cells": [
        [
         42,
         -37
+       ],
+       [
+        42,
+        -36
+       ],
+       [
+        41,
+        -37
+       ],
+       [
+        43,
+        -37
+       ],
+       [
+        41,
+        -36
+       ],
+       [
+        43,
+        -36
        ]
       ]
      }
@@ -3860,20 +3901,6 @@
       ],
       [
        6,
-       14,
-       -11,
-       11
-      ]
-     ],
-     "vespera-spaceport-1": [
-      [
-       -14,
-       -10,
-       -11,
-       11
-      ],
-      [
-       10,
        14,
        -11,
        11
