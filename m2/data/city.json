@@ -4104,7 +4104,17 @@
    "hours": [
     6,
     24
-   ]
+   ],
+   "own": {
+    "about": "Your own shuttle (M19d, decision 250). PLACEHOLDER numbers. tank: flight minutes of fuel; fuel_price: $ a unit (1 unit per flight minute); hold: freight slots; pay_per_slot_minute: freight pay for each slot for each minute of the direct flight; jobs: freight offers at a desk; min_slots: smallest load; direct_share: a flight between two far towns takes this share of both hub legs added up.",
+    "tank": 240,
+    "fuel_price": 0.6,
+    "hold": 40,
+    "pay_per_slot_minute": 0.25,
+    "jobs": 3,
+    "min_slots": 8,
+    "direct_share": 0.6
+   }
   }
  }
 }

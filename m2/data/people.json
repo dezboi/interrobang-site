@@ -683,6 +683,35 @@
    ]
   },
   {
+   "id": "trainer_piloting",
+   "name": "Flight instructor",
+   "look": "male",
+   "tint": [
+    0.25,
+    0.35,
+    0.55
+   ],
+   "skin": [
+    0.55,
+    0.38,
+    0.26
+   ],
+   "talk": "trainer_piloting",
+   "reach": 2.4,
+   "schedule": [
+    {
+     "from": 6,
+     "to": 24,
+     "layout": "in~vespera-spaceport-1~nw",
+     "at": [
+      6,
+      -3.4
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
    "id": "trainer_driving",
    "name": "Driving instructor",
    "look": "female",

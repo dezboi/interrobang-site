@@ -4,7 +4,7 @@
  "events": [
   { "id": "weather", "kind": "delay", "weight": 3, "minutes": [20, 40], "title": "Bad weather", "text": "The shuttle goes round a storm. {minutes} extra minutes." },
   { "id": "tailwind", "kind": "early", "weight": 2.5, "minutes": 10, "title": "Tailwind", "text": "A strong tailwind. You arrive about {minutes} minutes early." },
-  { "id": "breakdown", "kind": "breakdown", "weight": 2.5, "minutes": 45, "refund": 0.25, "title": "Breakdown", "text": "The shuttle puts down for repairs. {minutes} minutes lost, and ${refund} of the fare back." },
+  { "id": "breakdown", "kind": "breakdown", "weight": 2.5, "minutes": 45, "refund": 0.25, "title": "Breakdown", "own_text": "Something in your shuttle fails and you put down for repairs. {minutes} minutes lost.", "text": "The shuttle puts down for repairs. {minutes} minutes lost, and ${refund} of the fare back." },
   { "id": "inspection", "kind": "inspection", "weight": 2, "min_minutes": 60, "needs_armed": true, "fine": 20, "title": "Customs inspection", "text": "The crew checks your pockets and finds a weapon." },
   { "id": "pirates", "kind": "pirates", "weight": 1, "min_minutes": 60, "needs_cash": true, "armed_factor": 0.5, "share": 0.5, "cap": 200, "thugs": 2, "enemy": "thug", "title": "Pirates", "text": "Pirates board the shuttle and demand ${amount}." }
  ]
