@@ -128,6 +128,19 @@
    "gain_text": "Muggers 5% less likely to pick you",
    "unlocks": []
   },
+  "piloting": {
+   "name": "Piloting",
+   "earn": {
+    "flight": 1
+   },
+   "per_level": {
+    "flight_time": 0.01,
+    "fuel": 0.015,
+    "breakdown": 0.05
+   },
+   "gain_text": "Your own shuttle flies 1% faster, burns 1.5% less fuel and breaks down 5% less",
+   "unlocks": []
+  },
   "first_aid": {
    "name": "First aid",
    "earn": {
