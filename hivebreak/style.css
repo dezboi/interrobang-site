@@ -44,3 +44,4 @@ dt { color: #8aa0d0; }
   body.playing #touch { display: block; }
   .touchonly { display: block; }
 }
+.home { display: inline-block; color: #8aa0d0; font-size: 12px; text-decoration: none; margin-bottom: 6px; }
