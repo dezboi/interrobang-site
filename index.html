@@ -461,6 +461,47 @@
       .lowpass::after { animation: none; }
     }
 
+    /* ---- HIVEBREAK: maze walls in blue, a shot running along the bottom ---- */
+    .hivebreak {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      font-family: "Exo 2", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffe2a0;
+      padding: .45em .7em .45em 1em;
+      background: rgba(7,10,20,.7);
+      border: 2px solid rgba(63,125,240,.85);
+      text-shadow: 0 0 8px rgba(255,194,51,.7);
+    }
+    .hivebreak::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 1px;
+      width: 12px; height: 2px;
+      background: #8dfcff;
+      box-shadow: 0 0 6px #8dfcff;
+      animation: hivebreak-shot 2.2s infinite linear;
+      pointer-events: none;
+    }
+    .hivebreak:hover, .hivebreak:focus-visible {
+      outline: none;
+      color: #fff;
+      background: rgba(20,30,66,.9);
+    }
+    .hivebreak:hover::after, .hivebreak:focus-visible::after { animation-duration: .8s; }
+    @keyframes hivebreak-shot {
+      0% { left: -12px; }
+      60%, 100% { left: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hivebreak::after { animation: none; display: none; }
+    }
+
     /* ---- Text sections ---- */
     .poc, .world {
       max-width: 1100px;
@@ -544,6 +585,7 @@
     </div>
     <nav class="signals" aria-label="Arcade games">
       <a class="glitch" href="hivefall/" data-text="‽ HIVEFALL" aria-label="Play HIVEFALL, an arcade game">‽ HIVEFALL</a>
+      <a class="hivebreak" href="hivebreak/" aria-label="Play HIVEBREAK, an arcade game">‽ HIVEBREAK</a>
       <a class="rift" href="riftwing/" aria-label="Play RIFTWING, an arcade game">‽ RIFTWING</a>
       <a class="bulwark" href="bulwark/" aria-label="Play BULWARK, an arcade game">‽ BULWARK</a>
       <a class="overclock" href="overclock/" aria-label="Play OVERCLOCK, an arcade game">‽ OVERCLOCK</a>
