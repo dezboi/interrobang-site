@@ -1,0 +1,11 @@
+{
+ "about": "M19c (decision 249): things that happen on a shuttle flight, between the take-off and the landing. Each flight leg rolls once: 'chance' is the odds that anything happens; then one event is picked by weight from those that fit (min_minutes = the leg is at least that long; needs_armed = you carry a weapon; needs_cash = you carry money). Pirates are the rarest (weight 1 of about 11) and armed_factor halves them when you carry a weapon. No event on your first flight. All numbers are placeholders.",
+ "chance": 0.125,
+ "events": [
+  { "id": "weather", "kind": "delay", "weight": 3, "minutes": [20, 40], "title": "Bad weather", "text": "The shuttle goes round a storm. {minutes} extra minutes." },
+  { "id": "tailwind", "kind": "early", "weight": 2.5, "minutes": 10, "title": "Tailwind", "text": "A strong tailwind. You arrive about {minutes} minutes early." },
+  { "id": "breakdown", "kind": "breakdown", "weight": 2.5, "minutes": 45, "refund": 0.25, "title": "Breakdown", "text": "The shuttle puts down for repairs. {minutes} minutes lost, and ${refund} of the fare back." },
+  { "id": "inspection", "kind": "inspection", "weight": 2, "min_minutes": 60, "needs_armed": true, "fine": 20, "title": "Customs inspection", "text": "The crew checks your pockets and finds a weapon." },
+  { "id": "pirates", "kind": "pirates", "weight": 1, "min_minutes": 60, "needs_cash": true, "armed_factor": 0.5, "share": 0.5, "cap": 200, "thugs": 2, "enemy": "thug", "title": "Pirates", "text": "Pirates board the shuttle and demand ${amount}." }
+ ]
+}
