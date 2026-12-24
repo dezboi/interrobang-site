@@ -4115,6 +4115,14 @@
     "min_slots": 8,
     "direct_share": 0.6
    }
+  },
+  "spaceship": {
+   "about": "Your own spaceship (M19e, decision 251). PLACEHOLDER numbers. pads: how many can stand at the Vespera spaceport; hold: cargo hold slots of a used and a new ship.",
+   "pads": 2,
+   "hold": {
+    "used": 200,
+    "new": 400
+   }
   }
  }
 }

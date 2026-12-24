@@ -1038,6 +1038,40 @@
    ],
    "alpha": 1.0,
    "wet": false
+  },
+  "ship_hull": {
+   "color": [
+    0.4,
+    0.46,
+    0.55
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.5,
+   "metal": 0.2,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
+  },
+  "ship_dark": {
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "tex": null,
+   "tile": 2.0,
+   "rough": 0.6,
+   "metal": 0.2,
+   "glow": [
+    0,
+    0
+   ],
+   "alpha": 1.0,
+   "wet": false
   }
  },
  "times": {
